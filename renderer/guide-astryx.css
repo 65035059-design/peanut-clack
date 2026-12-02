@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  --guide-bg: #f5f2eb;
+  --guide-text: #1f2b1e;
+  --guide-secondary: #53614f;
+  --guide-divider: #d6dbd1;
+  --guide-key-bg: #e6ebe2;
+}
+
+body {
+  margin: 0;
+  background: var(--guide-bg);
+  color: var(--guide-text);
+}
+
+.guide {
+  max-width: 480px;
+  margin: auto;
+  padding: 15px clamp(17px, 6vw, 28px) 18px;
+  animation: layer-arrive var(--motion-quick) var(--motion-ease) both;
+}
+
+.guide-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.guide-brand img { object-fit: contain; }
+
+.guide-intro { display: grid; gap: 13px; }
+
+.guide-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  object-position: center 50%;
+  border-radius: 12px;
+  background: #ede7d9;
+}
+
+.guide h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.guide p,
+.guide dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--guide-secondary);
+}
+
+.guide-tips { margin: 13px 0 11px; }
+.guide-tips > div {
+  border-top: 1px solid var(--guide-divider);
+  padding: 8px 0;
+}
+.guide dt { margin-bottom: 4px; font-size: 14px; font-weight: 650; }
+
+.guide kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--guide-key-bg);
+  color: var(--guide-text);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guide footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--guide-divider);
+  padding-top: 10px;
+  gap: 10px;
+}
+.guide-credit { display: flex; align-items: baseline; gap: 7px; }
+.guide-credit span { color: var(--guide-secondary); font-size: 12px; }
+.guide-credit strong { font-size: 18px; font-weight: 720; }
+.guide .guide-replay { margin-top: 9px; font-size: 12px; }
+
+@media (max-width: 360px) {
+  .guide { padding-block: 11px; }
+  .guide-intro { gap: 9px; }
+  .guide-tips { margin: 9px 0 8px; }
+  .guide-tips > div { padding-block: 6px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --guide-bg: #181a18;
+    --guide-text: #eef2ec;
+    --guide-secondary: #b9c4b6;
+    --guide-divider: #3b4339;
+    --guide-key-bg: #323c30;
+  }
+  .guide-brand img {
+    background: #efece3;
+    border-radius: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide { animation: none; }
+}

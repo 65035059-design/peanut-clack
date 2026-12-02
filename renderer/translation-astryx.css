@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+body { margin: 0; background: #f6f4ef; color: #342f28; }
+.translation-page { max-width: 680px; margin: auto; padding: 24px; display: grid; gap: 16px; }
+h1 { font-size: 23px; margin: 0 0 6px; }
+h2 { font-size: 14px; margin: 0 0 8px; }
+p { color: #776e61; margin: 0; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.status:empty { display:none; }
+.result { display: grid; gap: 8px; justify-items: start; }
+.result-header { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.result-header h2 { margin:0; }
+.result-header button { min-width:86px; }
+.result-text { width: 100%; min-height: 100px; padding: 12px; border-radius: 8px; background: white; white-space: pre-wrap; overflow-wrap:anywhere; user-select: text; box-sizing: border-box; }
+details summary { cursor: pointer; font-weight: 600; }
+.settings { display: grid; gap: 16px; margin-top: 16px; }
+@media (prefers-color-scheme: dark) { body { background: #25231f; color: #eee9df; } p { color: #bfb5a6; } .result-text { background: #36332e; } }
+
+@media(max-width:360px) {
+ .translation-page { padding:14px; gap:12px; }
+}

@@ -1,0 +1,84 @@
+{
+  "author": "九天青年工作室",
+  "build": {
+    "appId": "com.jiutianstudio.peanutclack",
+    "files": [
+      "main.js",
+      "ai-radar.js",
+      "ai-sentinel.js",
+      "pet-day.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/dogs/frames/**/*.webp",
+      "assets/desk/styles/**/*",
+      "assets/guide/**/*",
+      "assets/sounds/**/*",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "package.json",
+      "translation.js",
+      "THIRD_PARTY_TRANSLATION.md",
+      "THIRD_PARTY/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.png",
+      "target": [
+        "dmg",
+        "dir"
+      ],
+      "extraResources": [
+        {
+          "from": "native/PeanutTranslate",
+          "to": "PeanutTranslate"
+        },
+        {
+          "from": "native/PeanutGesture",
+          "to": "PeanutGesture"
+        }
+      ]
+    },
+    "productName": "Peanut Clack",
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "portable",
+        "zip"
+      ]
+    },
+    "portable": {
+      "artifactName": "Peanut-Clack-${version}-Windows-x64-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "Peanut-Clack-${version}-Windows-x64-Setup.exe"
+    },
+    "npmRebuild": false
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "uiohook-napi": "^1.3.0"
+  },
+  "description": "花生陪你上班的键鼠同步桌宠",
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "peanut-clack",
+  "scripts": {
+    "build:mac": "npm run build:ui && npm run build:native && electron-builder --mac --arm64",
+    "pack": "npm run build:ui && npm run build:native && electron-builder --mac --arm64 --dir",
+    "start": "npm run build:ui && npm run build:native && electron .",
+    "build:win": "npm run build:ui && electron-builder --win --x64",
+    "build:all": "npm run build:mac && npm run build:win",
+    "build:ui": "node scripts/build-astryx.cjs",
+    "build:native": "node scripts/build-native.cjs"
+  },
+  "version": "0.11.2"
+}

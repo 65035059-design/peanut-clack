@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Peanut Clack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="net-dot" title="网络正常，点一下立即检查"></div>
+  <div id="quota-rings" class="quota-rings hidden"></div>
+  <div id="status-chip"></div>
+  <div id="quota-card" class="quota-card hidden"></div>
+  <div id="pet-toast" class="pet-toast hidden" title="点一下收起"></div>
+  <div id="net-bubble" class="net-bubble hidden"></div>
+  <div id="typing-glow" aria-hidden="true"></div>
+  <img id="console-img" src="../assets/desk/styles/spaceship.svg" alt="" aria-hidden="true" draggable="false">
+  <div id="dog-shadow" aria-hidden="true"></div>
+  <div class="pet-img-wrap" id="pet-wrap">
+    <div class="pet-rig" id="pet-rig">
+      <img id="pet-under" class="pet pet-under" src="../assets/dogs/frames/peanut-idle.webp" alt="" aria-hidden="true" draggable="false">
+      <img id="pet" class="pet" src="../assets/dogs/frames/peanut-idle.webp" alt="花生" draggable="false">
+      <div id="mouth-file" class="hidden" aria-hidden="true"></div>
+      <img id="mouth-cover" class="hidden" src="../assets/dogs/frames/peanut-treat-catch.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <svg id="pet-treat" viewBox="0 0 36 24" aria-hidden="true" hidden>
+    <path d="M10 7h16a4.5 4.5 0 1 1 7 5 4.5 4.5 0 1 1-7 5H10a4.5 4.5 0 1 1-7-5 4.5 4.5 0 1 1 7-5Z"/>
+  </svg>
+  <div id="file-drop-target" aria-label="拖入文件"></div>
+  <div id="pet-head-pat" title="点一下摸摸花生头"></div>
+  <div id="bubbles"></div>
+  <div id="toolbar">
+    <button id="btn-size-down" title="缩小桌宠 (⌘-)">−</button>
+    <button id="btn-size-up" title="放大桌宠 (⌘+)">+</button>
+    <button id="btn-pause" title="暂停 / 恢复键鼠同步">暂停同步</button>
+    <button id="btn-settings" title="打开设置">设置</button>
+    <button id="btn-hide" title="收起小狗（⌘⇧H 切换显示）">收起</button>
+  </div>
+  <div class="resize-handle nw" data-corner="nw" title="按住拖角放大/缩小（四角均可）" aria-label="拖动左上角调整大小"></div>
+  <div class="resize-handle ne" data-corner="ne" title="按住拖角放大/缩小（四角均可）" aria-label="拖动右上角调整大小"></div>
+  <div class="resize-handle sw" data-corner="sw" title="按住拖角放大/缩小（四角均可）" aria-label="拖动左下角调整大小"></div>
+  <div class="resize-handle se" data-corner="se" title="按住拖角放大/缩小（四角均可）" aria-label="拖动右下角调整大小"></div>
+  <div id="permission-banner">
+    <div id="banner-text">全局监听不可用，小狗现在是演示模式。</div>
+    <div>
+      <button id="btn-open-monitoring">打开设置</button>
+      <button id="btn-recheck">重新检查</button>
+    </div>
+  </div>
+</div>
+<script src="console-styles.js"></script>
+<script src="sound-packs.js"></script>
+<script src="pet-clock.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

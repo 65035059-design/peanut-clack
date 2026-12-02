@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+renderer/ui/
+native/PeanutTranslate
+native/PeanutGesture
+
+# Local backups, archives & probes
+backups/
+dev-probes/
+*.zip
+*.dmg
+*.exe
+*.blockmap
+
+# Internal handover notes & legacy root copy
+HANDOVER.md
+HANDOVER_TRANSLATION_TO_CODEX.md
+NEXT_TASK_FOR_CODEX.md
+NEXT_TASK_TRASH_DRAG_HANDOFF.md
+/renderer.js
+
+# Asset generation metadata
+**/media-generation-*.json
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

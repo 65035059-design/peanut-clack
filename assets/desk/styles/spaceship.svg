@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350">
+    <defs>
+      <linearGradient id="spCase" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3a3f47"/>
+        <stop offset="100%" stop-color="#23272d"/>
+      </linearGradient>
+      <linearGradient id="spLed" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="50%" stop-color="#6ee7b7"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <rect x="14" y="22" width="892" height="318" rx="24" fill="rgba(0,0,0,0.32)"/>
+    <rect x="10" y="14" width="900" height="326" rx="22" fill="#171a1f"/>
+    <rect x="10" y="6" width="900" height="320" rx="20" fill="url(#spCase)" stroke="#555d69" stroke-width="1.8"/>
+    <!-- Tasteful minimalist telemetry bar -->
+    <rect x="34" y="17" width="240" height="6" rx="3" fill="url(#spLed)" opacity="0.88"/>
+    <rect x="290" y="17" width="80" height="6" rx="3" fill="#2c3138"/>
+    <circle cx="854" cy="20" r="3.5" fill="#38bdf8"/>
+    <circle cx="868" cy="20" r="3.5" fill="#f59e0b"/>
+    <circle cx="882" cy="20" r="3.5" fill="#6ee7b7"/>
+    <!-- Plate -->
+    <rect x="26" y="34" width="868" height="286" rx="12" fill="#14171c"/>
+    <g>
+      <rect x="36" y="47.0" width="55.45" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="36" y="44.0" width="55.45" height="48" rx="6" fill="#3b2914"/>
+      <rect x="38.5" y="45.5" width="50.45" height="41.5" rx="4" fill="#5c4223"/>
+      <rect x="39.5" y="46.5" width="48.45" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="63.725" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#fcd34d">ESC</text>
+    </g>
+    <g>
+      <rect x="95.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="95.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="98.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="99.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="120.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">1</text>
+    </g>
+    <g>
+      <rect x="150.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="150.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="152.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="153.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="175.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">2</text>
+    </g>
+    <g>
+      <rect x="204.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="204.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="207.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="208.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="229.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">3</text>
+    </g>
+    <g>
+      <rect x="259.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="259.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="261.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="262.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="284.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">4</text>
+    </g>
+    <g>
+      <rect x="313.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="313.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="316.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="317.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="338.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">5</text>
+    </g>
+    <g>
+      <rect x="368.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="368.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="370.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="371.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="393.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">6</text>
+    </g>
+    <g>
+      <rect x="422.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="422.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="425.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="426.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="447.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">7</text>
+    </g>
+    <g>
+      <rect x="477.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="477.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="479.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="480.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="502.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">8</text>
+    </g>
+    <g>
+      <rect x="531.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="531.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="534.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="535.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="556.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">9</text>
+    </g>
+    <g>
+      <rect x="586.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="586.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="588.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="589.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="611.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">0</text>
+    </g>
+    <g>
+      <rect x="640.95" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="640.95" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="643.45" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="644.45" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="665.95" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">-</text>
+    </g>
+    <g>
+      <rect x="695.45" y="47.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="695.45" y="44.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="697.95" y="45.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="698.95" y="46.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="720.45" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">=</text>
+    </g>
+    <g>
+      <rect x="749.95" y="47.0" width="99.05" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="749.95" y="44.0" width="99.05" height="48" rx="6" fill="#14171c"/>
+      <rect x="752.45" y="45.5" width="94.05" height="41.5" rx="4" fill="#242930"/>
+      <rect x="753.45" y="46.5" width="92.05" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="799.475" y="70.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9aa5b4">⌫</text>
+    </g>
+    <g>
+      <rect x="36" y="100.5" width="74.52499999999999" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="36" y="97.5" width="74.52499999999999" height="48" rx="6" fill="#14171c"/>
+      <rect x="38.5" y="99.0" width="69.52499999999999" height="41.5" rx="4" fill="#242930"/>
+      <rect x="39.5" y="100.0" width="67.52499999999999" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="73.26249999999999" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9aa5b4">TAB</text>
+    </g>
+    <g>
+      <rect x="115.02499999999999" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="115.02499999999999" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="117.52499999999999" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="118.52499999999999" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="140.02499999999998" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">Q</text>
+    </g>
+    <g>
+      <rect x="169.52499999999998" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="169.52499999999998" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="172.02499999999998" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="173.02499999999998" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="194.52499999999998" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">W</text>
+    </g>
+    <g>
+      <rect x="224.02499999999998" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="224.02499999999998" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="226.52499999999998" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="227.52499999999998" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="249.02499999999998" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">E</text>
+    </g>
+    <g>
+      <rect x="278.525" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="278.525" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="281.025" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="282.025" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="303.525" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">R</text>
+    </g>
+    <g>
+      <rect x="333.025" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="333.025" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="335.525" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="336.525" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="358.025" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">T</text>
+    </g>
+    <g>
+      <rect x="387.525" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="387.525" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="390.025" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="391.025" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="412.525" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">Y</text>
+    </g>
+    <g>
+      <rect x="442.025" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="442.025" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="444.525" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="445.525" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="467.025" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">U</text>
+    </g>
+    <g>
+      <rect x="496.525" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="496.525" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="499.025" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="500.025" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="521.525" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">I</text>
+    </g>
+    <g>
+      <rect x="551.025" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="551.025" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="553.525" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="554.525" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="576.025" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">O</text>
+    </g>
+    <g>
+      <rect x="605.525" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="605.525" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="608.025" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="609.025" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="630.525" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">P</text>
+    </g>
+    <g>
+      <rect x="660.025" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="660.025" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="662.525" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="663.525" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="685.025" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">[</text>
+    </g>
+    <g>
+      <rect x="714.525" y="100.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="714.525" y="97.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="717.025" y="99.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="718.025" y="100.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="739.525" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">]</text>
+    </g>
+    <g>
+      <rect x="769.025" y="100.5" width="79.97500000000001" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="769.025" y="97.5" width="79.97500000000001" height="48" rx="6" fill="#14171c"/>
+      <rect x="771.525" y="99.0" width="74.97500000000001" height="41.5" rx="4" fill="#242930"/>
+      <rect x="772.525" y="100.0" width="72.97500000000001" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="809.0124999999999" y="123.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9aa5b4">\</text>
+    </g>
+    <g>
+      <rect x="36" y="154.0" width="90.875" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="36" y="151.0" width="90.875" height="48" rx="6" fill="#16303a"/>
+      <rect x="38.5" y="152.5" width="85.875" height="41.5" rx="4" fill="#244b5a"/>
+      <rect x="39.5" y="153.5" width="83.875" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="81.4375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#7dd3fc">FN</text>
+    </g>
+    <g>
+      <rect x="131.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="131.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="133.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="134.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="156.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">A</text>
+    </g>
+    <g>
+      <rect x="185.875" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="185.875" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="188.375" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="189.375" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="210.875" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">S</text>
+    </g>
+    <g>
+      <rect x="240.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="240.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="242.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="243.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="265.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">D</text>
+    </g>
+    <g>
+      <rect x="294.875" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="294.875" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="297.375" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="298.375" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="319.875" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">F</text>
+    </g>
+    <g>
+      <rect x="349.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="349.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="351.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="352.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="374.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">G</text>
+    </g>
+    <g>
+      <rect x="403.875" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="403.875" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="406.375" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="407.375" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="428.875" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">H</text>
+    </g>
+    <g>
+      <rect x="458.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="458.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="460.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="461.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="483.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">J</text>
+    </g>
+    <g>
+      <rect x="512.875" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="512.875" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="515.375" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="516.375" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="537.875" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">K</text>
+    </g>
+    <g>
+      <rect x="567.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="567.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="569.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="570.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="592.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">L</text>
+    </g>
+    <g>
+      <rect x="621.875" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="621.875" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="624.375" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="625.375" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="646.875" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">;</text>
+    </g>
+    <g>
+      <rect x="676.375" y="154.0" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="676.375" y="151.0" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="678.875" y="152.5" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="679.875" y="153.5" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="701.375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">'</text>
+    </g>
+    <g>
+      <rect x="730.875" y="154.0" width="118.125" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="730.875" y="151.0" width="118.125" height="48" rx="6" fill="#16303a"/>
+      <rect x="733.375" y="152.5" width="113.125" height="41.5" rx="4" fill="#244b5a"/>
+      <rect x="734.375" y="153.5" width="111.125" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="789.9375" y="177.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#7dd3fc">EXEC</text>
+    </g>
+    <g>
+      <rect x="36" y="207.5" width="118.125" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="36" y="204.5" width="118.125" height="48" rx="6" fill="#14171c"/>
+      <rect x="38.5" y="206.0" width="113.125" height="41.5" rx="4" fill="#242930"/>
+      <rect x="39.5" y="207.0" width="111.125" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="95.0625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9aa5b4">SHIFT</text>
+    </g>
+    <g>
+      <rect x="158.625" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="158.625" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="161.125" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="162.125" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="183.625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">Z</text>
+    </g>
+    <g>
+      <rect x="213.125" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="213.125" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="215.625" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="216.625" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="238.125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">X</text>
+    </g>
+    <g>
+      <rect x="267.625" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="267.625" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="270.125" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="271.125" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="292.625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">C</text>
+    </g>
+    <g>
+      <rect x="322.125" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="322.125" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="324.625" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="325.625" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="347.125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">V</text>
+    </g>
+    <g>
+      <rect x="376.625" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="376.625" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="379.125" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="380.125" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="401.625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">B</text>
+    </g>
+    <g>
+      <rect x="431.125" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="431.125" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="433.625" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="434.625" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="456.125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">N</text>
+    </g>
+    <g>
+      <rect x="485.625" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="485.625" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="488.125" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="489.125" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="510.625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">M</text>
+    </g>
+    <g>
+      <rect x="540.125" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="540.125" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="542.625" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="543.625" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="565.125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">,</text>
+    </g>
+    <g>
+      <rect x="594.625" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="594.625" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="597.125" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="598.125" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="619.625" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">.</text>
+    </g>
+    <g>
+      <rect x="649.125" y="207.5" width="50.0" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="649.125" y="204.5" width="50.0" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="651.625" y="206.0" width="45.0" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="652.625" y="207.0" width="43.0" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="674.125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0">/</text>
+    </g>
+    <g>
+      <rect x="703.625" y="207.5" width="145.375" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="703.625" y="204.5" width="145.375" height="48" rx="6" fill="#14171c"/>
+      <rect x="706.125" y="206.0" width="140.375" height="41.5" rx="4" fill="#242930"/>
+      <rect x="707.125" y="207.0" width="138.375" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="776.3125" y="230.5" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9aa5b4">SHIFT</text>
+    </g>
+    <g>
+      <rect x="36" y="261.0" width="66.35000000000001" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="36" y="258.0" width="66.35000000000001" height="48" rx="6" fill="#14171c"/>
+      <rect x="38.5" y="259.5" width="61.35000000000001" height="41.5" rx="4" fill="#242930"/>
+      <rect x="39.5" y="260.5" width="59.35000000000001" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="69.17500000000001" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9aa5b4">CTRL</text>
+    </g>
+    <g>
+      <rect x="106.85000000000001" y="261.0" width="63.625" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="106.85000000000001" y="258.0" width="63.625" height="48" rx="6" fill="#14171c"/>
+      <rect x="109.35000000000001" y="259.5" width="58.625" height="41.5" rx="4" fill="#242930"/>
+      <rect x="110.35000000000001" y="260.5" width="56.625" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="138.66250000000002" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9aa5b4">ALT</text>
+    </g>
+    <g>
+      <rect x="174.97500000000002" y="261.0" width="69.075" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="174.97500000000002" y="258.0" width="69.075" height="48" rx="6" fill="#16303a"/>
+      <rect x="177.47500000000002" y="259.5" width="64.075" height="41.5" rx="4" fill="#244b5a"/>
+      <rect x="178.47500000000002" y="260.5" width="62.075" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="209.51250000000002" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#7dd3fc">⌘</text>
+    </g>
+    <g>
+      <rect x="248.55" y="261.0" width="333.40000000000003" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="248.55" y="258.0" width="333.40000000000003" height="48" rx="6" fill="#1b1e24"/>
+      <rect x="251.05" y="259.5" width="328.40000000000003" height="41.5" rx="4" fill="#2f343c"/>
+      <rect x="252.05" y="260.5" width="326.40000000000003" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="415.25" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#e5e9f0"></text>
+    </g>
+    <g>
+      <rect x="586.45" y="261.0" width="69.075" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="586.45" y="258.0" width="69.075" height="48" rx="6" fill="#16303a"/>
+      <rect x="588.95" y="259.5" width="64.075" height="41.5" rx="4" fill="#244b5a"/>
+      <rect x="589.95" y="260.5" width="62.075" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="620.9875000000001" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#7dd3fc">⌘</text>
+    </g>
+    <g>
+      <rect x="660.0250000000001" y="261.0" width="63.625" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="660.0250000000001" y="258.0" width="63.625" height="48" rx="6" fill="#3b2914"/>
+      <rect x="662.5250000000001" y="259.5" width="58.625" height="41.5" rx="4" fill="#5c4223"/>
+      <rect x="663.5250000000001" y="260.5" width="56.625" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="691.8375000000001" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fcd34d">AI</text>
+    </g>
+    <g>
+      <rect x="728.1500000000001" y="261.0" width="37.465" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="728.1500000000001" y="258.0" width="37.465" height="48" rx="6" fill="#14171c"/>
+      <rect x="730.6500000000001" y="259.5" width="32.465" height="41.5" rx="4" fill="#242930"/>
+      <rect x="731.6500000000001" y="260.5" width="30.465000000000003" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="746.8825" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9aa5b4">◀</text>
+    </g>
+    <g>
+      <rect x="770.1150000000001" y="261.0" width="37.465" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="770.1150000000001" y="258.0" width="37.465" height="48" rx="6" fill="#14171c"/>
+      <rect x="772.6150000000001" y="259.5" width="32.465" height="41.5" rx="4" fill="#242930"/>
+      <rect x="773.6150000000001" y="260.5" width="30.465000000000003" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="788.8475000000001" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9aa5b4">▲</text>
+    </g>
+    <g>
+      <rect x="812.0800000000002" y="261.0" width="36.92" height="48" rx="6" fill="rgba(0,0,0,0.28)"/>
+      <rect x="812.0800000000002" y="258.0" width="36.92" height="48" rx="6" fill="#14171c"/>
+      <rect x="814.5800000000002" y="259.5" width="31.92" height="41.5" rx="4" fill="#242930"/>
+      <rect x="815.5800000000002" y="260.5" width="29.92" height="39.5" rx="3" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <text x="830.5400000000002" y="284.0" text-anchor="middle" font-family="-apple-system, SF Pro Display, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9aa5b4">▶</text>
+    </g></svg>

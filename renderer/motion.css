@@ -1,0 +1,35 @@
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-press: 90ms;
+  --motion-quick: 140ms;
+  --motion-standard: 200ms;
+  --motion-settle: 280ms;
+}
+
+@keyframes panel-arrive {
+  from { opacity: 0; transform: translateY(5px); }
+}
+
+@keyframes layer-arrive {
+  from { opacity: 0; }
+}
+
+.receipt, .confirm, .quota {
+  animation: panel-arrive var(--motion-standard) var(--motion-ease) both;
+}
+
+.stage .card, .stage .toolbar, .stage .cutout, .quota-card:not(.hidden) {
+  animation: layer-arrive var(--motion-quick) var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt, .confirm, .quota {
+    animation-name: layer-arrive;
+    animation-duration: 80ms;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

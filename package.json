@@ -58,6 +58,7 @@
     "@astryxdesign/core": "^0.7.17",
     "@astryxdesign/theme-neutral": "^0.7.17",
     "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.86.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "uiohook-napi": "^1.3.0"
@@ -80,5 +81,5 @@
     "build:ui": "node scripts/build-astryx.cjs",
     "build:native": "node scripts/build-native.cjs"
   },
-  "version": "0.11.2"
+  "version": "0.15.0"
 }

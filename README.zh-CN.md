@@ -8,11 +8,11 @@
 
 [![MIT 开源](https://img.shields.io/badge/License-MIT-b89a62)](./LICENSE)
 [![最新版本](https://img.shields.io/github/v/release/65035059-design/peanut-clack)](https://github.com/65035059-design/peanut-clack/releases)
-[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)
+[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)
 
 ![新手指引主视觉：花生坐在自己的键盘前](./assets/guide/peanut-welcome.webp)
 
-**[下载 v0.11.2 Mac 安装包](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)** · [看看花生怎么动](#先认识一下花生) · [从源码运行](#本地开发与构建)
+**[下载 v0.15.0 Mac 安装包](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)** · [看看花生怎么动](#先认识一下花生) · [从源码运行](#本地开发与构建)
 
 ## 先认识一下花生
 
@@ -30,7 +30,7 @@
 - 摸头、眨眼、嗅闻、打哈欠、犯困等动作，让桌角多一点动静。
 - 三款控制台：飞船控制台、复古键盘、分体人体工学键盘。
 - 六种声音选择：轻柔合成，以及奥利奥麻将音、紫晶清脆轴、樱桃青轴、樱桃茶轴、静电容 Topre 五套真实录音。声音可以关闭。
-- 支持 `0.3×～1.5×` 缩放、边缘吸附；按 `⌘⇧H` 隐藏或唤回花生。
+- 支持 `0.3×～1.5×` 缩放、边缘吸附，支持简体中文 / English / ภาษาไทย 三语界面切换；按 `⌘⇧H` 隐藏或唤回花生。
 
 ### 用小狗爪印，圈住看不懂的文字
 
@@ -56,7 +56,7 @@ AI 雷达读取本机 Codex、Claude Code、MiMo、OpenCode 的活动或用量�
 
 ## 下载与第一次打开
 
-1. 前往 **[v0.11.2 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)**，下载适用于 Apple Silicon 的 **macOS arm64 DMG**。
+1. 前往 **[v0.11.2 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)**，下载适用于 Apple Silicon 的 **macOS arm64 DMG**。
 2. 打开 DMG，将 **Peanut Clack.app** 拖入「应用程序」。
 3. 启动应用，跟随新手指引完成设置。
 

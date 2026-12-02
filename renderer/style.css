@@ -1178,3 +1178,13 @@ body {
   z-index: 4;
   -webkit-app-region: no-drag;
 }
+
+#quota-toggle {
+  position:absolute;left:38px;top:9px;z-index:14;zoom:var(--ui-boost,1);
+  padding:3px 9px;border:1px solid #c8c6b5;border-radius:99px;
+  font:600 12px/1.4 system-ui;color:#354438;background:#f8f5e9;
+  cursor:pointer;-webkit-app-region:no-drag;
+}
+#quota-toggle[aria-expanded=true] { background:#354438;color:#fffbed; }
+#quota-rings[inert] { display:none; }
+#stage #net-dot:not(.off):not(.checking) { background:#839783;box-shadow:none;border-color:#e4e5d8; }

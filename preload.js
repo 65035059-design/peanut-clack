@@ -27,6 +27,8 @@ contextBridge.exposeInMainWorld('peanutAPI', {
   repairNet: (mode) => ipcRenderer.invoke('net-repair', mode),
   onNetRepairProgress: (cb) => ipcRenderer.on('net-repair-progress', (_e, p) => cb(p)),
 
+  getLanguage: () => ipcRenderer.invoke('get-language'),
+  onLanguage: cb => ipcRenderer.on('ui-language', (_event, language) => cb(language)),
   getSettings: () => ipcRenderer.invoke('get-settings'),
   setSettings: (patch) => ipcRenderer.invoke('set-settings', patch),
   togglePause: () => ipcRenderer.invoke('toggle-pause'),
@@ -63,6 +65,7 @@ contextBridge.exposeInMainWorld('peanutAPI', {
   onTranslationCapture: (cb) => ipcRenderer.on('translate-capture-start', () => cb()),
   onTranslationResult: (cb) => ipcRenderer.on('translate-result', (_event, data) => cb(data)),
   onSelectionRect: (cb) => ipcRenderer.on('selection-rect', (_event, rect) => cb(rect)),
+  translationResultCopyImage: () => ipcRenderer.invoke('translate-result-copy-image'),
   translationResultCopy: (text) => ipcRenderer.send('translate-result-copy', text),
   translationResultDetail: () => ipcRenderer.send('translate-result-detail'),
   translationResultMode: (mode) => ipcRenderer.send('translate-result-mode', mode),

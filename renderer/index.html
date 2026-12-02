@@ -8,6 +8,7 @@
 <body>
 <div id="stage">
   <div id="net-dot" title="网络正常，点一下立即检查"></div>
+  <button id="quota-toggle" type="button" aria-controls="quota-rings" aria-expanded="false" hidden>用量</button>
   <div id="quota-rings" class="quota-rings hidden"></div>
   <div id="status-chip"></div>
   <div id="quota-card" class="quota-card hidden"></div>
@@ -30,13 +31,6 @@
   <div id="file-drop-target" aria-label="拖入文件"></div>
   <div id="pet-head-pat" title="点一下摸摸花生头"></div>
   <div id="bubbles"></div>
-  <div id="toolbar">
-    <button id="btn-size-down" title="缩小桌宠 (⌘-)">−</button>
-    <button id="btn-size-up" title="放大桌宠 (⌘+)">+</button>
-    <button id="btn-pause" title="暂停 / 恢复键鼠同步">暂停同步</button>
-    <button id="btn-settings" title="打开设置">设置</button>
-    <button id="btn-hide" title="收起小狗（⌘⇧H 切换显示）">收起</button>
-  </div>
   <div class="resize-handle nw" data-corner="nw" title="按住拖角放大/缩小（四角均可）" aria-label="拖动左上角调整大小"></div>
   <div class="resize-handle ne" data-corner="ne" title="按住拖角放大/缩小（四角均可）" aria-label="拖动右上角调整大小"></div>
   <div class="resize-handle sw" data-corner="sw" title="按住拖角放大/缩小（四角均可）" aria-label="拖动左下角调整大小"></div>
@@ -52,6 +46,7 @@
 <script src="console-styles.js"></script>
 <script src="sound-packs.js"></script>
 <script src="pet-clock.js"></script>
+<script src="ui/pet-language.js"></script>
 <script src="renderer.js"></script>
 </body>
 </html>

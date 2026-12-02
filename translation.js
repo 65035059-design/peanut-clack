@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 
 let windowRef = null;
+const resultScreenshots = new WeakMap();
 let resultWindow = null;
 let resultData = null;
 let resultRect = null;
@@ -217,7 +218,7 @@ function computeResultLayout(rect, mode) {
  const pad = 16;
  const gap = 10;
  const toolbarH = 40;
- const toolbarW = 356;
+ const toolbarW = 432;
  const toolbarGap = 12;
  const cardW = Math.min(area.width - pad * 2, Math.max(rect.width, 120));
  const cardH = Math.min(Math.floor(area.height * 0.48), Math.max(rect.height, 44));
@@ -325,10 +326,10 @@ function showResult(rect, mode, controller) {
   if (win.isDestroyed() || resultWindow !== win) return;
   win.showInactive();
   if (pointerHookReady()) resultPointerMove(screen.getCursorScreenPoint());
-  if (resultData) win.webContents.send('translate-result', resultData);
+  if (resultData) win.webContents.send('translate-result', { ...resultData, hasScreenshot: resultScreenshots.has(win) });
  });
  win.on('blur', () => { if (!win.isDestroyed()) win.close(); });
- win.on('closed', () => { if (resultWindow === win) { resultWindow = null; resultRect = null; resultIgnoringMouse = false; if (regionController === controller) { controller.abort(); regionController = null; busy = false; } } });
+ win.on('closed', () => { resultScreenshots.delete(win); if (resultWindow === win) { resultWindow = null; resultRect = null; resultIgnoringMouse = false; if (regionController === controller) { controller.abort(); regionController = null; busy = false; } } });
  return { win, layout };
 }
 function resultContainsPoint(point) {
@@ -337,7 +338,7 @@ function resultContainsPoint(point) {
  const x = point.x - bounds.x, y = point.y - bounds.y;
  const { cardBox, toolbarBox } = resultData.layout;
  const inside = box => box && x >= box.left && x < box.left + box.width && y >= box.top && y < box.top + box.height;
- return inside(cardBox) || inside({ ...toolbarBox, width: 356, height: 40 });
+ return inside(cardBox) || inside({ ...toolbarBox, width: 432, height: 40 });
 }
 function resultPointerMove(point) {
  if (!resultWindow || resultWindow.isDestroyed() || !resultWindow.isVisible() || !resultData?.layout) return;
@@ -352,7 +353,7 @@ function resultPointerDown(point) {
 }
 function updateResult(win, data) {
  resultData = data;
- if (!win.isDestroyed() && resultWindow === win && !win.webContents.isLoadingMainFrame()) win.webContents.send('translate-result', data);
+ if (!win.isDestroyed() && resultWindow === win && !win.webContents.isLoadingMainFrame()) win.webContents.send('translate-result', { ...data, hasScreenshot: resultScreenshots.has(win) });
 }
 function splitLongBlocks(blocks) {
  const result = [];
@@ -395,9 +396,11 @@ async function translateRegion(rect) {
  try {
   const error = await new Promise(resolve => execFile('/usr/sbin/screencapture', ['-x', '-R', `${rect.x},${rect.y},${rect.width},${rect.height}`, image], err => resolve(err)));
   if (error || !fs.existsSync(image)) throw new Error('截图失败，请检查屏幕录制权限。');
-  if (loadConfig().copyScreenshot) clipboard.writeImage(nativeImage.createFromPath(image));
+  const screenshot = fs.readFileSync(image);
+  if (loadConfig().copyScreenshot) clipboard.writeImage(nativeImage.createFromBuffer(screenshot));
   const shown = showResult(rect, mode, controller);
   win = shown.win;
+  resultScreenshots.set(win, screenshot);
   layout = shown.layout;
   resultData = { mode, layout };
   const ocr = await invokeHelperRaw({ action: 'ocr_blocks', image }, controller.signal);
@@ -589,6 +592,15 @@ async function saveTranslationConfig(patch) {
 
 function registerTranslation(isPointerHookReady = () => false) {
  pointerHookReady = isPointerHookReady;
+ ipcMain.handle('translate-result-copy-image', e => {
+  if (!resultWindow || resultWindow.isDestroyed() || resultWindow.webContents !== e.sender) return false;
+  const buffer = resultScreenshots.get(resultWindow);
+  if (!buffer) return false;
+  const image = nativeImage.createFromBuffer(buffer);
+  if (image.isEmpty()) return false;
+  clipboard.writeImage(image);
+  return true;
+ });
  ipcMain.on('translate-result-copy', (e, text) => {
   if (resultWindow && !resultWindow.isDestroyed() && e.sender === resultWindow.webContents && resultData?.translated === text) clipboard.writeText(text);
  });

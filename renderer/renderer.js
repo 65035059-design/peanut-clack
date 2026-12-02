@@ -180,6 +180,17 @@
   const netDot = document.getElementById('net-dot');
   const netBubble = document.getElementById('net-bubble');
   const quotaRings = document.getElementById('quota-rings');
+  const quotaToggle = document.getElementById('quota-toggle');
+  function expandQuota(expanded) {
+    quotaToggle.setAttribute('aria-expanded', String(expanded));
+    quotaRings.inert = !expanded;
+    if (!expanded) selectedProviderId = null;
+  }
+  quotaRings.inert = true;
+  quotaToggle.addEventListener('click', () => {
+    expandQuota(quotaRings.inert);
+    renderQuotaUI();
+  });
   const quotaCard = document.getElementById('quota-card');
   const petToast = document.getElementById('pet-toast');
 
@@ -216,7 +227,7 @@
 
   function updateNetDot() {
     netDot.classList.toggle('off', !netOnline);
-    netDot.title = netOnline ? '网络正常，点一下立即检查' : '网络已断开，点一下立即检查';
+    netDot.title = window.petText(netOnline ? '网络正常，点一下立即检查' : '网络已断开，点一下立即检查');
   }
 
   function hideNetBubble() {
@@ -823,16 +834,12 @@
   let lastRenderedSize = null;
   let sizeChipTimer = null;
   let tempChipText = '';
-  const toolbarEl = document.getElementById('toolbar');
-  const btnSizeDownEl = document.getElementById('btn-size-down');
-  const btnSizeUpEl = document.getElementById('btn-size-up');
-
   function updateStatusChip() {
     const chip = [];
     if (settings.paused) chip.push('已暂停');
     if (settings.privacyMode) chip.push('隐私模式');
     if (tempChipText) chip.push(tempChipText);
-    statusChip.textContent = chip.join(' · ');
+    statusChip.textContent = chip.map(window.petText).join(' · ');
     statusChip.classList.toggle('show', chip.length > 0);
   }
 
@@ -869,10 +876,6 @@
       lastActivityAt = 0;
     }
     if (settings.aiSentinel === false) finishedNotices.clear();
-    if (toolbarEl) toolbarEl.classList.toggle('is-paused', !!settings.paused);
-    if (btnSizeDownEl) btnSizeDownEl.disabled = curSize <= 0.31;
-    if (btnSizeUpEl) btnSizeUpEl.disabled = curSize >= 1.49;
-    document.getElementById('btn-pause').textContent = settings.paused ? '恢复同步' : '暂停同步';
     if (soundPlayer && settings.typingSound && settings.typingSoundPack && settings.typingSoundPack !== 'synth') {
       soundPlayer.ensurePack(settings.typingSoundPack);
     }
@@ -903,13 +906,13 @@
     // 提示条只留一行说明，不挡住狗。
     demoMode = true;
     if (platform === 'darwin') {
-      bannerText.textContent = '没开「输入监控」权限，小狗听不到全局键盘，现为演示模式（在宠窗里敲键盘也会动）。';
+      bannerText.textContent = window.petText('没开「输入监控」权限，小狗听不到全局键盘，现为演示模式（在宠窗里敲键盘也会动）。');
       btnOpenMonitoring.style.display = '';
     } else if (platform === 'win32') {
-      bannerText.textContent = '全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。以管理员身份运行一次一般就能恢复。';
+      bannerText.textContent = window.petText('全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。以管理员身份运行一次一般就能恢复。');
       btnOpenMonitoring.style.display = 'none';
     } else {
-      bannerText.textContent = '全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。';
+      bannerText.textContent = window.petText('全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。');
       btnOpenMonitoring.style.display = 'none';
     }
     banner.classList.add('show');
@@ -956,7 +959,7 @@
   } else {
     // 不在 Electron 里打开时（直接用浏览器看页面），也给个演示。
     demoMode = true;
-    bannerText.textContent = '演示模式：在宠窗里敲键盘，小狗也会跟着动。';
+    bannerText.textContent = window.petText('演示模式：在宠窗里敲键盘，小狗也会跟着动。');
     btnOpenMonitoring.style.display = 'none';
     banner.classList.add('show');
     // 演示模式下没有全局监听：宠窗里的光标移动也让花生跟头。
@@ -1007,19 +1010,19 @@
     }
     netCheckRunning = true;
     netDot.classList.add('checking');
-    showNetBubble('<div class="net-bubble-text">正在检查网络…</div>');
+    showNetBubble('<div class="net-bubble-text">' + window.petText('正在检查网络…') + '</div>');
     try {
       const res = await peanutAPI.checkNetNow();
       netOnline = !!res.online;
       updateNetDot();
       if (res.online) {
-        showNetBubble('<div class="net-bubble-text">网络是通的。</div>');
+        showNetBubble('<div class="net-bubble-text">' + window.petText('网络是通的。') + '</div>');
         netBubbleAutoHide(2600);
       } else if (isNetRepairAvailable() && settings.askNetRepair && !netEpisodeAsked) {
         hideNetBubble();
         showNetOffer();
       } else {
-        showNetBubble('<div class="net-bubble-text">现在确实断网了。</div>');
+        showNetBubble('<div class="net-bubble-text">' + window.petText('现在确实断网了。') + '</div>');
         netBubbleAutoHide(4000);
       }
     } catch {
@@ -1122,7 +1125,7 @@
     button.disabled = quotaRefreshing;
     button.classList.toggle('spinning', quotaRefreshing);
     button.classList.toggle('done', quotaRefreshMessage === '已刷新');
-    button.querySelector('.refresh-txt').textContent = quotaRefreshing ? '刷新中…' : quotaRefreshMessage || '刷新';
+    button.querySelector('.refresh-txt').textContent = window.petText(quotaRefreshing ? '刷新中…' : quotaRefreshMessage || '刷新');
     button.querySelector('.refresh-ico').textContent = quotaRefreshMessage === '已刷新' ? '✓' : '↻';
   }
 
@@ -1150,6 +1153,8 @@
   function renderQuotaUI() {
     if (!quotaRings || !quotaCard) return;
     const enabled = settings.showQuota !== false && latestQuota && latestQuota.available;
+    quotaToggle.hidden = !enabled || !latestQuota.providers?.length;
+    if (quotaToggle.hidden) expandQuota(false);
     if (!enabled) {
       quotaRings.classList.add('hidden');
       quotaCard.classList.add('hidden');
@@ -1236,7 +1241,7 @@
           const barW = Math.max(0, Math.min(100, Number(it.barPct) || 0));
           return `<div class="quota-row">` +
             `<div class="quota-row-top">` +
-              `<span class="quota-row-label">${escapeHtml(it.label)}</span>` +
+              `<span class="quota-row-label">${escapeHtml(window.petText(it.label))}</span>` +
               `<span class="quota-row-right">` +
                 (it.subText ? `<span class="quota-row-reset">${escapeHtml(it.subText)}</span>` : '') +
                 `<span class="quota-row-pct usage">${escapeHtml(it.valueText || '0')}</span>` +
@@ -1249,7 +1254,7 @@
         const resetTxt = formatResetCountdown(it.resetsAt);
         return `<div class="quota-row">` +
           `<div class="quota-row-top">` +
-            `<span class="quota-row-label">${escapeHtml(it.label)}</span>` +
+            `<span class="quota-row-label">${escapeHtml(window.petText(it.label))}</span>` +
             `<span class="quota-row-right">` +
               (resetTxt ? `<span class="quota-row-reset">${escapeHtml(resetTxt)}</span>` : '') +
               `<span class="quota-row-pct ${l}">${it.remaining}%</span>` +
@@ -1264,10 +1269,10 @@
 
     const cardHtml =
       `<div class="quota-card-head">` +
-        `<span>${escapeHtml(listToShow[0].name)} ${isUsageCard ? '消耗详情' : '额度详情'}</span>` +
+        `<span>${escapeHtml(listToShow[0].name)} ${window.petText(isUsageCard ? '消耗详情' : '额度详情')}</span>` +
         `<span class="quota-card-actions">` +
-          `<button id="quota-btn-refresh" type="button"${quotaRefreshing ? ' disabled' : ''}>${quotaRefreshing ? '刷新中…' : quotaRefreshMessage || '刷新'}</button>` +
-          (isUsageCard || !latestQuota.hasOnWatch ? '' : `<button id="quota-btn-web" type="button">配置</button>`) +
+          `<button id="quota-btn-refresh" type="button"${quotaRefreshing ? ' disabled' : ''}>${window.petText(quotaRefreshing ? '刷新中…' : quotaRefreshMessage || '刷新')}</button>` +
+          (isUsageCard || !latestQuota.hasOnWatch ? '' : `<button id="quota-btn-web" type="button">${window.petText('配置')}</button>`) +
           `<button id="quota-btn-close" type="button" title="收起 (Esc)">×</button>` +
         `</span>` +
       `</div>` + bodyHtml;
@@ -1319,7 +1324,7 @@
   function showPetToast(text, opts = {}) {
     if (!petToast) return;
     if (petToastTimer) { clearTimeout(petToastTimer); petToastTimer = null; }
-    petToast.textContent = text;
+    petToast.textContent = window.petText(text);
     petToast.classList.toggle('warn', !!opts.warn);
     petToast.classList.remove('hidden');
     const ms = opts.durationMs || 4500;
@@ -1585,7 +1590,7 @@
     for (const [name, expiry] of finishedNotices) {
       finishedNotices.delete(name);
       if (expiry < now || settings.aiSentinel === false) continue;
-      playPetScene('surprised', `${name} 好像忙完啦，去看一眼？`, 1400, [587.3, 783.99]);
+      playPetScene('surprised', window.petText('{name} 好像忙完啦，去看一眼？').replace('{name}',()=>name), 1400, [587.3, 783.99]);
       if (finishedNotices.size) scheduleNotice(3400);
       break;
     }
@@ -1639,8 +1644,8 @@
     setTimeout(() => { if (!holdingFile) mouthFile.className = 'hidden'; }, 360);
     const count = result.names.length;
     const name = count === 1 ? result.names[0].replace(/\.[^.]+$/, '').slice(0, 20) : '';
-    const line = count === 1 ? `这个「${name}」太难吃啦！` : `一口气吃了 ${count} 个，嗝～`;
-    const message = result.failed.length ? `吃掉 ${count} 个，还有 ${result.failed.length} 个没放进去。` : line;
+    const line = count === 1 ? window.petText('这个「{name}」太难吃啦！').replace('{name}',()=>name) : window.petText('一口气吃了 {n} 个，嗝～').replace('{n}',count);
+    const message = result.failed.length ? window.petText('吃掉 {n} 个，还有 {failed} 个没放进去。').replace('{n}',count).replace('{failed}',result.failed.length) : line;
     showPetToast(message, { durationMs: 6000 });
     playHappyChime([587.3, 783.99], 0.025);
     if (prefersReducedMotion()) {
@@ -1725,13 +1730,13 @@
     petHeadPat.addEventListener('click', triggerHeadPat);
   }
   stage.addEventListener('click', (e) => {
-    if (selectedProviderId && !e.target.closest('#quota-rings, #quota-card')) {
-      selectedProviderId = null;
+    if (!quotaRings.inert && !e.target.closest('#quota-toggle, #quota-rings, #quota-card')) {
+      expandQuota(false);
       renderQuotaUI();
     }
   });
   stage.addEventListener('dblclick', (e) => {
-    if (e.target.closest('#toolbar, #quota-rings, #quota-card, #net-dot, #net-bubble, #permission-banner, #pet-toast')) return;
+    if (e.target.closest('#quota-toggle, #quota-rings, #quota-card, #net-dot, #net-bubble, #permission-banner, #pet-toast')) return;
     triggerHeadPat();
   });
 
@@ -1781,7 +1786,7 @@
   }
   function isPointOverInteractiveArea(x, y) {
     // 1. 先检查所有可见的 UI 控件与弹窗
-    const interactiveSelectors = ['#toolbar', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '.resize-handle'];
+    const interactiveSelectors = ['#quota-toggle', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '.resize-handle'];
     for (const sel of interactiveSelectors) {
       const els = document.querySelectorAll(sel);
       for (const el of els) {
@@ -1892,22 +1897,10 @@
     }, 180);
   }, { passive: false });
 
-  // ---------- 工具条 ----------
-  const btnSizeDown = document.getElementById('btn-size-down');
-  const btnSizeUp = document.getElementById('btn-size-up');
-  if (btnSizeDown) {
-    btnSizeDown.addEventListener('click', () => {
-      if (window.peanutAPI && peanutAPI.stepSize) peanutAPI.stepSize(-0.1);
-    });
-  }
-  if (btnSizeUp) {
-    btnSizeUp.addEventListener('click', () => {
-      if (window.peanutAPI && peanutAPI.stepSize) peanutAPI.stepSize(0.1);
-    });
-  }
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && selectedProviderId) {
-      selectedProviderId = null;
+    if (e.key === 'Escape' && !quotaRings.inert) {
+      expandQuota(false);
+      quotaToggle.focus();
       renderQuotaUI();
       return;
     }
@@ -1915,16 +1908,6 @@
     if (e.key === '=' || e.key === '+') { e.preventDefault(); peanutAPI.stepSize(0.1); }
     else if (e.key === '-') { e.preventDefault(); peanutAPI.stepSize(-0.1); }
     else if (e.key === '0') { e.preventDefault(); peanutAPI.setSettings({ size: 1.0 }); }
-  });
-  document.getElementById('btn-pause').addEventListener('click', () => {
-    if (window.peanutAPI) peanutAPI.togglePause();
-    else { settings.paused = !settings.paused; applySettings(); }
-  });
-  document.getElementById('btn-settings').addEventListener('click', () => {
-    if (window.peanutAPI) peanutAPI.openSettings();
-  });
-  document.getElementById('btn-hide').addEventListener('click', () => {
-    if (window.peanutAPI) peanutAPI.hidePet();
   });
   document.getElementById('btn-open-monitoring').addEventListener('click', () => {
     if (window.peanutAPI) peanutAPI.openInputMonitoring();
@@ -1934,6 +1917,7 @@
     if (window.peanutAPI) peanutAPI.recheckHook();
   });
 
+  window.addEventListener('pet-language', () => { updateNetDot(); updateStatusChip(); renderQuotaUI(); });
   // 探针钩子（仅供 xvfb 下的自动化验证用，不影响界面与行为）：
   // 外部可通过它直接喂输入事件、读当前帧与状态。
   window.__peanutProbe = {

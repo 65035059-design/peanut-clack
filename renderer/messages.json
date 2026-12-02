@@ -1,0 +1,1042 @@
+{
+ "花生工作台": [
+  "Peanut’s desk",
+  "โต๊ะทำงานของพีนัต"
+ ],
+ "使用指引": [
+  "Quick guide",
+  "คู่มือ"
+ ],
+ "外观与体验": [
+  "Appearance & behavior",
+  "รูปลักษณ์และการใช้งาน"
+ ],
+ "小狗大小": [
+  "Pet size",
+  "ขนาดของพีนัต"
+ ],
+ "恢复默认大小": [
+  "Reset size",
+  "คืนค่าขนาด"
+ ],
+ "显示用量入口": [
+  "Show usage button",
+  "แสดงปุ่มดูการใช้งาน"
+ ],
+ "自动读取本机额度与 MiMo 今日消耗": [
+  "Show local quotas and today’s MiMo usage",
+  "ดูโควตาในเครื่องและการใช้ MiMo วันนี้"
+ ],
+ "显示键名": [
+  "Show key names",
+  "แสดงชื่อปุ่ม"
+ ],
+ "在花生爪子上方显示按键": [
+  "Show pressed keys above Peanut’s paws",
+  "แสดงปุ่มที่กดเหนืออุ้งเท้าพีนัต"
+ ],
+ "透明区域鼠标穿透": [
+  "Click through empty space",
+  "คลิกทะลุพื้นที่ว่าง"
+ ],
+ "空白处不挡底层窗口点击": [
+  "Click the window behind Peanut",
+  "คลิกหน้าต่างด้านหลังพีนัตได้"
+ ],
+ "久坐喝水提醒": [
+  "Water reminders",
+  "เตือนดื่มน้ำ"
+ ],
+ "连续活跃 45 分钟后花生提醒": [
+  "After 45 minutes of activity",
+  "หลังใช้งานต่อเนื่อง 45 นาที"
+ ],
+ "敲键声": [
+  "Typing sounds",
+  "เสียงพิมพ์"
+ ],
+ "开启后选择轴体并试听": [
+  "Choose a switch to hear a preview",
+  "เลือกสวิตช์เพื่อฟังตัวอย่างเสียง"
+ ],
+ "开机自动启动": [
+  "Open at login",
+  "เปิดเมื่อเข้าสู่ระบบ"
+ ],
+ "登录系统后自动叫出花生": [
+  "Bring Peanut back when you sign in",
+  "ให้พีนัตปรากฏเมื่อเข้าสู่ระบบ"
+ ],
+ "花生陪班": [
+  "At work with Peanut",
+  "ทำงานกับพีนัต"
+ ],
+ "AI 完工哨兵": [
+  "AI activity alerts",
+  "แจ้งเตือนงาน AI"
+ ],
+ "本机 AI 安静约半分钟后轻声提醒": [
+  "Notify when local AI has been quiet for 30 seconds",
+  "แจ้งเตือนเมื่อ AI ในเครื่องเงียบไปประมาณ 30 วินาที"
+ ],
+ "时段生物钟": [
+  "Daily greetings",
+  "ทักทายตามเวลา"
+ ],
+ "早安、饭点和深夜，等你停手再提醒": [
+  "Peanut greets you during breaks",
+  "พีนัตจะทักเมื่อคุณพักมือ"
+ ],
+ "拖文件给花生": [
+  "Drop files on Peanut",
+  "ลากไฟล์ให้พีนัต"
+ ],
+ "拖到花生身上，确认后放入废纸篓": [
+  "Confirm before moving dropped files to Trash",
+  "ยืนยันก่อนย้ายไฟล์ไปถังขยะ"
+ ],
+ "花生翻译 · ⌘⇧Y": [
+  "Translate · ⌘⇧Y",
+  "แปลภาษา · ⌘⇧Y"
+ ],
+ "今日搬砖小票": [
+  "Today’s activity",
+  "กิจกรรมวันนี้"
+ ],
+ "投喂小零食": [
+  "Give a treat",
+  "ให้ขนม"
+ ],
+ "收起花生": [
+  "Hide Peanut",
+  "ซ่อนพีนัต"
+ ],
+ "显示花生": [
+  "Show Peanut",
+  "แสดงพีนัต"
+ ],
+ "本机 AI 自动雷达": [
+  "Local AI tools",
+  "เครื่องมือ AI ในเครื่อง"
+ ],
+ "刷新": [
+  "Refresh",
+  "รีเฟรช"
+ ],
+ "暂未发现本机 AI 工具。": [
+  "No local AI tools found.",
+  "ไม่พบเครื่องมือ AI ในเครื่อง"
+ ],
+ "正在读取本机用量…": [
+  "Reading local usage…",
+  "กำลังอ่านข้อมูลการใช้งาน…"
+ ],
+ "隐私与同步": [
+  "Privacy & sync",
+  "ความเป็นส่วนตัวและการซิงค์"
+ ],
+ "隐私模式": [
+  "Private mode",
+  "โหมดส่วนตัว"
+ ],
+ "不显示键名气泡，只保留敲键动作": [
+  "Animate typing without displaying key names",
+  "แสดงท่าพิมพ์โดยซ่อนชื่อปุ่ม"
+ ],
+ "暂停键鼠同步": [
+  "Pause input sync",
+  "พักการซิงค์เมาส์และคีย์บอร์ด"
+ ],
+ "花生待机，不响应键盘和鼠标": [
+  "Let Peanut rest while you work",
+  "ให้พีนัตพักระหว่างที่คุณทำงาน"
+ ],
+ "关闭": [
+  "Close",
+  "ปิด"
+ ],
+ "控制台款式": [
+  "Keyboards",
+  "คีย์บอร์ด"
+ ],
+ "飞船控制台": [
+  "Spaceship",
+  "ยานอวกาศ"
+ ],
+ "复古全尺寸": [
+  "Retro",
+  "เรโทร"
+ ],
+ "分体人体工学": [
+  "Split",
+  "แยกส่วน"
+ ],
+ "花生翻译": [
+  "Peanut Translate",
+  "พีนัตแปลภาษา"
+ ],
+ "框选屏幕": [
+  "Capture to translate",
+  "เลือกพื้นที่เพื่อแปล"
+ ],
+ "拖动鼠标，选取要翻译的区域": [
+  "Drag to select an area",
+  "ลากเพื่อเลือกพื้นที่ที่ต้องการแปล"
+ ],
+ "自动复制截图": [
+  "Copy screenshots automatically",
+  "คัดลอกภาพหน้าจออัตโนมัติ"
+ ],
+ "原文": [
+  "Source text",
+  "ข้อความต้นฉบับ"
+ ],
+ "输入或粘贴文字…": [
+  "Type or paste text…",
+  "พิมพ์หรือวางข้อความ…"
+ ],
+ "取消翻译": [
+  "Cancel translation",
+  "ยกเลิกการแปล"
+ ],
+ "翻译文字": [
+  "Translate text",
+  "แปลข้อความ"
+ ],
+ "译文": [
+  "Translation",
+  "คำแปล"
+ ],
+ "已复制": [
+  "Copied",
+  "คัดลอกแล้ว"
+ ],
+ "复制译文": [
+  "Copy text",
+  "คัดลอกคำแปล"
+ ],
+ "复制截图": [
+  "Copy image",
+  "คัดลอกภาพ"
+ ],
+ "翻译设置": [
+  "Translation settings",
+  "ตั้งค่าการแปล"
+ ],
+ "翻译方式": [
+  "Translation method",
+  "วิธีแปล"
+ ],
+ "本机翻译（离线）": [
+  "On-device (offline)",
+  "ในเครื่อง (ออฟไลน์)"
+ ],
+ "API 翻译": [
+  "API translation",
+  "แปลผ่าน API"
+ ],
+ "识别出的文字会发送到配置的翻译服务。": [
+  "Recognized text is sent to your translation service.",
+  "ข้อความที่อ่านได้จะถูกส่งไปยังบริการแปลที่คุณตั้งค่าไว้"
+ ],
+ "API 完整地址": [
+  "API endpoint",
+  "ที่อยู่ API"
+ ],
+ "模型名称": [
+  "Model name",
+  "ชื่อโมเดล"
+ ],
+ "API 密钥": [
+  "API key",
+  "คีย์ API"
+ ],
+ "留空可继续使用已保存的密钥。": [
+  "Leave blank to keep the saved key.",
+  "เว้นว่างเพื่อใช้คีย์เดิม"
+ ],
+ "密钥加密保存在本机。": [
+  "Your key is encrypted on this device.",
+  "คีย์ถูกเข้ารหัสและเก็บไว้ในเครื่อง"
+ ],
+ "保存 API 设置": [
+  "Save API settings",
+  "บันทึกการตั้งค่า API"
+ ],
+ "启用 API 翻译": [
+  "Enable API translation",
+  "เปิดใช้การแปลผ่าน API"
+ ],
+ "框选时复制截图": [
+  "Copy screenshots on capture",
+  "คัดลอกภาพเมื่อเลือกพื้นที่"
+ ],
+ "译文显示方式": [
+  "Result view",
+  "รูปแบบคำแปล"
+ ],
+ "对照": [
+  "Compare",
+  "เทียบ"
+ ],
+ "覆盖": [
+  "Overlay",
+  "ซ้อนทับ"
+ ],
+ "框选快捷键": [
+  "Capture shortcut",
+  "ปุ่มลัดเลือกพื้นที่"
+ ],
+ "请直接按键…": [
+  "Press keys…",
+  "กดปุ่ม…"
+ ],
+ "录入快捷键": [
+  "Record shortcut",
+  "บันทึกปุ่มลัด"
+ ],
+ "停用快捷键": [
+  "Disable shortcut",
+  "ปิดปุ่มลัด"
+ ],
+ "正在读取设置…": [
+  "Loading settings…",
+  "กำลังโหลดการตั้งค่า…"
+ ],
+ "鼠标拖动": [
+  "drag",
+  "ลากเมาส์"
+ ],
+ "花生正在翻译…": [
+  "Translating…",
+  "กำลังแปล…"
+ ],
+ "翻译中": [
+  "Translating",
+  "กำลังแปล"
+ ],
+ "未完成": [
+  "Incomplete",
+  "ไม่สำเร็จ"
+ ],
+ "全文": [
+  "Full text",
+  "ฉบับเต็ม"
+ ],
+ "中 → 英": [
+  "ZH → EN",
+  "จีน → อังกฤษ"
+ ],
+ "英 → 中": [
+  "EN → ZH",
+  "อังกฤษ → จีน"
+ ],
+ "请重试": [
+  "Retry",
+  "ลองอีกครั้ง"
+ ],
+ "用量": [
+  "Usage",
+  "การใช้งาน"
+ ],
+ "暂停同步": [
+  "Pause sync",
+  "พักการซิงค์"
+ ],
+ "恢复同步": [
+  "Resume sync",
+  "ซิงค์ต่อ"
+ ],
+ "刷新 AI 用量": [
+  "Refresh AI usage",
+  "รีเฟรชการใช้งาน AI"
+ ],
+ "透明区鼠标穿透": [
+  "Click through empty space",
+  "คลิกทะลุพื้นที่ว่าง"
+ ],
+ "开机自启": [
+  "Open at login",
+  "เปิดเมื่อเข้าสู่ระบบ"
+ ],
+ "键盘音效": [
+  "Keyboard sounds",
+  "เสียงคีย์บอร์ด"
+ ],
+ "设置…": [
+  "Settings…",
+  "ตั้งค่า…"
+ ],
+ "退出": [
+  "Quit",
+  "ออก"
+ ],
+ "花生翻译（⌘⇧Y）": [
+  "Translate (⌘⇧Y)",
+  "แปลภาษา (⌘⇧Y)"
+ ],
+ "花生接住了": [
+  "Peanut caught it",
+  "พีนัตรับไว้แล้ว"
+ ],
+ "正在确认文件…": [
+  "Checking files…",
+  "กำลังตรวจสอบไฟล์…"
+ ],
+ "要把这个文件扔进废纸篓吗？": [
+  "Move this file to Trash?",
+  "ย้ายไฟล์นี้ไปถังขยะไหม"
+ ],
+ "文件会进入废纸篓，可以找回来。": [
+  "You can restore files from Trash.",
+  "คุณกู้คืนไฟล์จากถังขยะได้"
+ ],
+ "留着": [
+  "Keep",
+  "เก็บไว้"
+ ],
+ "正在放入…": [
+  "Moving…",
+  "กำลังย้าย…"
+ ],
+ "扔进去": [
+  "Move to Trash",
+  "ย้ายไปถังขยะ"
+ ],
+ "你好，我是花生": [
+  "Hi, I’m Peanut",
+  "สวัสดี ฉันชื่อพีนัต"
+ ],
+ "你敲键盘，我跟着敲。也可以摸摸我的头。": [
+  "I type along with you. You can pet my head, too.",
+  "คุณพิมพ์ ฉันก็พิมพ์ด้วย ลูบหัวฉันได้นะ"
+ ],
+ "找个舒服的位置": [
+  "Make yourself comfortable",
+  "เลือกที่นั่งสบาย ๆ"
+ ],
+ "拖动控制台挪位置，拖住一角调大小。": [
+  "Drag the keyboard to move me. Drag a corner to resize.",
+  "ลากคีย์บอร์ดเพื่อย้าย ลากมุมเพื่อปรับขนาด"
+ ],
+ "随时收起花生": [
+  "Hide or show Peanut",
+  "ซ่อนหรือแสดงพีนัต"
+ ],
+ "按": [
+  "Press",
+  "กด"
+ ],
+ "收起，再按一次就回来。": [
+  "to hide me. Press again to bring me back.",
+  "เพื่อซ่อนฉัน กดอีกครั้งเพื่อเรียกกลับ"
+ ],
+ "框选即翻译": [
+  "Capture to translate",
+  "เลือกพื้นที่เพื่อแปล"
+ ],
+ "，拖动鼠标框选屏幕上的文字。": [
+  "then drag across text on your screen.",
+  "แล้วลากเลือกข้อความบนหน้าจอ"
+ ],
+ "制作": [
+  "Created by",
+  "ผู้สร้าง"
+ ],
+ "知道了": [
+  "Got it",
+  "เข้าใจแล้ว"
+ ],
+ "在设置里点「新手指引」可以再看。": [
+  "Open Quick guide in Settings to see this again.",
+  "เปิดคู่มือในการตั้งค่าเพื่อดูอีกครั้ง"
+ ],
+ "九天青年工作室": [
+  "Jiutian Youth Studio",
+  "Jiutian Youth Studio"
+ ],
+ "今日按键": [
+  "Keystrokes",
+  "จำนวนครั้งที่กดปุ่ม"
+ ],
+ "最高手速": [
+  "Peak speed",
+  "ความเร็วสูงสุด"
+ ],
+ "陪班时长": [
+  "Time together",
+  "เวลาที่อยู่ด้วยกัน"
+ ],
+ "摸头次数": [
+  "Head pats",
+  "จำนวนครั้งที่ลูบหัว"
+ ],
+ "零食库存": [
+  "Treats left",
+  "ขนมที่เหลือ"
+ ],
+ "次": [
+  "times",
+  "ครั้ง"
+ ],
+ "分钟": [
+  "min",
+  "นาที"
+ ],
+ "键/分钟": [
+  "keys/min",
+  "ปุ่ม/นาที"
+ ],
+ "块": [
+  "treats",
+  "ชิ้น"
+ ],
+ "正在读取…": [
+  "Loading…",
+  "กำลังโหลด…"
+ ],
+ "AI 用量": [
+  "AI usage",
+  "การใช้งาน AI"
+ ],
+ "配置": [
+  "Configure",
+  "ตั้งค่า"
+ ],
+ "暂无此项用量。": [
+  "No usage data available.",
+  "ยังไม่มีข้อมูลการใช้งาน"
+ ],
+ "轻柔合成": [
+  "Soft synth",
+  "เสียงสังเคราะห์นุ่ม"
+ ],
+ "奥利奥麻将音": [
+  "Oreo thock",
+  "โอรีโอเสียงทุ้ม"
+ ],
+ "紫晶清脆轴": [
+  "Crystal purple",
+  "คริสตัลเพอร์เพิล"
+ ],
+ "樱桃青轴": [
+  "Cherry Blue",
+  "เชอร์รีบลู"
+ ],
+ "樱桃茶轴": [
+  "Cherry Brown",
+  "เชอร์รีบราวน์"
+ ],
+ "静电容 Topre": [
+  "Topre",
+  "โทเพร"
+ ],
+ "已保存。": [
+  "Saved.",
+  "บันทึกแล้ว"
+ ],
+ "正在保存…": [
+  "Saving…",
+  "กำลังบันทึก…"
+ ],
+ "已取消。": [
+  "Cancelled.",
+  "ยกเลิกแล้ว"
+ ],
+ "正在翻译…": [
+  "Translating…",
+  "กำลังแปล…"
+ ],
+ "已更新": [
+  "Updated",
+  "อัปเดตแล้ว"
+ ],
+ "刷新中…": [
+  "Refreshing…",
+  "กำลังรีเฟรช…"
+ ],
+ "刷新失败，请重试": [
+  "Refresh failed. Try again.",
+  "รีเฟรชไม่สำเร็จ ลองอีกครั้ง"
+ ],
+ "设置未能保存，请重试。": [
+  "Could not save settings. Try again.",
+  "บันทึกการตั้งค่าไม่สำเร็จ ลองอีกครั้ง"
+ ],
+ "按一个键或同时按两个键，松开后保存。按 Esc 取消。": [
+  "Hold one or two keys. Release to save or press Esc to cancel.",
+  "กดหนึ่งหรือสองปุ่มพร้อมกัน ปล่อยเพื่อบันทึก หรือกด Esc เพื่อยกเลิก"
+ ],
+ "已取消录入。": [
+  "Shortcut recording cancelled.",
+  "ยกเลิกการบันทึกปุ่มลัดแล้ว"
+ ],
+ "跟随系统": [
+  "System language",
+  "ตามระบบ"
+ ],
+ "迷你": [
+  "Mini",
+  "เล็ก"
+ ],
+ "标准": [
+  "Standard",
+  "ปกติ"
+ ],
+ "小巧": [
+  "Compact",
+  "กะทัดรัด"
+ ],
+ "大号": [
+  "Large",
+  "ใหญ่"
+ ],
+ "超大": [
+  "Extra large",
+  "ใหญ่มาก"
+ ],
+ "超迷你": [
+  "Tiny",
+  "จิ๋ว"
+ ],
+ "Peanut Clack 设置": [
+  "Peanut Clack Settings",
+  "การตั้งค่า Peanut Clack"
+ ],
+ "Peanut Clack 新手指引": [
+  "Meet Peanut",
+  "รู้จักพีนัต"
+ ],
+ "花生译文": [
+  "Translation result",
+  "ผลการแปล"
+ ],
+ "花生接住了文件": [
+  "Move files to Trash",
+  "ย้ายไฟล์ไปถังขยะ"
+ ],
+ "AI 用量详情": [
+  "AI usage details",
+  "รายละเอียดการใช้งาน AI"
+ ],
+ "网络": [
+  "Network",
+  "เครือข่าย"
+ ],
+ "断网时询问修网络": [
+  "Offer network repair",
+  "เสนอให้ซ่อมเครือข่าย"
+ ],
+ "平时不测网，点击状态灯可手动检查": [
+  "Click the status light to check your connection",
+  "คลิกไฟสถานะเพื่อตรวจสอบการเชื่อมต่อ"
+ ],
+ "断网时花生主动问": [
+  "Offer network repair when offline",
+  "เสนอให้ซ่อมเครือข่ายเมื่อออฟไลน์"
+ ],
+ "花生": [
+  "Peanut",
+  "พีนัต"
+ ],
+ "拖入文件": [
+  "Drop files",
+  "วางไฟล์"
+ ],
+ "点一下摸摸花生头": [
+  "Pet Peanut",
+  "ลูบหัวพีนัต"
+ ],
+ "点一下收起": [
+  "Click to dismiss",
+  "คลิกเพื่อปิด"
+ ],
+ "网络正常，点一下立即检查": [
+  "Online. Click to check.",
+  "ออนไลน์ คลิกเพื่อตรวจสอบ"
+ ],
+ "网络已断开，点一下立即检查": [
+  "Offline. Click to check.",
+  "ออฟไลน์ คลิกเพื่อตรวจสอบ"
+ ],
+ "按住拖角放大/缩小（四角均可）": [
+  "Drag a corner to resize",
+  "ลากมุมเพื่อปรับขนาด"
+ ],
+ "打开设置": [
+  "Open Settings",
+  "เปิดการตั้งค่า"
+ ],
+ "重新检查": [
+  "Check again",
+  "ตรวจสอบอีกครั้ง"
+ ],
+ "已暂停": [
+  "Paused",
+  "พักอยู่"
+ ],
+ "已刷新": [
+  "Refreshed",
+  "รีเฟรชแล้ว"
+ ],
+ "刷新失败": [
+  "Refresh failed",
+  "รีเฟรชไม่สำเร็จ"
+ ],
+ "立即刷新 AI 额度与用量": [
+  "Refresh AI usage",
+  "รีเฟรชการใช้งาน AI"
+ ],
+ "今天的键盘很忙，花生的尾巴也是。": [
+  "Busy keyboard, busy tail.",
+  "วันนี้ทั้งคีย์บอร์ดทั้งหางพีนัตขยับไม่หยุดเลย"
+ ],
+ "摸头收到，陪班服务继续。": [
+  "Thanks for the pats. I’m right here.",
+  "ขอบคุณที่ลูบหัว ฉันจะนั่งเป็นเพื่อนนะ"
+ ],
+ "今天的座位，花生帮你留着。": [
+  "I saved you a seat.",
+  "ฉันจองที่นั่งให้แล้วนะ"
+ ],
+ "小票暂时读不到，请关上再试一次。": [
+  "Could not load today’s activity. Reopen to retry.",
+  "โหลดกิจกรรมไม่ได้ โปรดปิดแล้วลองเปิดใหม่"
+ ],
+ "5小时": [
+  "5 hours",
+  "5 ชั่วโมง"
+ ],
+ "7天": [
+  "7 days",
+  "7 วัน"
+ ],
+ "每周": [
+  "Weekly",
+  "รายสัปดาห์"
+ ],
+ "额度详情": [
+  "quota",
+  "โควตา"
+ ],
+ "消耗详情": [
+  "usage",
+  "การใช้งาน"
+ ],
+ "已同步": [
+  "Updated",
+  "อัปเดตเมื่อ"
+ ],
+ "即将重置": [
+  "Resetting soon",
+  "ใกล้รีเซ็ต"
+ ],
+ "今日总计": [
+  "Today’s total",
+  "ยอดรวมวันนี้"
+ ],
+ "今日净读写": [
+  "Net reads & writes today",
+  "ยอดอ่านเขียนสุทธิวันนี้"
+ ],
+ "近 7 天总计": [
+  "Last 7 days",
+  "รวม 7 วัน"
+ ],
+ "今日输入/输出": [
+  "Input/output today",
+  "อินพุต/เอาต์พุตวันนี้"
+ ],
+ "今日活跃会话": [
+  "Active sessions today",
+  "เซสชันที่ใช้งานวันนี้"
+ ],
+ "近 7 天会话": [
+  "Sessions in 7 days",
+  "เซสชันใน 7 วัน"
+ ],
+ "本机直读": [
+  "Local data",
+  "ข้อมูลในเครื่อง"
+ ],
+ "自动探测": [
+  "Auto-detected",
+  "ตรวจพบอัตโนมัติ"
+ ],
+ "自动识别": [
+  "Auto-detected",
+  "ตรวจพบอัตโนมัติ"
+ ],
+ "小米 MiMo": [
+  "Xiaomi MiMo",
+  "Xiaomi MiMo"
+ ],
+ "本机 MiMo 数据库": [
+  "Local MiMo database",
+  "ฐานข้อมูล MiMo ในเครื่อง"
+ ],
+ "本机 OpenCode 数据库": [
+  "Local OpenCode database",
+  "ฐานข้อมูล OpenCode ในเครื่อง"
+ ],
+ "本机 Claude 日志": [
+  "Local Claude logs",
+  "บันทึก Claude ในเครื่อง"
+ ],
+ "本机 Codex 会话": [
+  "Local Codex sessions",
+  "เซสชัน Codex ในเครื่อง"
+ ],
+ "onWatch 实时额度": [
+  "Live quotas from onWatch",
+  "โควตาปัจจุบันจาก onWatch"
+ ],
+ "近7天无用量": [
+  "No usage in 7 days",
+  "ไม่มีการใช้งานใน 7 วัน"
+ ],
+ "汪~ 摸摸头 ✨": [
+  "Woof! Head pats ✨",
+  "โฮ่ง! ลูบหัวหน่อย ✨"
+ ],
+ "花生陪你一起冲！": [
+  "You’ve got this. I’m here!",
+  "สู้ไปด้วยกันนะ!"
+ ],
+ "别光撸我，快写代码~": [
+  "One more pat, then back to code!",
+  "ลูบอีกทีแล้วกลับไปเขียนโค้ดนะ!"
+ ],
+ "咕噜噜…很舒服 🐾": [
+  "Mmm… that’s the spot 🐾",
+  "อืม… สบายจัง 🐾"
+ ],
+ "今天也要顺顺利利！": [
+  "Hope today goes smoothly!",
+  "ขอให้วันนี้ราบรื่นนะ!"
+ ],
+ "早呀！花生陪你开工。": [
+  "Morning! Ready to work together?",
+  "อรุณสวัสดิ์ มาเริ่มงานด้วยกันนะ"
+ ],
+ "午饭时间到了，吃口热乎的吧。": [
+  "Time for a lunch break.",
+  "พักกินมื้อเที่ยงกันเถอะ"
+ ],
+ "晚饭时间到了，先去吃饭吧。": [
+  "Dinner time. Take a break!",
+  "ถึงมื้อเย็นแล้ว พักกินข้าวกัน"
+ ],
+ "哈欠……夜深啦，早点休息。": [
+  "Yawn… getting late. Rest soon.",
+  "หาว… ดึกแล้ว พักผ่อนนะ"
+ ],
+ "啊呜！这块好吃。": [
+  "Nom! That’s a tasty treat.",
+  "งั่ม! ขนมอร่อยจัง"
+ ],
+ "连续敲了 45 分钟啦，喝口水歇 3 分钟吧 💧": [
+  "45 minutes of typing! Take a 3-minute water break 💧",
+  "พิมพ์มา 45 นาทีแล้ว พักดื่มน้ำสัก 3 นาทีนะ 💧"
+ ],
+ "这些文件暂时接不住，请再试一次。": [
+  "Couldn’t catch those files. Try again.",
+  "รับไฟล์ไม่ได้ ลองอีกครั้งนะ"
+ ],
+ "这个文件暂时放不进废纸篓，请检查后再试。": [
+  "Couldn’t move this file to Trash. Check it and retry.",
+  "ย้ายไฟล์ไปถังขยะไม่ได้ โปรดตรวจสอบแล้วลองอีกครั้ง"
+ ],
+ "读取文件失败，请点“留着”后重试。": [
+  "Couldn’t read the files. Choose Keep and try again.",
+  "อ่านไฟล์ไม่ได้ เลือกเก็บไว้แล้วลองอีกครั้ง"
+ ],
+ "操作未完成，请重试或点“留着”。": [
+  "Couldn’t move the files. Retry or choose Keep.",
+  "ย้ายไฟล์ไม่สำเร็จ ลองอีกครั้งหรือเลือกเก็บไว้"
+ ],
+ "截图复制设置未保存，请重试。": [
+  "Couldn’t save your screenshot preference. Try again.",
+  "บันทึกการตั้งค่าภาพหน้าจอไม่ได้ ลองอีกครั้ง"
+ ],
+ "设置保存失败，请重试。": [
+  "Couldn’t save settings. Try again.",
+  "บันทึกการตั้งค่าไม่ได้ ลองอีกครั้ง"
+ ],
+ "翻译失败，请重试。": [
+  "Translation failed. Try again.",
+  "แปลไม่สำเร็จ ลองอีกครั้ง"
+ ],
+ "框选屏幕文字，按 Esc 取消。": [
+  "Drag over text. Press Esc to cancel.",
+  "ลากเลือกข้อความ กด Esc เพื่อยกเลิก"
+ ],
+ "截图失败，请重试。": [
+  "Capture failed. Try again.",
+  "จับภาพไม่สำเร็จ ลองอีกครั้ง"
+ ],
+ "设置读取失败，请重新打开翻译窗口。": [
+  "Couldn’t read settings. Reopen Translate.",
+  "อ่านการตั้งค่าไม่ได้ เปิดหน้าต่างแปลอีกครั้ง"
+ ],
+ "暂不支持这个键，请换一个键。": [
+  "This key isn’t supported. Try another.",
+  "ยังไม่รองรับปุ่มนี้ โปรดเลือกปุ่มอื่น"
+ ],
+ "最多录入两个键，请重新录入。": [
+  "Use at most two keys. Try again.",
+  "ใช้ได้ไม่เกินสองปุ่ม โปรดลองใหม่"
+ ],
+ "已切换为本机翻译。": [
+  "Switched to on-device translation.",
+  "เปลี่ยนเป็นการแปลในเครื่องแล้ว"
+ ],
+ "已保存 API 设置。": [
+  "API settings saved.",
+  "บันทึกการตั้งค่า API แล้ว"
+ ],
+ "已停用框选快捷键。": [
+  "Capture shortcut disabled.",
+  "ปิดปุ่มลัดเลือกพื้นที่แล้ว"
+ ],
+ "复制失败，请重试。": [
+  "Copy failed. Try again.",
+  "คัดลอกไม่ได้ ลองอีกครั้ง"
+ ],
+ "正在处理上一张截图。": [
+  "Still processing the previous capture.",
+  "กำลังประมวลผลภาพก่อนหน้า"
+ ],
+ "截图失败，请检查系统的屏幕录制权限。": [
+  "Capture failed. Check Screen Recording permission.",
+  "จับภาพไม่ได้ ตรวจสอบสิทธิ์การบันทึกหน้าจอ"
+ ],
+ "请输入要翻译的文字。": [
+  "Enter text to translate.",
+  "ใส่ข้อความที่ต้องการแปล"
+ ],
+ "文字太长，请控制在 2 万字以内。": [
+  "Use 20,000 characters or fewer.",
+  "ใส่ข้อความไม่เกิน 20,000 ตัวอักษร"
+ ],
+ "请输入完整的 API 地址。": [
+  "Enter the full API endpoint.",
+  "ใส่ที่อยู่ API แบบเต็ม"
+ ],
+ "请填写模型名称和密钥。": [
+  "Enter the model name and API key.",
+  "ใส่ชื่อโมเดลและคีย์ API"
+ ],
+ "远程 API 地址需要使用 HTTPS。": [
+  "Remote API endpoints require HTTPS.",
+  "ที่อยู่ API ระยะไกลต้องใช้ HTTPS"
+ ],
+ "请录入一个或两个不同的键。": [
+  "Choose one key or two different keys.",
+  "เลือกหนึ่งปุ่มหรือสองปุ่มที่ไม่ซ้ำกัน"
+ ],
+ "API 没有返回译文。": [
+  "The API returned no translation.",
+  "API ไม่ส่งคำแปลกลับมา"
+ ],
+ "空格": [
+  "Space",
+  "เว้นวรรค"
+ ],
+ "回车": [
+  "Enter",
+  "Enter"
+ ],
+ "退格": [
+  "Backspace",
+  "Backspace"
+ ],
+ "删除": [
+  "Delete",
+  "Delete"
+ ],
+ "这个「{name}」太难吃啦！": [
+  "“{name}” tastes awful!",
+  "“{name}” ไม่อร่อยเลย!"
+ ],
+ "一口气吃了 {n} 个，嗝～": [
+  "Ate {n} in one go. Burp!",
+  "กินไป {n} ชิ้นรวดเดียว เอิ๊ก!"
+ ],
+ "吃掉 {n} 个，还有 {failed} 个没放进去。": [
+  "Moved {n} to Trash. {failed} could not be moved.",
+  "ย้ายไปถังขยะ {n} ไฟล์ ย้ายไม่ได้ {failed} ไฟล์"
+ ],
+ "{name} 好像忙完啦，去看一眼？": [
+  "Looks like {name} is done. Take a look?",
+  "ดูเหมือน {name} จะเสร็จแล้ว ไปดูกันไหม"
+ ],
+ "API 返回错误（{code}），请检查配置。": [
+  "API error {code}. Check your settings.",
+  "API ผิดพลาด {code} โปรดตรวจสอบการตั้งค่า"
+ ],
+ "请先填写 API 地址和模型名称。": [
+  "Enter the API endpoint and model name first.",
+  "ใส่ที่อยู่ API และชื่อโมเดลก่อน"
+ ],
+ "请先填写 API 地址、模型名称和密钥。": [
+  "Enter the API endpoint, model name and key first.",
+  "ใส่ที่อยู่ API ชื่อโมเดล และคีย์ก่อน"
+ ],
+ "API 地址需要使用 HTTPS，本机服务可使用 HTTP。": [
+  "Use HTTPS, or HTTP for a local service.",
+  "ใช้ HTTPS หรือใช้ HTTP สำหรับบริการในเครื่อง"
+ ],
+ "截图或识字失败，请检查屏幕录制权限。": [
+  "Capture or text recognition failed. Check Screen Recording permission.",
+  "จับภาพหรืออ่านข้อความไม่สำเร็จ โปรดตรวจสอบสิทธิ์บันทึกหน้าจอ"
+ ],
+ "翻译失败。": [
+  "Translation failed.",
+  "แปลไม่สำเร็จ"
+ ],
+ "截图识字失败。": [
+  "Could not read text from the screenshot.",
+  "อ่านข้อความในภาพไม่ได้"
+ ],
+ "系统安全存储不可用，无法保存密钥。": [
+  "Secure storage is unavailable. Could not save your key.",
+  "ที่เก็บข้อมูลที่ปลอดภัยไม่พร้อมใช้งาน บันทึกคีย์ไม่ได้"
+ ],
+ "鼠标快捷方式启动失败。": [
+  "Could not start the capture shortcut.",
+  "เริ่มปุ่มลัดเลือกพื้นที่ไม่ได้"
+ ],
+ "鼠标快捷方式需要在系统设置中允许花生使用辅助功能。": [
+  "Allow Peanut under Accessibility in System Settings to use the capture shortcut.",
+  "อนุญาตพีนัตในการช่วยการเข้าถึงของระบบเพื่อใช้ปุ่มลัดเลือกพื้นที่"
+ ],
+ "网络是通的。": [
+  "You’re online.",
+  "เชื่อมต่ออินเทอร์เน็ตแล้ว"
+ ],
+ "正在检查网络…": [
+  "Checking connection…",
+  "กำลังตรวจสอบการเชื่อมต่อ…"
+ ],
+ "现在确实断网了。": [
+  "You’re offline.",
+  "ไม่มีการเชื่อมต่ออินเทอร์เน็ต"
+ ],
+ "没开「输入监控」权限，小狗听不到全局键盘，现为演示模式（在宠窗里敲键盘也会动）。": [
+  "Allow Input Monitoring for Peanut to respond outside its window. Demo mode is active.",
+  "อนุญาตการตรวจสอบอินพุตเพื่อให้พีนัตตอบสนองนอกหน้าต่าง ขณะนี้อยู่ในโหมดสาธิต"
+ ],
+ "全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。": [
+  "Global input is unavailable. Try typing inside Peanut’s window.",
+  "อ่านอินพุตทั้งระบบไม่ได้ ลองพิมพ์ในหน้าต่างพีนัต"
+ ],
+ "全局监听不可用，小狗现为演示模式（在宠窗里敲键盘也会动）。以管理员身份运行一次一般就能恢复。": [
+  "Global input is unavailable. Try running once as administrator.",
+  "อ่านอินพุตทั้งระบบไม่ได้ ลองเปิดด้วยสิทธิ์ผู้ดูแลระบบ"
+ ],
+ "要把这 {n} 个文件扔进废纸篓吗？": [
+  "Move {n} files to Trash?",
+  "ย้ายไฟล์ {n} รายการไปถังขยะไหม"
+ ]
+}

@@ -1,7 +1,7 @@
 'use strict';
 const esbuild = require('esbuild');
 esbuild.build({
-  entryPoints: ['renderer/settings-astryx.jsx', 'renderer/guide-astryx.jsx', 'renderer/translation-astryx.jsx', 'renderer/receipt-astryx.jsx', 'renderer/trash-confirm-astryx.jsx', 'renderer/quota-popup-astryx.jsx', 'renderer/translation-result-astryx.jsx'],
+  entryPoints: ['renderer/pet-language.js', 'renderer/settings-astryx.jsx', 'renderer/guide-astryx.jsx', 'renderer/translation-astryx.jsx', 'renderer/receipt-astryx.jsx', 'renderer/trash-confirm-astryx.jsx', 'renderer/quota-popup-astryx.jsx', 'renderer/translation-result-astryx.jsx'],
   outdir: 'renderer/ui',
   bundle: true,
   platform: 'browser',

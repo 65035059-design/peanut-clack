@@ -8,11 +8,11 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-b89a62)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/65035059-design/peanut-clack)](https://github.com/65035059-design/peanut-clack/releases)
-[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)
+[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)
 
 ![Peanut at his keyboard, from the in-app welcome illustration](./assets/guide/peanut-welcome.webp)
 
-**[Download v0.11.2 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
+**[Download v0.15.0 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
 
 ## Meet your new coworker
 
@@ -30,11 +30,11 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 - **Feed him a file.** Drag a file onto Peanut, review the confirmation, and move it to the system Trash. “Keep” is the default choice. This moves the dropped files; it does **not** empty the Trash.
 - **Keep an eye on local AI tools.** The radar reads local Codex, Claude Code, MiMo, and OpenCode activity or usage. Available onWatch data adds quota information. Values depend on the source; local usage is not a universal remaining-quota meter. Completion nudges infer a pause in local activity, rather than receiving an authoritative task-complete event.
 - **A workday with a little rhythm.** A daily receipt tracks keystroke counts, active minutes, and peak typing speed. Every 1,000 keystrokes earns a virtual snack. Time-of-day and break reminders round out the day.
-- **Fit your desk.** Resize from 0.3× to 1.5×, snap to screen edges, and toggle visibility with `⌘⇧H`. Reopen the welcome guide from Settings whenever you need it.
+- **Fit your desk.** Resize from 0.3× to 1.5×, snap to screen edges, switch UI language (Simplified Chinese, English, and Thai), and toggle visibility with `⌘⇧H`. Reopen the welcome guide from Settings whenever you need it.
 
 ## Download & first launch
 
-1. Open the **[v0.11.2 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.11.2)** and download the macOS **arm64 DMG** for Apple Silicon.
+1. Open the **[v0.15.0 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.15.0)** and download the macOS **arm64 DMG** for Apple Silicon.
 2. Open the DMG and drag **Peanut Clack.app** into **Applications**.
 3. Launch the app and follow the welcome guide.
 

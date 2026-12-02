@@ -206,6 +206,7 @@ function createPetWindow() {
   petWindow.setAlwaysOnTop(true, process.platform === 'darwin' ? 'floating' : 'screen-saver');
   petWindow.setVisibleOnAllWorkspaces(true, { visibleOnAllWorkspaces: true });
 
+  petWindow.webContents.on('context-menu', () => buildTrayMenu().popup({ window: petWindow }));
   petWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   petWindow.once('ready-to-show', () => { petWindow?.showInactive(); refreshTray(); });
 
@@ -519,7 +520,20 @@ ipcMain.handle('trash-confirm', async (event) => {
   return { moved, failed };
 });
 
+const { resolveLanguage, translate } = require('./renderer/locale.cjs');
+function currentLanguage() {
+  return resolveLanguage(settings.language, app.getPreferredSystemLanguages()[0] || app.getLocale());
+}
 function buildTrayMenu() {
+  const language = currentLanguage();
+  function localize(item) {
+    if (item.label) {
+      const [label,suffix] = item.label.split(/(?=[（(])/u);
+      item.label = translate(label.trim(),language) + (suffix ? ' '+suffix : '');
+    }
+    if (Array.isArray(item.submenu)) item.submenu.forEach(localize);
+    return item;
+  }
   return Menu.buildFromTemplate([
     {
       label: settings.paused ? '恢复同步' : '暂停同步',
@@ -532,7 +546,7 @@ function buildTrayMenu() {
       click: () => togglePrivacy(),
     },
     {
-      label: '显示 AI 能量环',
+      label: '显示用量入口',
       type: 'checkbox',
       checked: settings.showQuota !== false,
       click: () => toggleShowQuota(),
@@ -604,7 +618,7 @@ function buildTrayMenu() {
     { label: '设置…', click: () => createSettingsWindow() },
     { type: 'separator' },
     { label: '退出', click: () => app.quit() },
-  ]);
+  ].map(localize));
 }
 
 function createTray() {
@@ -1092,6 +1106,7 @@ function runNetfix(mode) {
 
 // ---------- IPC ----------
 ipcMain.handle('open-translation', () => openTranslation());
+ipcMain.handle('get-language', currentLanguage);
 ipcMain.handle('get-settings', () => ({ ...settings }));
 ipcMain.handle('set-settings', (event, patch) => {
   if (event.sender !== settingsWindow?.webContents && event.sender !== petWindow?.webContents) return null;
@@ -1108,7 +1123,11 @@ ipcMain.handle('set-settings', (event, patch) => {
     if (typeof patch.typingSoundPack === 'string') {
       patch.typingSoundPack = validSoundPack(patch.typingSoundPack);
     }
+    if ('language' in patch && !['system','zh-CN','en','th'].includes(patch.language)) delete patch.language;
     settings = { ...settings, ...patch };
+    if (patch.language) {
+      for (const win of BrowserWindow.getAllWindows()) win.webContents.send('ui-language', currentLanguage());
+    }
     if (patch.trashDropEnabled === false) {
       cancelTrash();
       outsidePointerDown = false;

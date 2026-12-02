@@ -91,7 +91,7 @@ Made by **北鱼bobo · 九天青年工作室 (Jiutian Youth Studio)**, with Pea
   <em>The real Peanut.</em>
 </p>
 
-Free and open source under the [MIT License](./LICENSE).
+Source code is free and open source under the [MIT License](./LICENSE). Original Peanut artwork, photography, and branding remain All Rights Reserved — see [ASSETS-LICENSE.md](./ASSETS-LICENSE.md) (free for personal use; no commercial resale or re-skinned re-uploads).
 
 - Recorded switch sounds: [Mechvibes](https://github.com/hainguyents13/mechvibes) (MIT).
 - OCR / translation references: [TextFlow](https://github.com/BA7IEE/TextFlow) and [translate](https://github.com/Arthur-Ficial/translate) (MIT).

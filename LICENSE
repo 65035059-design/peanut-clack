@@ -1,6 +1,9 @@
-MIT License
+MIT License (Source Code)
 
 Copyright (c) 2026 北鱼bobo
+
+Note: This MIT License applies to the original source code of this repository.
+Original character artwork (`assets/dogs/`), guide illustrations/icons (`assets/guide/`, `assets/icon.*`), real Peanut photos/media (`docs/media/`), and the "Peanut Clack" / "花生桌宠" branding are NOT covered by MIT and remain All Rights Reserved — see `ASSETS-LICENSE.md`. Third-party assets and libraries remain under their respective licenses in `THIRD_PARTY/`.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

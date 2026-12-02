@@ -113,7 +113,7 @@ Windows 构建不包含 macOS 原生翻译与手势组件；该命令供开发�
   <em>原型本人：花生。</em>
 </p>
 
-采用 [MIT License](./LICENSE)，免费开源。欢迎 Star、提交 [Issue](https://github.com/65035059-design/peanut-clack/issues)，也欢迎通过 Pull Request 一起完善。
+程序源码采用 [MIT License](./LICENSE) 免费开源；花生原创角色原画、真实照片与品牌标识保留所有权利，详见 [ASSETS-LICENSE.md](./ASSETS-LICENSE.md)（个人免费使用，禁止商业倒卖与换皮上架）。欢迎 Star、提交 [Issue](https://github.com/65035059-design/peanut-clack/issues)，也欢迎通过 Pull Request 一起完善。
 
 - 机械轴体录音来自 [Mechvibes](https://github.com/hainguyents13/mechvibes)（MIT）。
 - OCR / 翻译实现参考 [TextFlow](https://github.com/BA7IEE/TextFlow) 与 [translate](https://github.com/Arthur-Ficial/translate)（MIT）。

@@ -105,7 +105,13 @@ Windows 构建不包含 macOS 原生翻译与手势组件；该命令供开发�
 
 ## 开源与致谢
 
-制作：**北鱼bobo · 九天青年工作室**。花生是这只桌宠的原型。
+制作：**北鱼bobo · 九天青年工作室**。原型是我领养的黑柴「花生」——如果现实里暂时还没办法养一只自己的小狗，先把花生领回你的电脑桌角吧。
+
+<p align="center">
+  <img src="./docs/media/peanut-real.jpg" alt="原型本人：黑柴花生" width="320" />
+  <br />
+  <em>原型本人：花生。</em>
+</p>
 
 采用 [MIT License](./LICENSE)，免费开源。欢迎 Star、提交 [Issue](https://github.com/65035059-design/peanut-clack/issues)，也欢迎通过 Pull Request 一起完善。
 

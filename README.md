@@ -83,7 +83,15 @@ Windows builds do not include the macOS native translation/gesture helpers. The 
 
 ## Credits & license
 
-Made by **北鱼bobo · 九天青年工作室 (Jiutian Youth Studio)**, with Peanut as the inspiration. Free and open source under the [MIT License](./LICENSE).
+Made by **北鱼bobo · 九天青年工作室 (Jiutian Youth Studio)**, with Peanut — the maker's adopted black Shiba Inu — as the inspiration. If you can't keep a real dog by your desk right now, feel free to adopt Peanut onto your screen.
+
+<p align="center">
+  <img src="./docs/media/peanut-real.jpg" alt="The real Peanut, a happy black Shiba Inu" width="320" />
+  <br />
+  <em>The real Peanut.</em>
+</p>
+
+Free and open source under the [MIT License](./LICENSE).
 
 - Recorded switch sounds: [Mechvibes](https://github.com/hainguyents13/mechvibes) (MIT).
 - OCR / translation references: [TextFlow](https://github.com/BA7IEE/TextFlow) and [translate](https://github.com/Arthur-Ficial/translate) (MIT).

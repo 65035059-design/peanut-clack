@@ -6,10 +6,12 @@
       "main.js",
       "ai-radar.js",
       "ai-sentinel.js",
+      "quota-watch.js",
       "pet-day.js",
       "preload.js",
       "renderer/**/*",
-      "assets/dogs/frames/**/*.webp",
+      "assets/dogs/frames-normalized/**/*.webp",
+      "assets/dogs/clips/**/*.webp",
       "assets/desk/styles/**/*",
       "assets/guide/**/*",
       "assets/sounds/**/*",
@@ -78,8 +80,12 @@
     "start": "npm run build:ui && npm run build:native && electron .",
     "build:win": "npm run build:ui && electron-builder --win --x64",
     "build:all": "npm run build:mac && npm run build:win",
-    "build:ui": "node scripts/build-astryx.cjs",
-    "build:native": "node scripts/build-native.cjs"
+    "build:ui": "node scripts/build-clip-manifest.cjs && node scripts/build-astryx.cjs",
+    "build:native": "node scripts/build-native.cjs",
+    "test": "node --test \"test/*.test.cjs\"",
+    "lint": "node scripts/check-syntax.cjs",
+    "test:visual": "electron scripts/visual-regression.cjs",
+    "test:visual:update": "electron scripts/visual-regression.cjs --update"
   },
-  "version": "0.15.0"
+  "version": "0.18.0"
 }

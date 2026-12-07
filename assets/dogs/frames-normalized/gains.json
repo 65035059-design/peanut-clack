@@ -1,0 +1,2055 @@
+{
+  "reference": "peanut-idle.webp",
+  "reference_mean_rgb": [
+    105.73815439317146,
+    95.24783295237464,
+    79.66152648491072
+  ],
+  "strength": 0.85,
+  "gain_range": [
+    0.82,
+    1.18
+  ],
+  "frames": {
+    "peanut-blink.webp": {
+      "before_mean_rgb": [
+        104.92,
+        94.89,
+        79.33
+      ],
+      "gain_rgb": [
+        1.0066,
+        1.0032,
+        1.0036
+      ],
+      "after_mean_rgb": [
+        105.45,
+        95.21,
+        79.63
+      ]
+    },
+    "peanut-both-mid.webp": {
+      "before_mean_rgb": [
+        105.09,
+        94.95,
+        79.79
+      ],
+      "gain_rgb": [
+        1.0053,
+        1.0026,
+        0.9986
+      ],
+      "after_mean_rgb": [
+        105.48,
+        95.17,
+        79.89
+      ]
+    },
+    "peanut-both.webp": {
+      "before_mean_rgb": [
+        106.25,
+        96.0,
+        80.61
+      ],
+      "gain_rgb": [
+        0.9959,
+        0.9934,
+        0.99
+      ],
+      "after_mean_rgb": [
+        105.75,
+        95.5,
+        79.92
+      ]
+    },
+    "peanut-extra-blink-1.webp": {
+      "before_mean_rgb": [
+        111.17,
+        99.52,
+        83.49
+      ],
+      "gain_rgb": [
+        0.9584,
+        0.9635,
+        0.961
+      ],
+      "after_mean_rgb": [
+        106.64,
+        95.96,
+        80.28
+      ]
+    },
+    "peanut-extra-blink-2.webp": {
+      "before_mean_rgb": [
+        111.12,
+        99.45,
+        83.45
+      ],
+      "gain_rgb": [
+        0.9589,
+        0.964,
+        0.9614
+      ],
+      "after_mean_rgb": [
+        106.62,
+        95.96,
+        80.26
+      ]
+    },
+    "peanut-extra-blink-3.webp": {
+      "before_mean_rgb": [
+        111.15,
+        99.48,
+        83.44
+      ],
+      "gain_rgb": [
+        0.9586,
+        0.9639,
+        0.9615
+      ],
+      "after_mean_rgb": [
+        106.63,
+        95.97,
+        80.25
+      ]
+    },
+    "peanut-extra-blink-4.webp": {
+      "before_mean_rgb": [
+        111.5,
+        99.82,
+        83.76
+      ],
+      "gain_rgb": [
+        0.9561,
+        0.9611,
+        0.9585
+      ],
+      "after_mean_rgb": [
+        106.7,
+        96.0,
+        80.33
+      ]
+    },
+    "peanut-extra-blink-5.webp": {
+      "before_mean_rgb": [
+        111.02,
+        99.45,
+        83.54
+      ],
+      "gain_rgb": [
+        0.9596,
+        0.9641,
+        0.9606
+      ],
+      "after_mean_rgb": [
+        106.62,
+        95.96,
+        80.29
+      ]
+    },
+    "peanut-extra-blink-6.webp": {
+      "before_mean_rgb": [
+        110.6,
+        99.01,
+        83.04
+      ],
+      "gain_rgb": [
+        0.9626,
+        0.9677,
+        0.9654
+      ],
+      "after_mean_rgb": [
+        106.53,
+        95.89,
+        80.22
+      ]
+    },
+    "peanut-extra-down-1.webp": {
+      "before_mean_rgb": [
+        112.84,
+        101.03,
+        85.88
+      ],
+      "gain_rgb": [
+        0.9465,
+        0.9513,
+        0.9385
+      ],
+      "after_mean_rgb": [
+        106.89,
+        96.19,
+        80.65
+      ]
+    },
+    "peanut-extra-down-2.webp": {
+      "before_mean_rgb": [
+        109.74,
+        97.53,
+        82.2
+      ],
+      "gain_rgb": [
+        0.969,
+        0.9801,
+        0.9738
+      ],
+      "after_mean_rgb": [
+        106.46,
+        95.71,
+        80.15
+      ]
+    },
+    "peanut-extra-down-3.webp": {
+      "before_mean_rgb": [
+        106.86,
+        94.6,
+        79.39
+      ],
+      "gain_rgb": [
+        0.9911,
+        1.0058,
+        1.003
+      ],
+      "after_mean_rgb": [
+        106.01,
+        95.1,
+        79.51
+      ]
+    },
+    "peanut-extra-down-4.webp": {
+      "before_mean_rgb": [
+        105.49,
+        93.05,
+        77.67
+      ],
+      "gain_rgb": [
+        1.002,
+        1.0201,
+        1.0218
+      ],
+      "after_mean_rgb": [
+        105.61,
+        95.0,
+        79.4
+      ]
+    },
+    "peanut-extra-down-5.webp": {
+      "before_mean_rgb": [
+        102.37,
+        89.97,
+        74.68
+      ],
+      "gain_rgb": [
+        1.028,
+        1.0499,
+        1.0567
+      ],
+      "after_mean_rgb": [
+        105.3,
+        94.52,
+        78.97
+      ]
+    },
+    "peanut-extra-down-6.webp": {
+      "before_mean_rgb": [
+        105.54,
+        93.24,
+        78.03
+      ],
+      "gain_rgb": [
+        1.0016,
+        1.0183,
+        1.0178
+      ],
+      "after_mean_rgb": [
+        105.65,
+        95.02,
+        79.45
+      ]
+    },
+    "peanut-extra-drowsy-1.webp": {
+      "before_mean_rgb": [
+        111.67,
+        99.48,
+        83.93
+      ],
+      "gain_rgb": [
+        0.9548,
+        0.9638,
+        0.9568
+      ],
+      "after_mean_rgb": [
+        106.67,
+        95.94,
+        80.31
+      ]
+    },
+    "peanut-extra-drowsy-2.webp": {
+      "before_mean_rgb": [
+        110.18,
+        97.82,
+        82.21
+      ],
+      "gain_rgb": [
+        0.9657,
+        0.9777,
+        0.9737
+      ],
+      "after_mean_rgb": [
+        106.52,
+        95.75,
+        80.1
+      ]
+    },
+    "peanut-extra-drowsy-3.webp": {
+      "before_mean_rgb": [
+        109.98,
+        97.38,
+        81.78
+      ],
+      "gain_rgb": [
+        0.9672,
+        0.9814,
+        0.9779
+      ],
+      "after_mean_rgb": [
+        106.48,
+        95.71,
+        80.05
+      ]
+    },
+    "peanut-extra-drowsy-4.webp": {
+      "before_mean_rgb": [
+        109.29,
+        96.6,
+        80.85
+      ],
+      "gain_rgb": [
+        0.9724,
+        0.9881,
+        0.9876
+      ],
+      "after_mean_rgb": [
+        106.4,
+        95.59,
+        79.92
+      ]
+    },
+    "peanut-extra-drowsy-5.webp": {
+      "before_mean_rgb": [
+        105.9,
+        93.1,
+        77.38
+      ],
+      "gain_rgb": [
+        0.9987,
+        1.0196,
+        1.025
+      ],
+      "after_mean_rgb": [
+        106.02,
+        95.01,
+        79.34
+      ]
+    },
+    "peanut-extra-drowsy-6.webp": {
+      "before_mean_rgb": [
+        111.54,
+        99.17,
+        83.53
+      ],
+      "gain_rgb": [
+        0.9558,
+        0.9664,
+        0.9606
+      ],
+      "after_mean_rgb": [
+        106.67,
+        95.89,
+        80.23
+      ]
+    },
+    "peanut-extra-ear-1.webp": {
+      "before_mean_rgb": [
+        112.16,
+        100.47,
+        85.38
+      ],
+      "gain_rgb": [
+        0.9513,
+        0.9558,
+        0.9431
+      ],
+      "after_mean_rgb": [
+        106.77,
+        96.1,
+        80.59
+      ]
+    },
+    "peanut-extra-ear-2.webp": {
+      "before_mean_rgb": [
+        111.76,
+        100.17,
+        85.12
+      ],
+      "gain_rgb": [
+        0.9542,
+        0.9583,
+        0.9455
+      ],
+      "after_mean_rgb": [
+        106.71,
+        96.04,
+        80.56
+      ]
+    },
+    "peanut-extra-ear-3.webp": {
+      "before_mean_rgb": [
+        113.0,
+        101.22,
+        86.11
+      ],
+      "gain_rgb": [
+        0.9454,
+        0.9498,
+        0.9364
+      ],
+      "after_mean_rgb": [
+        106.89,
+        96.22,
+        80.69
+      ]
+    },
+    "peanut-extra-ear-4.webp": {
+      "before_mean_rgb": [
+        112.76,
+        100.94,
+        85.81
+      ],
+      "gain_rgb": [
+        0.9471,
+        0.952,
+        0.9391
+      ],
+      "after_mean_rgb": [
+        106.86,
+        96.17,
+        80.63
+      ]
+    },
+    "peanut-extra-ear-5.webp": {
+      "before_mean_rgb": [
+        111.83,
+        99.88,
+        84.84
+      ],
+      "gain_rgb": [
+        0.9537,
+        0.9606,
+        0.9482
+      ],
+      "after_mean_rgb": [
+        106.7,
+        96.01,
+        80.49
+      ]
+    },
+    "peanut-extra-ear-6.webp": {
+      "before_mean_rgb": [
+        111.85,
+        100.09,
+        85.11
+      ],
+      "gain_rgb": [
+        0.9535,
+        0.9589,
+        0.9456
+      ],
+      "after_mean_rgb": [
+        106.73,
+        96.04,
+        80.55
+      ]
+    },
+    "peanut-extra-left-1.webp": {
+      "before_mean_rgb": [
+        111.07,
+        99.62,
+        84.28
+      ],
+      "gain_rgb": [
+        0.9592,
+        0.9627,
+        0.9534
+      ],
+      "after_mean_rgb": [
+        106.6,
+        95.97,
+        80.4
+      ]
+    },
+    "peanut-extra-left-2.webp": {
+      "before_mean_rgb": [
+        110.27,
+        98.79,
+        83.46
+      ],
+      "gain_rgb": [
+        0.9651,
+        0.9695,
+        0.9613
+      ],
+      "after_mean_rgb": [
+        106.51,
+        95.83,
+        80.32
+      ]
+    },
+    "peanut-extra-left-3.webp": {
+      "before_mean_rgb": [
+        109.78,
+        98.3,
+        82.91
+      ],
+      "gain_rgb": [
+        0.9687,
+        0.9736,
+        0.9667
+      ],
+      "after_mean_rgb": [
+        106.41,
+        95.76,
+        80.21
+      ]
+    },
+    "peanut-extra-left-4.webp": {
+      "before_mean_rgb": [
+        109.74,
+        98.31,
+        82.95
+      ],
+      "gain_rgb": [
+        0.969,
+        0.9735,
+        0.9663
+      ],
+      "after_mean_rgb": [
+        106.41,
+        95.76,
+        80.2
+      ]
+    },
+    "peanut-extra-left-5.webp": {
+      "before_mean_rgb": [
+        109.3,
+        97.88,
+        82.58
+      ],
+      "gain_rgb": [
+        0.9723,
+        0.9771,
+        0.9699
+      ],
+      "after_mean_rgb": [
+        106.34,
+        95.7,
+        80.15
+      ]
+    },
+    "peanut-extra-left-6.webp": {
+      "before_mean_rgb": [
+        109.01,
+        97.75,
+        82.52
+      ],
+      "gain_rgb": [
+        0.9745,
+        0.9783,
+        0.9705
+      ],
+      "after_mean_rgb": [
+        106.3,
+        95.68,
+        80.13
+      ]
+    },
+    "peanut-extra-pat-1.webp": {
+      "before_mean_rgb": [
+        106.96,
+        95.86,
+        80.63
+      ],
+      "gain_rgb": [
+        0.9903,
+        0.9946,
+        0.9898
+      ],
+      "after_mean_rgb": [
+        106.11,
+        95.48,
+        79.97
+      ]
+    },
+    "peanut-extra-pat-2.webp": {
+      "before_mean_rgb": [
+        104.73,
+        93.88,
+        79.0
+      ],
+      "gain_rgb": [
+        1.0082,
+        1.0124,
+        1.0072
+      ],
+      "after_mean_rgb": [
+        105.68,
+        95.09,
+        79.62
+      ]
+    },
+    "peanut-extra-pat-3.webp": {
+      "before_mean_rgb": [
+        103.55,
+        92.87,
+        78.24
+      ],
+      "gain_rgb": [
+        1.018,
+        1.0218,
+        1.0155
+      ],
+      "after_mean_rgb": [
+        105.45,
+        94.98,
+        79.54
+      ]
+    },
+    "peanut-extra-pat-4.webp": {
+      "before_mean_rgb": [
+        107.11,
+        96.46,
+        81.69
+      ],
+      "gain_rgb": [
+        0.9891,
+        0.9893,
+        0.9789
+      ],
+      "after_mean_rgb": [
+        106.01,
+        95.53,
+        80.06
+      ]
+    },
+    "peanut-extra-pat-5.webp": {
+      "before_mean_rgb": [
+        110.27,
+        99.76,
+        85.03
+      ],
+      "gain_rgb": [
+        0.9651,
+        0.9616,
+        0.9463
+      ],
+      "after_mean_rgb": [
+        106.44,
+        96.04,
+        80.55
+      ]
+    },
+    "peanut-extra-pat-6.webp": {
+      "before_mean_rgb": [
+        107.19,
+        96.68,
+        81.98
+      ],
+      "gain_rgb": [
+        0.9885,
+        0.9875,
+        0.9759
+      ],
+      "after_mean_rgb": [
+        105.99,
+        95.56,
+        80.09
+      ]
+    },
+    "peanut-extra-right-1.webp": {
+      "before_mean_rgb": [
+        108.85,
+        97.9,
+        82.94
+      ],
+      "gain_rgb": [
+        0.9757,
+        0.9769,
+        0.9664
+      ],
+      "after_mean_rgb": [
+        106.24,
+        95.7,
+        80.23
+      ]
+    },
+    "peanut-extra-right-2.webp": {
+      "before_mean_rgb": [
+        108.77,
+        97.73,
+        82.83
+      ],
+      "gain_rgb": [
+        0.9763,
+        0.9784,
+        0.9675
+      ],
+      "after_mean_rgb": [
+        106.25,
+        95.68,
+        80.19
+      ]
+    },
+    "peanut-extra-right-3.webp": {
+      "before_mean_rgb": [
+        108.56,
+        97.42,
+        82.52
+      ],
+      "gain_rgb": [
+        0.9779,
+        0.981,
+        0.9706
+      ],
+      "after_mean_rgb": [
+        106.24,
+        95.62,
+        80.18
+      ]
+    },
+    "peanut-extra-right-4.webp": {
+      "before_mean_rgb": [
+        107.96,
+        96.95,
+        81.84
+      ],
+      "gain_rgb": [
+        0.9825,
+        0.9851,
+        0.9774
+      ],
+      "after_mean_rgb": [
+        106.13,
+        95.54,
+        80.07
+      ]
+    },
+    "peanut-extra-right-5.webp": {
+      "before_mean_rgb": [
+        107.23,
+        96.02,
+        80.74
+      ],
+      "gain_rgb": [
+        0.9882,
+        0.9931,
+        0.9887
+      ],
+      "after_mean_rgb": [
+        106.08,
+        95.58,
+        79.97
+      ]
+    },
+    "peanut-extra-right-6.webp": {
+      "before_mean_rgb": [
+        107.36,
+        96.02,
+        80.83
+      ],
+      "gain_rgb": [
+        0.9872,
+        0.9931,
+        0.9877
+      ],
+      "after_mean_rgb": [
+        106.11,
+        95.59,
+        79.98
+      ]
+    },
+    "peanut-extra-smile-1.webp": {
+      "before_mean_rgb": [
+        109.84,
+        96.72,
+        81.48
+      ],
+      "gain_rgb": [
+        0.9682,
+        0.9871,
+        0.9811
+      ],
+      "after_mean_rgb": [
+        106.46,
+        95.58,
+        79.99
+      ]
+    },
+    "peanut-extra-smile-2.webp": {
+      "before_mean_rgb": [
+        110.9,
+        97.58,
+        82.39
+      ],
+      "gain_rgb": [
+        0.9605,
+        0.9797,
+        0.9718
+      ],
+      "after_mean_rgb": [
+        106.62,
+        95.71,
+        80.14
+      ]
+    },
+    "peanut-extra-smile-3.webp": {
+      "before_mean_rgb": [
+        110.84,
+        97.05,
+        81.83
+      ],
+      "gain_rgb": [
+        0.9608,
+        0.9843,
+        0.9775
+      ],
+      "after_mean_rgb": [
+        106.63,
+        95.62,
+        80.07
+      ]
+    },
+    "peanut-extra-smile-4.webp": {
+      "before_mean_rgb": [
+        109.77,
+        96.46,
+        81.37
+      ],
+      "gain_rgb": [
+        0.9688,
+        0.9893,
+        0.9821
+      ],
+      "after_mean_rgb": [
+        106.49,
+        95.54,
+        79.98
+      ]
+    },
+    "peanut-extra-smile-5.webp": {
+      "before_mean_rgb": [
+        110.43,
+        96.81,
+        81.71
+      ],
+      "gain_rgb": [
+        0.9639,
+        0.9863,
+        0.9787
+      ],
+      "after_mean_rgb": [
+        106.55,
+        95.57,
+        80.05
+      ]
+    },
+    "peanut-extra-smile-6.webp": {
+      "before_mean_rgb": [
+        111.06,
+        97.63,
+        82.55
+      ],
+      "gain_rgb": [
+        0.9593,
+        0.9793,
+        0.9703
+      ],
+      "after_mean_rgb": [
+        106.63,
+        95.73,
+        80.15
+      ]
+    },
+    "peanut-extra-sniff-1.webp": {
+      "before_mean_rgb": [
+        111.45,
+        99.67,
+        84.81
+      ],
+      "gain_rgb": [
+        0.9564,
+        0.9623,
+        0.9484
+      ],
+      "after_mean_rgb": [
+        106.65,
+        95.94,
+        80.5
+      ]
+    },
+    "peanut-extra-sniff-2.webp": {
+      "before_mean_rgb": [
+        115.7,
+        104.25,
+        89.54
+      ],
+      "gain_rgb": [
+        0.9268,
+        0.9266,
+        0.9062
+      ],
+      "after_mean_rgb": [
+        107.3,
+        96.69,
+        81.2
+      ]
+    },
+    "peanut-extra-sniff-3.webp": {
+      "before_mean_rgb": [
+        114.94,
+        103.56,
+        89.02
+      ],
+      "gain_rgb": [
+        0.932,
+        0.9318,
+        0.9106
+      ],
+      "after_mean_rgb": [
+        107.17,
+        96.58,
+        81.15
+      ]
+    },
+    "peanut-extra-sniff-4.webp": {
+      "before_mean_rgb": [
+        115.26,
+        103.9,
+        89.39
+      ],
+      "gain_rgb": [
+        0.9298,
+        0.9292,
+        0.9075
+      ],
+      "after_mean_rgb": [
+        107.24,
+        96.63,
+        81.21
+      ]
+    },
+    "peanut-extra-sniff-5.webp": {
+      "before_mean_rgb": [
+        110.86,
+        99.02,
+        84.27
+      ],
+      "gain_rgb": [
+        0.9608,
+        0.9676,
+        0.9536
+      ],
+      "after_mean_rgb": [
+        106.57,
+        95.86,
+        80.41
+      ]
+    },
+    "peanut-extra-sniff-6.webp": {
+      "before_mean_rgb": [
+        112.23,
+        100.26,
+        85.32
+      ],
+      "gain_rgb": [
+        0.9509,
+        0.9575,
+        0.9436
+      ],
+      "after_mean_rgb": [
+        106.79,
+        96.05,
+        80.58
+      ]
+    },
+    "peanut-extra-treat-1.webp": {
+      "before_mean_rgb": [
+        115.39,
+        103.26,
+        87.84
+      ],
+      "gain_rgb": [
+        0.9289,
+        0.934,
+        0.9209
+      ],
+      "after_mean_rgb": [
+        107.26,
+        96.52,
+        80.98
+      ]
+    },
+    "peanut-extra-treat-2.webp": {
+      "before_mean_rgb": [
+        114.09,
+        101.75,
+        86.69
+      ],
+      "gain_rgb": [
+        0.9378,
+        0.9457,
+        0.9311
+      ],
+      "after_mean_rgb": [
+        107.1,
+        96.29,
+        80.8
+      ]
+    },
+    "peanut-extra-treat-3.webp": {
+      "before_mean_rgb": [
+        113.1,
+        100.92,
+        85.5
+      ],
+      "gain_rgb": [
+        0.9446,
+        0.9522,
+        0.942
+      ],
+      "after_mean_rgb": [
+        106.91,
+        96.17,
+        80.61
+      ]
+    },
+    "peanut-extra-treat-4.webp": {
+      "before_mean_rgb": [
+        111.47,
+        98.89,
+        83.19
+      ],
+      "gain_rgb": [
+        0.9563,
+        0.9687,
+        0.9639
+      ],
+      "after_mean_rgb": [
+        106.69,
+        95.84,
+        80.22
+      ]
+    },
+    "peanut-extra-treat-5.webp": {
+      "before_mean_rgb": [
+        110.2,
+        97.34,
+        81.66
+      ],
+      "gain_rgb": [
+        0.9656,
+        0.9817,
+        0.9792
+      ],
+      "after_mean_rgb": [
+        106.54,
+        95.69,
+        80.07
+      ]
+    },
+    "peanut-extra-treat-6.webp": {
+      "before_mean_rgb": [
+        109.55,
+        97.08,
+        81.66
+      ],
+      "gain_rgb": [
+        0.9704,
+        0.984,
+        0.9792
+      ],
+      "after_mean_rgb": [
+        106.44,
+        95.66,
+        80.07
+      ]
+    },
+    "peanut-extra-up-1.webp": {
+      "before_mean_rgb": [
+        111.22,
+        98.58,
+        82.69
+      ],
+      "gain_rgb": [
+        0.9581,
+        0.9713,
+        0.9689
+      ],
+      "after_mean_rgb": [
+        106.65,
+        95.83,
+        80.17
+      ]
+    },
+    "peanut-extra-up-2.webp": {
+      "before_mean_rgb": [
+        112.94,
+        100.44,
+        84.72
+      ],
+      "gain_rgb": [
+        0.9458,
+        0.9561,
+        0.9492
+      ],
+      "after_mean_rgb": [
+        106.93,
+        96.08,
+        80.49
+      ]
+    },
+    "peanut-extra-up-3.webp": {
+      "before_mean_rgb": [
+        115.36,
+        102.92,
+        87.25
+      ],
+      "gain_rgb": [
+        0.9291,
+        0.9366,
+        0.926
+      ],
+      "after_mean_rgb": [
+        107.29,
+        96.45,
+        80.88
+      ]
+    },
+    "peanut-extra-up-4.webp": {
+      "before_mean_rgb": [
+        118.21,
+        105.83,
+        90.15
+      ],
+      "gain_rgb": [
+        0.9103,
+        0.915,
+        0.9011
+      ],
+      "after_mean_rgb": [
+        107.71,
+        96.91,
+        81.34
+      ]
+    },
+    "peanut-extra-up-5.webp": {
+      "before_mean_rgb": [
+        119.64,
+        107.47,
+        91.99
+      ],
+      "gain_rgb": [
+        0.9012,
+        0.9033,
+        0.8861
+      ],
+      "after_mean_rgb": [
+        107.89,
+        97.16,
+        81.61
+      ]
+    },
+    "peanut-extra-up-6.webp": {
+      "before_mean_rgb": [
+        116.94,
+        104.48,
+        88.81
+      ],
+      "gain_rgb": [
+        0.9185,
+        0.9249,
+        0.9124
+      ],
+      "after_mean_rgb": [
+        107.52,
+        96.71,
+        81.12
+      ]
+    },
+    "peanut-extra-wake-1.webp": {
+      "before_mean_rgb": [
+        108.57,
+        95.31,
+        78.95
+      ],
+      "gain_rgb": [
+        0.9778,
+        0.9995,
+        1.0077
+      ],
+      "after_mean_rgb": [
+        106.31,
+        95.39,
+        79.54
+      ]
+    },
+    "peanut-extra-wake-2.webp": {
+      "before_mean_rgb": [
+        108.59,
+        95.4,
+        79.16
+      ],
+      "gain_rgb": [
+        0.9777,
+        0.9986,
+        1.0054
+      ],
+      "after_mean_rgb": [
+        106.33,
+        95.48,
+        79.57
+      ]
+    },
+    "peanut-extra-wake-3.webp": {
+      "before_mean_rgb": [
+        109.14,
+        96.0,
+        79.76
+      ],
+      "gain_rgb": [
+        0.9735,
+        0.9934,
+        0.9989
+      ],
+      "after_mean_rgb": [
+        106.37,
+        95.56,
+        79.82
+      ]
+    },
+    "peanut-extra-wake-4.webp": {
+      "before_mean_rgb": [
+        111.02,
+        97.94,
+        81.56
+      ],
+      "gain_rgb": [
+        0.9596,
+        0.9767,
+        0.9803
+      ],
+      "after_mean_rgb": [
+        106.67,
+        95.77,
+        80.06
+      ]
+    },
+    "peanut-extra-wake-5.webp": {
+      "before_mean_rgb": [
+        112.42,
+        99.7,
+        83.35
+      ],
+      "gain_rgb": [
+        0.9494,
+        0.962,
+        0.9623
+      ],
+      "after_mean_rgb": [
+        106.82,
+        95.96,
+        80.25
+      ]
+    },
+    "peanut-extra-wake-6.webp": {
+      "before_mean_rgb": [
+        112.26,
+        99.55,
+        83.27
+      ],
+      "gain_rgb": [
+        0.9506,
+        0.9632,
+        0.9631
+      ],
+      "after_mean_rgb": [
+        106.79,
+        95.94,
+        80.23
+      ]
+    },
+    "peanut-focused.webp": {
+      "before_mean_rgb": [
+        106.71,
+        96.95,
+        81.89
+      ],
+      "gain_rgb": [
+        0.9923,
+        0.9851,
+        0.9769
+      ],
+      "after_mean_rgb": [
+        105.96,
+        95.63,
+        80.21
+      ]
+    },
+    "peanut-happy.webp": {
+      "before_mean_rgb": [
+        125.84,
+        110.01,
+        94.01
+      ],
+      "gain_rgb": [
+        0.8642,
+        0.8859,
+        0.8703
+      ],
+      "after_mean_rgb": [
+        108.8,
+        97.55,
+        81.85
+      ]
+    },
+    "peanut-head-down.webp": {
+      "before_mean_rgb": [
+        98.03,
+        86.68,
+        71.21
+      ],
+      "gain_rgb": [
+        1.0668,
+        1.084,
+        1.1008
+      ],
+      "after_mean_rgb": [
+        104.39,
+        94.01,
+        78.48
+      ]
+    },
+    "peanut-idle.webp": {
+      "before_mean_rgb": [
+        105.74,
+        95.25,
+        79.66
+      ],
+      "gain_rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "after_mean_rgb": [
+        105.75,
+        95.28,
+        79.69
+      ]
+    },
+    "peanut-left-mid.webp": {
+      "before_mean_rgb": [
+        105.3,
+        94.94,
+        79.83
+      ],
+      "gain_rgb": [
+        1.0036,
+        1.0028,
+        0.9982
+      ],
+      "after_mean_rgb": [
+        105.64,
+        95.24,
+        79.95
+      ]
+    },
+    "peanut-left.webp": {
+      "before_mean_rgb": [
+        106.58,
+        96.08,
+        80.77
+      ],
+      "gain_rgb": [
+        0.9933,
+        0.9926,
+        0.9883
+      ],
+      "after_mean_rgb": [
+        105.89,
+        95.45,
+        79.98
+      ]
+    },
+    "peanut-lick-nose.webp": {
+      "before_mean_rgb": [
+        106.63,
+        95.15,
+        79.95
+      ],
+      "gain_rgb": [
+        0.9929,
+        1.0009,
+        0.997
+      ],
+      "after_mean_rgb": [
+        106.11,
+        95.32,
+        79.95
+      ]
+    },
+    "peanut-look-down-mid.webp": {
+      "before_mean_rgb": [
+        100.52,
+        88.59,
+        74.06
+      ],
+      "gain_rgb": [
+        1.0441,
+        1.0638,
+        1.0642
+      ],
+      "after_mean_rgb": [
+        104.96,
+        94.32,
+        78.87
+      ]
+    },
+    "peanut-look-down-start.webp": {
+      "before_mean_rgb": [
+        108.03,
+        96.07,
+        81.08
+      ],
+      "gain_rgb": [
+        0.9819,
+        0.9928,
+        0.9851
+      ],
+      "after_mean_rgb": [
+        106.24,
+        95.56,
+        80.02
+      ]
+    },
+    "peanut-look-up-mid.webp": {
+      "before_mean_rgb": [
+        119.29,
+        107.61,
+        92.63
+      ],
+      "gain_rgb": [
+        0.9035,
+        0.9023,
+        0.881
+      ],
+      "after_mean_rgb": [
+        107.83,
+        97.2,
+        81.71
+      ]
+    },
+    "peanut-look-up-start.webp": {
+      "before_mean_rgb": [
+        114.45,
+        102.5,
+        87.29
+      ],
+      "gain_rgb": [
+        0.9353,
+        0.9399,
+        0.9257
+      ],
+      "after_mean_rgb": [
+        107.11,
+        96.4,
+        80.89
+      ]
+    },
+    "peanut-look-up.webp": {
+      "before_mean_rgb": [
+        111.77,
+        102.28,
+        87.36
+      ],
+      "gain_rgb": [
+        0.9541,
+        0.9416,
+        0.9251
+      ],
+      "after_mean_rgb": [
+        106.64,
+        96.42,
+        80.92
+      ]
+    },
+    "peanut-nap-heavy.webp": {
+      "before_mean_rgb": [
+        110.54,
+        98.25,
+        83.09
+      ],
+      "gain_rgb": [
+        0.9631,
+        0.974,
+        0.9649
+      ],
+      "after_mean_rgb": [
+        106.56,
+        95.78,
+        80.26
+      ]
+    },
+    "peanut-nap-lift.webp": {
+      "before_mean_rgb": [
+        113.64,
+        100.79,
+        85.32
+      ],
+      "gain_rgb": [
+        0.9409,
+        0.9532,
+        0.9436
+      ],
+      "after_mean_rgb": [
+        107.02,
+        96.11,
+        80.56
+      ]
+    },
+    "peanut-nap-nod.webp": {
+      "before_mean_rgb": [
+        105.27,
+        92.51,
+        77.17
+      ],
+      "gain_rgb": [
+        1.0038,
+        1.0251,
+        1.0275
+      ],
+      "after_mean_rgb": [
+        105.7,
+        94.92,
+        79.3
+      ]
+    },
+    "peanut-nap-settle.webp": {
+      "before_mean_rgb": [
+        110.6,
+        96.79,
+        79.96
+      ],
+      "gain_rgb": [
+        0.9627,
+        0.9865,
+        0.9968
+      ],
+      "after_mean_rgb": [
+        106.55,
+        95.58,
+        79.91
+      ]
+    },
+    "peanut-nap-startled.webp": {
+      "before_mean_rgb": [
+        115.29,
+        102.2,
+        86.77
+      ],
+      "gain_rgb": [
+        0.9296,
+        0.9422,
+        0.9304
+      ],
+      "after_mean_rgb": [
+        107.28,
+        96.33,
+        80.81
+      ]
+    },
+    "peanut-pat-lean.webp": {
+      "before_mean_rgb": [
+        116.11,
+        103.24,
+        87.18
+      ],
+      "gain_rgb": [
+        0.9241,
+        0.9342,
+        0.9267
+      ],
+      "after_mean_rgb": [
+        107.39,
+        96.5,
+        80.83
+      ]
+    },
+    "peanut-pat-ready.webp": {
+      "before_mean_rgb": [
+        111.64,
+        99.4,
+        83.76
+      ],
+      "gain_rgb": [
+        0.9551,
+        0.9645,
+        0.9584
+      ],
+      "after_mean_rgb": [
+        106.69,
+        95.93,
+        80.32
+      ]
+    },
+    "peanut-pat-release.webp": {
+      "before_mean_rgb": [
+        114.07,
+        101.79,
+        86.17
+      ],
+      "gain_rgb": [
+        0.9379,
+        0.9454,
+        0.9358
+      ],
+      "after_mean_rgb": [
+        107.08,
+        96.3,
+        80.73
+      ]
+    },
+    "peanut-pat-soft.webp": {
+      "before_mean_rgb": [
+        108.53,
+        96.25,
+        80.77
+      ],
+      "gain_rgb": [
+        0.9782,
+        0.9912,
+        0.9883
+      ],
+      "after_mean_rgb": [
+        106.32,
+        95.55,
+        79.92
+      ]
+    },
+    "peanut-right-mid.webp": {
+      "before_mean_rgb": [
+        105.02,
+        94.83,
+        79.51
+      ],
+      "gain_rgb": [
+        1.0058,
+        1.0038,
+        1.0016
+      ],
+      "after_mean_rgb": [
+        105.54,
+        95.29,
+        79.67
+      ]
+    },
+    "peanut-right.webp": {
+      "before_mean_rgb": [
+        105.52,
+        95.16,
+        79.81
+      ],
+      "gain_rgb": [
+        1.0018,
+        1.0008,
+        0.9984
+      ],
+      "after_mean_rgb": [
+        105.53,
+        95.21,
+        79.84
+      ]
+    },
+    "peanut-sad.webp": {
+      "before_mean_rgb": [
+        106.68,
+        97.23,
+        82.21
+      ],
+      "gain_rgb": [
+        0.9925,
+        0.9827,
+        0.9736
+      ],
+      "after_mean_rgb": [
+        105.92,
+        95.67,
+        80.24
+      ]
+    },
+    "peanut-scratch-ear.webp": {
+      "before_mean_rgb": [
+        107.18,
+        96.51,
+        81.18
+      ],
+      "gain_rgb": [
+        0.9886,
+        0.9889,
+        0.9841
+      ],
+      "after_mean_rgb": [
+        106.0,
+        95.48,
+        79.99
+      ]
+    },
+    "peanut-sleepy.webp": {
+      "before_mean_rgb": [
+        116.85,
+        101.47,
+        84.94
+      ],
+      "gain_rgb": [
+        0.9192,
+        0.9479,
+        0.9472
+      ],
+      "after_mean_rgb": [
+        107.54,
+        96.3,
+        80.54
+      ]
+    },
+    "peanut-surprised.webp": {
+      "before_mean_rgb": [
+        123.9,
+        108.81,
+        92.59
+      ],
+      "gain_rgb": [
+        0.8754,
+        0.894,
+        0.8813
+      ],
+      "after_mean_rgb": [
+        108.53,
+        97.36,
+        81.64
+      ]
+    },
+    "peanut-tilt-down-left.webp": {
+      "before_mean_rgb": [
+        113.63,
+        98.55,
+        82.43
+      ],
+      "gain_rgb": [
+        0.941,
+        0.9715,
+        0.9714
+      ],
+      "after_mean_rgb": [
+        107.09,
+        95.84,
+        80.1
+      ]
+    },
+    "peanut-tilt-down-right.webp": {
+      "before_mean_rgb": [
+        113.53,
+        98.18,
+        81.72
+      ],
+      "gain_rgb": [
+        0.9417,
+        0.9747,
+        0.9786
+      ],
+      "after_mean_rgb": [
+        107.06,
+        95.81,
+        80.04
+      ]
+    },
+    "peanut-tilt-left-1.webp": {
+      "before_mean_rgb": [
+        105.01,
+        94.71,
+        79.47
+      ],
+      "gain_rgb": [
+        1.0059,
+        1.0048,
+        1.0021
+      ],
+      "after_mean_rgb": [
+        105.54,
+        95.28,
+        79.66
+      ]
+    },
+    "peanut-tilt-left-2.webp": {
+      "before_mean_rgb": [
+        104.18,
+        93.61,
+        78.55
+      ],
+      "gain_rgb": [
+        1.0127,
+        1.0149,
+        1.012
+      ],
+      "after_mean_rgb": [
+        105.63,
+        95.13,
+        79.71
+      ]
+    },
+    "peanut-tilt-left-3.webp": {
+      "before_mean_rgb": [
+        102.36,
+        92.24,
+        76.87
+      ],
+      "gain_rgb": [
+        1.0281,
+        1.0277,
+        1.0309
+      ],
+      "after_mean_rgb": [
+        105.23,
+        94.92,
+        79.38
+      ]
+    },
+    "peanut-tilt-left-4.webp": {
+      "before_mean_rgb": [
+        102.86,
+        92.27,
+        77.18
+      ],
+      "gain_rgb": [
+        1.0238,
+        1.0274,
+        1.0273
+      ],
+      "after_mean_rgb": [
+        105.37,
+        94.87,
+        79.44
+      ]
+    },
+    "peanut-tilt-right-1.webp": {
+      "before_mean_rgb": [
+        105.94,
+        95.46,
+        79.88
+      ],
+      "gain_rgb": [
+        0.9984,
+        0.9981,
+        0.9977
+      ],
+      "after_mean_rgb": [
+        105.95,
+        95.51,
+        79.9
+      ]
+    },
+    "peanut-tilt-right-2.webp": {
+      "before_mean_rgb": [
+        106.24,
+        95.67,
+        80.52
+      ],
+      "gain_rgb": [
+        0.996,
+        0.9962,
+        0.991
+      ],
+      "after_mean_rgb": [
+        105.86,
+        95.35,
+        79.92
+      ]
+    },
+    "peanut-tilt-right-3.webp": {
+      "before_mean_rgb": [
+        106.72,
+        96.14,
+        80.69
+      ],
+      "gain_rgb": [
+        0.9922,
+        0.9921,
+        0.9892
+      ],
+      "after_mean_rgb": [
+        105.88,
+        95.43,
+        79.9
+      ]
+    },
+    "peanut-tilt-right-4.webp": {
+      "before_mean_rgb": [
+        106.49,
+        95.86,
+        80.43
+      ],
+      "gain_rgb": [
+        0.994,
+        0.9946,
+        0.9919
+      ],
+      "after_mean_rgb": [
+        105.95,
+        95.4,
+        79.86
+      ]
+    },
+    "peanut-tilt-up-left.webp": {
+      "before_mean_rgb": [
+        107.93,
+        98.42,
+        83.25
+      ],
+      "gain_rgb": [
+        0.9828,
+        0.9726,
+        0.9634
+      ],
+      "after_mean_rgb": [
+        106.09,
+        95.84,
+        80.36
+      ]
+    },
+    "peanut-tilt-up-right.webp": {
+      "before_mean_rgb": [
+        119.85,
+        104.83,
+        88.64
+      ],
+      "gain_rgb": [
+        0.8999,
+        0.9223,
+        0.9139
+      ],
+      "after_mean_rgb": [
+        107.89,
+        96.78,
+        81.01
+      ]
+    },
+    "peanut-treat-catch.webp": {
+      "before_mean_rgb": [
+        120.75,
+        109.57,
+        94.48
+      ],
+      "gain_rgb": [
+        0.8943,
+        0.8889,
+        0.8667
+      ],
+      "after_mean_rgb": [
+        108.03,
+        97.5,
+        81.97
+      ]
+    },
+    "peanut-treat-chew.webp": {
+      "before_mean_rgb": [
+        112.49,
+        100.78,
+        85.79
+      ],
+      "gain_rgb": [
+        0.949,
+        0.9533,
+        0.9392
+      ],
+      "after_mean_rgb": [
+        106.83,
+        96.15,
+        80.65
+      ]
+    },
+    "peanut-treat-close.webp": {
+      "before_mean_rgb": [
+        119.6,
+        108.44,
+        93.27
+      ],
+      "gain_rgb": [
+        0.9015,
+        0.8966,
+        0.876
+      ],
+      "after_mean_rgb": [
+        107.85,
+        97.33,
+        81.8
+      ]
+    },
+    "peanut-treat-lick.webp": {
+      "before_mean_rgb": [
+        118.88,
+        107.12,
+        91.58
+      ],
+      "gain_rgb": [
+        0.9061,
+        0.9058,
+        0.8894
+      ],
+      "after_mean_rgb": [
+        107.77,
+        97.13,
+        81.54
+      ]
+    },
+    "peanut-treat-track.webp": {
+      "before_mean_rgb": [
+        118.17,
+        106.65,
+        91.58
+      ],
+      "gain_rgb": [
+        0.9106,
+        0.9092,
+        0.8893
+      ],
+      "after_mean_rgb": [
+        107.65,
+        97.05,
+        81.53
+      ]
+    },
+    "peanut-yawn.webp": {
+      "before_mean_rgb": [
+        111.16,
+        99.4,
+        84.23
+      ],
+      "gain_rgb": [
+        0.9586,
+        0.9645,
+        0.9539
+      ],
+      "after_mean_rgb": [
+        106.66,
+        95.91,
+        80.42
+      ]
+    }
+  }
+}

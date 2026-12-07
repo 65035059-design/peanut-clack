@@ -1,0 +1,18 @@
+{
+  "name": "scratch-ear",
+  "source": "videos/花生挠耳朵试跑.mp4",
+  "rawFrames": 124,
+  "afterDedupe": 107,
+  "dedupeDropped": 17,
+  "trimmedStatic": 0,
+  "cappedToMax": true,
+  "finalFrames": 36,
+  "fps": 12,
+  "scale": 0.825,
+  "scaleWidthMismatch": false,
+  "firstIoU": 0.9766,
+  "lastIoU": 0.9283,
+  "borderAlphaMax": 0,
+  "pass": true,
+  "iouThreshold": 0.8
+}

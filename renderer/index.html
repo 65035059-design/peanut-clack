@@ -19,10 +19,11 @@
   <div id="dog-shadow" aria-hidden="true"></div>
   <div class="pet-img-wrap" id="pet-wrap">
     <div class="pet-rig" id="pet-rig">
-      <img id="pet-under" class="pet pet-under" src="../assets/dogs/frames/peanut-idle.webp" alt="" aria-hidden="true" draggable="false">
-      <img id="pet" class="pet" src="../assets/dogs/frames/peanut-idle.webp" alt="花生" draggable="false">
+      <img id="pet-under" class="pet pet-under" src="../assets/dogs/frames-normalized/peanut-idle.webp" alt="" aria-hidden="true" draggable="false">
+      <img id="pet" class="pet" src="../assets/dogs/frames-normalized/peanut-idle.webp" alt="花生" draggable="false">
+      <canvas id="pet-gl" class="pet-gl" width="640" height="848" aria-hidden="true"></canvas>
       <div id="mouth-file" class="hidden" aria-hidden="true"></div>
-      <img id="mouth-cover" class="hidden" src="../assets/dogs/frames/peanut-treat-catch.webp" alt="" aria-hidden="true">
+      <img id="mouth-cover" class="hidden" src="../assets/dogs/frames-normalized/peanut-treat-catch.webp" alt="" aria-hidden="true">
     </div>
   </div>
   <svg id="pet-treat" viewBox="0 0 36 24" aria-hidden="true" hidden>
@@ -46,6 +47,16 @@
 <script src="console-styles.js"></script>
 <script src="sound-packs.js"></script>
 <script src="pet-clock.js"></script>
+<script src="spring.js"></script>
+<script src="hit-mask.js"></script>
+<script src="pet/rig.js"></script>
+<script src="pet/gaze.js"></script>
+<script src="pet/clips.js"></script>
+<script src="pet/hit.js"></script>
+<script src="pet/gl.js"></script>
+<script src="pet/engine.js"></script>
+<script src="pet/behavior.js"></script>
+<script src="pet/clip-manifest.js"></script>
 <script src="ui/pet-language.js"></script>
 <script src="renderer.js"></script>
 </body>

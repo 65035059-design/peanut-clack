@@ -94,7 +94,7 @@ function Settings() {
  <section className="desk-picker" aria-label={t("控制台款式")}>
   <div className="desk-model" aria-hidden="true">
    <img className="desk-board" style={{width:currentDesk.widthPct+'%'}} src={'../assets/desk/styles/'+currentDesk.file} alt=""/>
-   <img className="desk-dog" src="../assets/dogs/frames/peanut-idle.webp" alt=""/>
+   <img className="desk-dog" src="../assets/dogs/frames-normalized/peanut-idle.webp" alt=""/>
   </div>
   <div className="desk-options">{window.CONSOLE_STYLES.map(style =>
    <button key={style.id} type="button" aria-pressed={settings.consoleStyle===style.id} onClick={() => apply({consoleStyle:style.id})}>{t(style.name)}</button>

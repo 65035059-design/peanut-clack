@@ -18,6 +18,7 @@ const { execFile } = require('child_process');
 const CONSOLE_STYLES = require('./renderer/console-styles.js');
 const { SOUND_PACKS, validSoundPack } = require('./renderer/sound-packs.js');
 const { scanAllAI } = require('./ai-radar.js');
+const { quotaWatchNeeded } = require('./quota-watch.js');
 const { createPetDay } = require('./pet-day.js');
 const { createSentinel } = require('./ai-sentinel.js');
 const { registerTranslation, openTranslation, resultPointerMove, resultPointerDown } = require('./translation.js');
@@ -226,6 +227,14 @@ function createPetWindow() {
       saveSettings();
     }
   };
+  // 拖动窗口时把位移转给渲染端：花生身体用弹簧滞后晃动一下再回正。
+  let lastPetPos = null;
+  petWindow.on('move', () => {
+    if (!petWindow || petWindow.isDestroyed()) return;
+    const [x, y] = petWindow.getPosition();
+    if (lastPetPos) sendToPet({ type: 'window-move', dx: x - lastPetPos.x, dy: y - lastPetPos.y });
+    lastPetPos = { x, y };
+  });
   petWindow.on('moved', () => {
     if (snapTimer) clearTimeout(snapTimer);
     snapTimer = setTimeout(() => {
@@ -234,6 +243,9 @@ function createPetWindow() {
     }, 140);
   });
   petWindow.on('close', savePosition);
+  // 显隐变化时重算额度轮询：花生收起且设置窗口也不可见时停掉 15 秒轮询。
+  petWindow.on('show', () => syncQuotaTimer());
+  petWindow.on('hide', () => syncQuotaTimer());
   petWindow.on('closed', () => {
     cancelTrash();
     clearTimeout(petHideTimer);
@@ -273,7 +285,9 @@ function createSettingsWindow() {
     settingsWindow.webContents.send('settings', { ...settings });
     settingsWindow.webContents.send('pet-visibility', !!petIsVisible());
   });
-  settingsWindow.on('closed', () => { settingsWindow = null; });
+  settingsWindow.on('closed', () => { settingsWindow = null; syncQuotaTimer(); });
+  settingsWindow.on('show', () => syncQuotaTimer());
+  settingsWindow.on('hide', () => syncQuotaTimer());
   return settingsWindow;
 }
 
@@ -335,11 +349,13 @@ function showPet() {
   settingsWindow?.webContents.send('pet-visibility', true);
   sendPetAction('visibility', { visible: true, id: ++petVisibilityId });
   refreshTray();
+  syncQuotaTimer();
 }
 
 function hidePet() {
   if (!petIsVisible()) return;
   petHiding = true;
+  syncQuotaTimer();
   settingsWindow?.webContents.send('pet-visibility', false);
   refreshTray();
   outsidePointerDown = false;
@@ -1250,8 +1266,17 @@ async function pushQuotas(sampleActivity = false) {
   }
 }
 
+function quotaWatchNeededNow() {
+  return quotaWatchNeeded({
+    showQuota: settings.showQuota,
+    aiSentinel: settings.aiSentinel,
+    petVisible: !!petIsVisible(),
+    settingsVisible: !!(settingsWindow && !settingsWindow.isDestroyed() && settingsWindow.isVisible()),
+  });
+}
+
 function syncQuotaTimer() {
-  const enabled = settings.showQuota || settings.aiSentinel !== false;
+  const enabled = quotaWatchNeededNow();
   if (enabled && !quotaTimer) {
     pushQuotas(true);
     quotaTimer = setInterval(() => pushQuotas(true), 15000);

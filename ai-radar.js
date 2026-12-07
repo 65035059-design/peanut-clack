@@ -18,19 +18,24 @@ const CLAUDE_PROJECTS_DIR = path.join(HOME, '.claude', 'projects');
 const CODEX_AUTH_PATH = path.join(HOME, '.codex', 'auth.json');
 const CODEX_SESSIONS_DIR = path.join(HOME, '.codex', 'sessions');
 
-function runSqliteJson(sql, dbPath) {
+// 返回 { rows, ok }：ok=false 表示 sqlite3 报错或输出不是 JSON（调用方据此决定是否回退）。
+function runSqlite(sql, dbPath) {
   return new Promise((resolve) => {
     const bin = process.platform === 'darwin' ? '/usr/bin/sqlite3' : 'sqlite3';
     execFile(bin, ['-readonly', '-cmd', '.timeout 1500', '-json', dbPath, sql], { timeout: 4000 }, (err, stdout) => {
-      if (err || !stdout || !stdout.trim()) { resolve([]); return; }
+      if (err || !stdout || !stdout.trim()) { resolve({ rows: [], ok: false }); return; }
       try {
         const parsed = JSON.parse(stdout.trim());
-        resolve(Array.isArray(parsed) ? parsed : []);
+        resolve({ rows: Array.isArray(parsed) ? parsed : [], ok: true });
       } catch {
-        resolve([]);
+        resolve({ rows: [], ok: false });
       }
     });
   });
+}
+
+function runSqliteJson(sql, dbPath) {
+  return runSqlite(sql, dbPath).then((r) => r.rows);
 }
 
 function clampPct(v) {
@@ -53,7 +58,8 @@ function todayStartMs() {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 }
 
-// 通用 Drizzle message 表统计（适配 MiMo Code 与 OpenCode）
+// 通用 Drizzle message 表统计（适配 MiMo Code 与 OpenCode）。
+// 聚合与「最近模型」合成一条 SQL：以前每个库拉起 2 次 sqlite3，现在 1 次。
 async function readDrizzleUsageDb({ id, name, dbPath, sourceLabel }) {
   if (!fs.existsSync(dbPath)) return null;
   const todayStart = todayStartMs();
@@ -67,7 +73,11 @@ async function readDrizzleUsageDb({ id, name, dbPath, sourceLabel }) {
       COALESCE(MAX(MAX(time_created, COALESCE(json_extract(data, '$.time.completed'), 0))), 0) AS latest_at,
       COALESCE(SUM(CASE WHEN time_created >= ${weekStart} THEN 1 ELSE 0 END), 0) AS week_cnt,
       COALESCE(SUM(CASE WHEN time_created >= ${weekStart} THEN COALESCE(json_extract(data, '$.tokens.total'), 0) ELSE 0 END), 0) AS week_total,
-      COALESCE(SUM(CASE WHEN time_created >= ${weekStart} THEN COALESCE(json_extract(data, '$.tokens.input'), 0) + COALESCE(json_extract(data, '$.tokens.output'), 0) + COALESCE(json_extract(data, '$.tokens.reasoning'), 0) ELSE 0 END), 0) AS week_active
+      COALESCE(SUM(CASE WHEN time_created >= ${weekStart} THEN COALESCE(json_extract(data, '$.tokens.input'), 0) + COALESCE(json_extract(data, '$.tokens.output'), 0) + COALESCE(json_extract(data, '$.tokens.reasoning'), 0) ELSE 0 END), 0) AS week_active,
+      (SELECT COALESCE(json_extract(m2.data, '$.modelID'), '')
+         FROM message m2
+        WHERE json_extract(m2.data, '$.role') = 'assistant'
+        ORDER BY m2.time_created DESC LIMIT 1) AS last_model
     FROM message
     WHERE time_created >= ${weekStart} AND json_extract(data, '$.role') = 'assistant';
   `, dbPath);
@@ -82,13 +92,7 @@ async function readDrizzleUsageDb({ id, name, dbPath, sourceLabel }) {
   const weekTotal = Number(r.week_total || 0);
   const weekActive = Number(r.week_active || 0);
 
-  const modelRows = await runSqliteJson(`
-    SELECT COALESCE(json_extract(data, '$.modelID'), '') AS model_id
-    FROM message
-    WHERE json_extract(data, '$.role') = 'assistant'
-    ORDER BY time_created DESC LIMIT 1;
-  `, dbPath);
-  const lastModel = (modelRows[0] && modelRows[0].model_id) ? String(modelRows[0].model_id) : '';
+  const lastModel = r.last_model ? String(r.last_model) : '';
 
   const ringPct = todayTotal > 0
     ? clampPct(Math.max(10, Math.log10(1 + todayTotal / 50000) / 2.6 * 100))
@@ -260,16 +264,64 @@ function readCodexLocalUsage() {
   };
 }
 
-async function readOnWatchProviders() {
-  if (!fs.existsSync(ONWATCH_DB_PATH)) return [];
+// onWatch 的 5 张额度表合成一条 UNION ALL：以前每轮拉起 5 次 sqlite3，现在 1 次。
+// 合并的前提是知道哪些表存在（缺表会让整条 UNION 整体失败），所以表清单缓存 5 分钟。
+// 合并查询若报错（例如某张表结构变了），自动回退到逐表查询，行为与合并前一致。
+const ONWATCH_TABLE_TTL_MS = 5 * 60 * 1000;
+let onwatchTableCache = { at: 0, set: null };
+
+async function onwatchTables() {
+  const now = Date.now();
+  if (onwatchTableCache.set && now - onwatchTableCache.at < ONWATCH_TABLE_TTL_MS) return onwatchTableCache.set;
+  const rows = await runSqliteJson("SELECT name FROM sqlite_master WHERE type = 'table';", ONWATCH_DB_PATH);
+  const set = new Set(rows.map((r) => String(r.name || '')));
+  onwatchTableCache = { at: now, set };
+  return set;
+}
+
+// 每个分支的列统一成 tag / name / v1 / t1 / v2 / t2 / v3，各自的排序与条数限制保持原样。
+const ONWATCH_BRANCHES = [
+  {
+    tag: 'codex', table: 'codex_quota_values', snapshot: 'codex_snapshots',
+    sql: `SELECT 'codex' AS tag, quota_name AS name, utilization AS v1, COALESCE(resets_at, '') AS t1, NULL AS v2, '' AS t2, NULL AS v3
+            FROM codex_quota_values
+           WHERE snapshot_id = (SELECT MAX(id) FROM codex_snapshots)
+           ORDER BY CASE quota_name WHEN 'five_hour' THEN 1 WHEN 'seven_day' THEN 2 ELSE 3 END`,
+  },
+  {
+    tag: 'antigravity', table: 'antigravity_model_values', snapshot: 'antigravity_snapshots',
+    sql: `SELECT 'antigravity' AS tag, COALESCE(NULLIF(label, ''), model_id) AS name, remaining_percent AS v1, COALESCE(reset_time, '') AS t1, NULL AS v2, '' AS t2, NULL AS v3
+            FROM antigravity_model_values
+           WHERE snapshot_id = (SELECT MAX(id) FROM antigravity_snapshots)
+           ORDER BY remaining_percent ASC LIMIT 4`,
+  },
+  {
+    tag: 'minimax', table: 'minimax_model_values', snapshot: 'minimax_snapshots',
+    sql: `SELECT 'minimax' AS tag, 'minimax' AS name, used_percent AS v1, COALESCE(reset_at, '') AS t1, weekly_used_percent AS v2, COALESCE(weekly_reset_at, '') AS t2, weekly_total AS v3
+            FROM minimax_model_values
+           WHERE snapshot_id = (SELECT MAX(id) FROM minimax_snapshots)
+           ORDER BY id ASC LIMIT 1`,
+  },
+  {
+    tag: 'mistral', table: 'mistral_quota_values', snapshot: 'mistral_snapshots',
+    sql: `SELECT 'mistral' AS tag, quota_name AS name, utilization AS v1, COALESCE(resets_at, '') AS t1, NULL AS v2, '' AS t2, NULL AS v3
+            FROM mistral_quota_values
+           WHERE snapshot_id = (SELECT MAX(id) FROM mistral_snapshots)
+           ORDER BY quota_name ASC LIMIT 3`,
+  },
+  {
+    tag: 'claude', table: 'anthropic_quota_values', snapshot: 'anthropic_snapshots',
+    sql: `SELECT 'claude' AS tag, quota_name AS name, utilization AS v1, COALESCE(resets_at, '') AS t1, NULL AS v2, '' AS t2, NULL AS v3
+            FROM anthropic_quota_values
+           WHERE snapshot_id = (SELECT MAX(id) FROM anthropic_snapshots)
+           ORDER BY quota_name ASC LIMIT 3`,
+  },
+];
+
+function buildOnWatchProviders(byTag) {
   const providers = [];
 
-  const codexRows = await runSqliteJson(`
-    SELECT quota_name, utilization, COALESCE(resets_at, '') AS resets_at
-    FROM codex_quota_values
-    WHERE snapshot_id = (SELECT MAX(id) FROM codex_snapshots)
-    ORDER BY CASE quota_name WHEN 'five_hour' THEN 1 WHEN 'seven_day' THEN 2 ELSE 3 END;
-  `, ONWATCH_DB_PATH);
+  const codexRows = byTag.codex || [];
   if (codexRows.length) {
     providers.push({
       id: 'codex',
@@ -278,19 +330,14 @@ async function readOnWatchProviders() {
       source: 'onWatch 实时额度',
       activeRecently: true,
       items: codexRows.map((r) => ({
-        label: r.quota_name === 'five_hour' ? '5小时' : (r.quota_name === 'seven_day' ? '7天' : r.quota_name),
-        remaining: clampPct(100 - Number(r.utilization || 0)),
-        resetsAt: r.resets_at || '',
+        label: r.name === 'five_hour' ? '5小时' : (r.name === 'seven_day' ? '7天' : r.name),
+        remaining: clampPct(100 - Number(r.v1 || 0)),
+        resetsAt: r.t1 || '',
       })),
     });
   }
 
-  const agRows = await runSqliteJson(`
-    SELECT COALESCE(NULLIF(label, ''), model_id) AS name, remaining_percent, COALESCE(reset_time, '') AS resets_at
-    FROM antigravity_model_values
-    WHERE snapshot_id = (SELECT MAX(id) FROM antigravity_snapshots)
-    ORDER BY remaining_percent ASC LIMIT 4;
-  `, ONWATCH_DB_PATH);
+  const agRows = byTag.antigravity || [];
   if (agRows.length) {
     providers.push({
       id: 'antigravity',
@@ -300,33 +347,23 @@ async function readOnWatchProviders() {
       activeRecently: true,
       items: agRows.map((r) => ({
         label: String(r.name || '').slice(0, 14),
-        remaining: clampPct(r.remaining_percent),
-        resetsAt: r.resets_at || '',
+        remaining: clampPct(r.v1),
+        resetsAt: r.t1 || '',
       })),
     });
   }
 
-  const mmRows = await runSqliteJson(`
-    SELECT used_percent, COALESCE(reset_at, '') AS reset_at, weekly_used_percent, COALESCE(weekly_reset_at, '') AS weekly_reset_at, weekly_total
-    FROM minimax_model_values
-    WHERE snapshot_id = (SELECT MAX(id) FROM minimax_snapshots)
-    ORDER BY id ASC LIMIT 1;
-  `, ONWATCH_DB_PATH);
+  const mmRows = byTag.minimax || [];
   if (mmRows.length) {
     const r = mmRows[0];
-    const items = [{ label: '5小时', remaining: clampPct(100 - Number(r.used_percent || 0)), resetsAt: r.reset_at || '' }];
-    if (Number(r.weekly_total || 0) > 0) {
-      items.push({ label: '每周', remaining: clampPct(100 - Number(r.weekly_used_percent || 0)), resetsAt: r.weekly_reset_at || '' });
+    const items = [{ label: '5小时', remaining: clampPct(100 - Number(r.v1 || 0)), resetsAt: r.t1 || '' }];
+    if (Number(r.v3 || 0) > 0) {
+      items.push({ label: '每周', remaining: clampPct(100 - Number(r.v2 || 0)), resetsAt: r.t2 || '' });
     }
     providers.push({ id: 'minimax', name: 'MiniMax', kind: 'quota', source: 'onWatch 实时额度', activeRecently: true, items });
   }
 
-  const mistralRows = await runSqliteJson(`
-    SELECT quota_name, utilization, COALESCE(resets_at, '') AS resets_at
-    FROM mistral_quota_values
-    WHERE snapshot_id = (SELECT MAX(id) FROM mistral_snapshots)
-    ORDER BY quota_name ASC LIMIT 3;
-  `, ONWATCH_DB_PATH);
+  const mistralRows = byTag.mistral || [];
   if (mistralRows.length) {
     providers.push({
       id: 'mistral',
@@ -335,19 +372,14 @@ async function readOnWatchProviders() {
       source: 'onWatch 实时额度',
       activeRecently: true,
       items: mistralRows.map((r) => ({
-        label: String(r.quota_name || '').replace(/_/g, ' ').slice(0, 14),
-        remaining: clampPct(100 - Number(r.utilization || 0)),
-        resetsAt: r.resets_at || '',
+        label: String(r.name || '').replace(/_/g, ' ').slice(0, 14),
+        remaining: clampPct(100 - Number(r.v1 || 0)),
+        resetsAt: r.t1 || '',
       })),
     });
   }
 
-  const claudeRows = await runSqliteJson(`
-    SELECT quota_name, utilization, COALESCE(resets_at, '') AS resets_at
-    FROM anthropic_quota_values
-    WHERE snapshot_id = (SELECT MAX(id) FROM anthropic_snapshots)
-    ORDER BY quota_name ASC LIMIT 3;
-  `, ONWATCH_DB_PATH);
+  const claudeRows = byTag.claude || [];
   if (claudeRows.length) {
     providers.push({
       id: 'claude',
@@ -356,14 +388,43 @@ async function readOnWatchProviders() {
       source: 'onWatch 实时额度',
       activeRecently: true,
       items: claudeRows.map((r) => ({
-        label: String(r.quota_name || '').replace(/_/g, ' ').slice(0, 14),
-        remaining: clampPct(100 - Number(r.utilization || 0)),
-        resetsAt: r.resets_at || '',
+        label: String(r.name || '').replace(/_/g, ' ').slice(0, 14),
+        remaining: clampPct(100 - Number(r.v1 || 0)),
+        resetsAt: r.t1 || '',
       })),
     });
   }
 
   return providers;
+}
+
+async function readOnWatchProviders() {
+  if (!fs.existsSync(ONWATCH_DB_PATH)) return [];
+  const tables = await onwatchTables();
+  const branches = ONWATCH_BRANCHES.filter((b) => tables.has(b.table) && tables.has(b.snapshot));
+  if (!branches.length) return [];
+
+  // 合并查询：每个分支包一层子查询，保住各自的 ORDER BY / LIMIT。
+  const merged = await runSqlite(
+    `${branches.map((b) => `SELECT * FROM (${b.sql})`).join('\nUNION ALL\n')};`,
+    ONWATCH_DB_PATH,
+  );
+  if (merged.ok) {
+    const byTag = {};
+    for (const r of merged.rows) {
+      if (!r || !r.tag) continue;
+      (byTag[r.tag] = byTag[r.tag] || []).push(r);
+    }
+    return buildOnWatchProviders(byTag);
+  }
+
+  // 回退：逐表查询（与合并前完全一致）。
+  const byTag = {};
+  for (const b of branches) {
+    const rows = await runSqliteJson(`${b.sql};`, ONWATCH_DB_PATH);
+    if (rows.length) byTag[b.tag] = rows;
+  }
+  return buildOnWatchProviders(byTag);
 }
 
 async function scanAllAI(opts = {}) {

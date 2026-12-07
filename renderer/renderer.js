@@ -14,7 +14,12 @@
 
   const currentDog = 'peanut'; // 只有花生一只狗（石头/团团 2026-11-28 已删）
   const DOG_ALT = '花生';
-  const FRAMES_BASE = '../assets/dogs/frames/';
+  const FRAMES_BASE = '../assets/dogs/frames-normalized/';
+  const FRAME_W = 640;
+  const FRAME_H = 848;
+  const SPRING = window.PEANUT_SPRING;
+  const HIT = window.PEANUT_HIT;
+  const BEHAVIOR = window.PEANUT_BEHAVIOR;
   // 花生的帧表：名字 → 文件，共 120 帧（全 8 向 360° 视线 + 5 套高情绪帧）。
   const DOG_FRAMES = {
     'idle': 'peanut-idle.webp',
@@ -138,12 +143,84 @@
     'extra-wake-5': 'peanut-extra-wake-5.webp',
     'extra-wake-6': 'peanut-extra-wake-6.webp',
   };
-  // 预加载并提前解码全部 120 帧进显存，切换时零闪烁、零延迟。
+  // 预加载并提前解码全部 120 帧进显存，切换时零闪烁、零延迟；
+  // 解码完成后按 1/8 分辨率生成该帧的 alpha 掩码，供像素级点击穿透使用。
+  const frameMasks = new Map();
+  let maskCanvas = null;
+  // ---------- AI 动作片段（v0.18.0 S2） ----------
+  // 清单由 scripts/build-clip-manifest.cjs 从 assets/dogs/clips/<name>/manifest.json 生成。
+  // 片段帧与 120 张基础帧同等对待：进掩码、进引擎、参与换帧与命中判定。
+  const CLIP_MANIFEST = window.PEANUT_CLIP_MANIFEST || { clips: {} };
+  const CLIP_FRAMES = {}; // 帧名 → 相对 URL
+  const CLIP_DEFS = []; // { id, frames, fps }
+  for (const [clip, def] of Object.entries(CLIP_MANIFEST.clips || {})) {
+    const names = [];
+    (def.frames || []).forEach((file, index) => {
+      const name = `clip-${clip}-${String(index + 1).padStart(2, '0')}`;
+      CLIP_FRAMES[name] = `../assets/dogs/clips/${clip}/${file}`;
+      names.push(name);
+    });
+    if (names.length) CLIP_DEFS.push({ id: `clip-${clip}`, frames: names, fps: def.fps || 12 });
+  }
+  const ALL_FRAMES = { ...DOG_FRAMES, ...CLIP_FRAMES };
+  function frameUrl(name) {
+    return CLIP_FRAMES[name] || (FRAMES_BASE + DOG_FRAMES[name]);
+  }
+
+  let maskCtx = null;
+  const maskQueue = [];
+  let maskTimer = null;
+  function buildFrameMask(name, img) {
+    if (frameMasks.has(name) || !ALL_FRAMES[name]) return;
+    try {
+      if (!maskCanvas) {
+        maskCanvas = document.createElement('canvas');
+        maskCanvas.width = FRAME_W / HIT.MASK_SCALE;
+        maskCanvas.height = FRAME_H / HIT.MASK_SCALE;
+        maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      maskCtx.drawImage(img, 0, 0, maskCanvas.width, maskCanvas.height);
+      const data = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
+      frameMasks.set(name, HIT.buildMask(data, maskCanvas.width, maskCanvas.height, 1));
+    } catch (err) {
+      // 掩码生成失败时该帧退回矩形判定，不影响使用。
+    }
+  }
+  function pumpMaskQueue() {
+    maskTimer = null;
+    const end = Math.min(maskQueue.length, 8);
+    for (let i = 0; i < end; i++) {
+      const [name, img] = maskQueue.shift();
+      buildFrameMask(name, img);
+    }
+    if (maskQueue.length) maskTimer = setTimeout(pumpMaskQueue, 40);
+  }
+  function queueFrameMask(name, img) {
+    maskQueue.push([name, img]);
+    if (!maskTimer) maskTimer = setTimeout(pumpMaskQueue, 40);
+  }
+  // 已解码的帧图。引擎重建（WebGL 上下文丢失且浏览器没恢复）时要重新喂一遍。
+  const loadedImages = new Map();
+
   function preloadFrames() {
-    Object.values(DOG_FRAMES).forEach((file) => {
+    // 只预加载 120 张基础帧。片段帧按需加载（见 loadClipFrames）：
+    // 156 张同时解码会顶爆内存，实测会丢 WebGL 上下文。
+    Object.keys(DOG_FRAMES).forEach((name) => {
       const img = new Image();
-      img.src = FRAMES_BASE + file;
-      if (img.decode) img.decode().catch(() => {});
+      let done = false;
+      const onReady = () => {
+        if (done) return;
+        done = true;
+        loadedImages.set(name, img);
+        queueFrameMask(name, img);
+        feedEngine(name, img);
+      };
+      img.src = frameUrl(name);
+      // decode() 在一次解码很多张图时会被浏览器拒绝（实测 156 张里 36 张片段只成功 3 张），
+      // 所以同时挂 load 事件兜底；两者谁先到谁生效，只跑一次。
+      img.addEventListener('load', onReady, { once: true });
+      if (img.decode) img.decode().then(onReady).catch(() => { /* 交给 load 兜底 */ });
     });
   }
   // 花生的落位：图层 top / 高（px，1.0 倍窗口下）。花生是竖构图 640×848。
@@ -157,6 +234,7 @@
     stage.classList.toggle('mini-size', s <= 0.58);
     petWrap.style.top = DOG_LAYOUT.top + 'px';
     petWrap.style.height = DOG_LAYOUT.height + 'px';
+    if (engineOn) engine.resize();
   }
 
   const pet = document.getElementById('pet');
@@ -176,6 +254,82 @@
   let holdingFile = false;
   let draggingFile = false;
   let holdingBlinkTimer = null;
+
+  // ---------- 骨架引擎（v0.17.0 S1） ----------
+  // 拿不到 WebGL2、初始化失败或上下文丢失时 engine 为 null / engineOn 为 false，
+  // 全部走回 S0 的 <img> 管线，功能不受影响。
+  let petCanvas = document.getElementById('pet-gl');
+  const PET_HIT = window.PEANUT_PETHIT;
+  let engine = null;
+  let engineOn = false;
+  let engineContextLost = false;
+  let engineRecoveries = 0;
+  let recoveryTimer = null;
+
+  function createPetEngine() {
+    try {
+      if (!window.PEANUT_ENGINE || !petCanvas) return null;
+      return window.PEANUT_ENGINE.createEngine({
+        canvas: petCanvas,
+        frames: ALL_FRAMES,
+        onReady: () => { syncEngineOn(); },
+        onLost: () => { engineContextLost = true; setEngineOn(false); scheduleEngineRecovery(); },
+        onRestored: () => { engineContextLost = false; syncEngineOn(); },
+      });
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // 引擎只要真的可用（网格 + 基础纹理）就打开开关，不依赖「下一帧到来时顺便检查」。
+  function syncEngineOn() {
+    if (engineContextLost) return; // 上下文丢了，等恢复或重建，不能拿旧状态重新打开
+    if (engine && !engineOn && engine.isReady()) setEngineOn(true);
+  }
+
+  // 上下文丢了：先等浏览器自己恢复；2 秒后还没恢复就换一块新画布重建引擎。
+  function scheduleEngineRecovery() {
+    if (recoveryTimer) return;
+    recoveryTimer = setTimeout(() => {
+      recoveryTimer = null;
+      if (engineOn || !engineContextLost) { syncEngineOn(); return; }
+      rebuildPetEngine();
+    }, 2000);
+  }
+
+  function rebuildPetEngine() {
+    if (!petCanvas || !petCanvas.parentNode) return;
+    try { if (engine && engine.dispose) engine.dispose(); } catch { /* 忽略 */ }
+    const fresh = petCanvas.cloneNode(false);
+    petCanvas.parentNode.replaceChild(fresh, petCanvas);
+    petCanvas = fresh;
+    engine = createPetEngine();
+    engineContextLost = false;
+    if (!engine) return;
+    engineRecoveries += 1;
+    for (const [name, img] of loadedImages) {
+      try { engine.addFrame(name, img); } catch { /* 单帧失败不影响其它帧 */ }
+    }
+    syncEngineOn();
+  }
+
+  engine = createPetEngine();
+  // 兜底：任何原因导致「引擎可用但开关是关」时，1 秒内自动打开。
+  setInterval(syncEngineOn, 1000);
+  function setEngineOn(on) {
+    engineOn = !!(on && engine && engine.isReady());
+    if (petRig) petRig.classList.toggle('gl-on', engineOn);
+    if (engineOn) {
+      if (petRig) petRig.style.transform = '';
+      try { engine.setReducedMotion(prefersReducedMotion()); } catch (err) { /* 保持引擎默认 */ }
+      engine.resize();
+    }
+  }
+  function feedEngine(name, img) {
+    if (!engine) return;
+    try { engine.addFrame(name, img); } catch (err) { return; }
+    if (!engineOn && engine.isReady()) setEngineOn(true);
+  }
   const { dayKey, clockPeriod, isLateNight } = window.PEANUT_CLOCK;
   const netDot = document.getElementById('net-dot');
   const netBubble = document.getElementById('net-bubble');
@@ -389,29 +543,57 @@
   }
 
   // 缺帧回落：*-mid → 同侧按压帧；head-down → 2 档歪头帧；其他 → idle。
-  function resolveFrame(name) {
-    if (DOG_FRAMES[name]) return FRAMES_BASE + DOG_FRAMES[name];
+  function resolveFrameName(name) {
+    if (DOG_FRAMES[name] || CLIP_FRAMES[name]) return name;
     if (name.endsWith('-mid')) {
       const press = name.slice(0, -4);
-      if (DOG_FRAMES[press]) return FRAMES_BASE + DOG_FRAMES[press];
+      if (DOG_FRAMES[press]) return press;
     }
     if (name === 'head-down') {
       const tilt = Math.random() < 0.5 ? 'tilt-left-2' : 'tilt-right-2';
-      if (DOG_FRAMES[tilt]) return FRAMES_BASE + DOG_FRAMES[tilt];
+      if (DOG_FRAMES[tilt]) return tilt;
     }
-    return FRAMES_BASE + DOG_FRAMES.idle;
+    return 'idle';
+  }
+  function resolveFrame(name) {
+    const resolved = resolveFrameName(name);
+    return ALL_FRAMES[resolved] ? frameUrl(resolved) : '';
   }
   function frameExists(name) {
-    return !!DOG_FRAMES[name];
+    return !!ALL_FRAMES[name];
   }
+  // 换帧：默认 68ms 双图层交叉淡入（旧帧垫底、新帧淡入），打字连击期间缩短到 34ms；
+  // 减少动态效果时直接硬切。垫底旧帧取当前正在显示的那张，所以打断时不会跳帧。
+  let crossfadeTimer = null;
+  let fastFadeUntil = 0;
   function showFrame(name) {
     if (currentFrameName === name) return;
     const src = resolveFrame(name);
     if (!src) return;
+    const prevSrc = pet.getAttribute('src') || src;
     currentFrameName = name;
-    if (petUnder) petUnder.classList.remove('visible');
-    pet.classList.remove('fading');
-    pet.src = src;
+    const fade = prefersReducedMotion() ? 0 : (Date.now() < fastFadeUntil ? 34 : 68);
+    if (engineOn) {
+      // 骨架引擎：换帧 = 换纹理 + 双纹理交叉淡入，垫底旧帧由引擎自己记住。
+      if (petUnder) petUnder.classList.remove('visible');
+      engine.setFrame(resolveFrameName(name), { fadeMs: fade });
+      return;
+    }
+    clearTimeout(crossfadeTimer);
+    if (petUnder && fade > 0 && prevSrc !== src) {
+      petUnder.src = prevSrc;
+      petUnder.classList.add('visible');
+      pet.classList.add('fading');
+      pet.style.setProperty('--frame-fade', fade + 'ms');
+      pet.src = src;
+      void pet.offsetWidth; // 强制回流，让新帧从透明开始过渡
+      pet.classList.remove('fading');
+      crossfadeTimer = setTimeout(() => { petUnder.classList.remove('visible'); }, fade + 24);
+    } else {
+      if (petUnder) petUnder.classList.remove('visible');
+      pet.classList.remove('fading');
+      pet.src = src;
+    }
   }
   function idleNow() {
     return Date.now() - lastInputAt > 1000 && Date.now() > mouseModeUntil && !treatFlight && !holdingFile && !draggingFile && Date.now() >= petSceneUntil;
@@ -423,7 +605,7 @@
     if (event.animationName === 'breathe') pet.classList.remove('breathing');
   });
   setInterval(() => {
-    if (petVisible && !settings.paused && !prefersReducedMotion() && idleNow()) {
+    if (petVisible && !settings.paused && !prefersReducedMotion() && idleNow() && !engineOn) {
       pet.classList.add('breathing');
     }
   }, 15000);
@@ -487,6 +669,7 @@
     if (settings.paused) return;
     const now = Date.now();
     lastInputAt = now;
+    fastFadeUntil = now + 260; // 打字连击期间用短淡入，避免按键动画发糊
     updateTypingGlow(now);
     if (treatFlight) {
       playClick(ev.label);
@@ -505,6 +688,7 @@
       keyTimes = [];
     }
     const side = keySide(ev.label);
+    if (engineOn) engine.pressKey(side);
     pet.classList.remove('mouse-mode');
     if (petUnder) petUnder.classList.remove('mouse-mode');
     setRigTarget(0, 0);
@@ -579,45 +763,79 @@
     return tiltFrameForRelX(x);
   }
 
-  let rigTargetX = 0;
-  let rigTargetY = 0;
-  let rigCurX = 0;
-  let rigCurY = 0;
+  // 身体微倾：二阶弹簧（带速度与过冲），静止后自动停掉 rAF（0 CPU）。
+  // 拖动窗口时主进程会发 window-move，这里转成速度冲量，身体会滞后晃动一下再回正。
+  const rigX = SPRING.createSpring(2.6, 0.55);
+  const rigY = SPRING.createSpring(2.6, 0.55);
   let rigRafId = null;
+  let rigLastTs = 0;
 
-  function stepPetRig() {
-    rigRafId = null;
-    if (!petRig) return;
-    if (prefersReducedMotion()) {
-      rigCurX = 0; rigCurY = 0;
+  function applyRigTransform() {
+    const cx = rigX.x;
+    const cy = rigY.x;
+    if (Math.abs(cx) < 0.002 && Math.abs(cy) < 0.002) {
       petRig.style.transform = '';
       return;
     }
-    rigCurX += (rigTargetX - rigCurX) * 0.16;
-    rigCurY += (rigTargetY - rigCurY) * 0.16;
-    const done = Math.abs(rigTargetX - rigCurX) < 0.004 && Math.abs(rigTargetY - rigCurY) < 0.004;
-    if (done) {
-      rigCurX = rigTargetX;
-      rigCurY = rigTargetY;
-    }
-    if (Math.abs(rigCurX) < 0.002 && Math.abs(rigCurY) < 0.002) {
+    const rotY = (cx * 4.5).toFixed(2);
+    const rotX = (-cy * 3.8).toFixed(2);
+    const tx = (cx * 3.5).toFixed(2);
+    const ty = (cy * 2.5).toFixed(2);
+    petRig.style.transform = `perspective(720px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${tx}px, ${ty}px, 0)`;
+  }
+
+  function stepPetRig(ts) {
+    rigRafId = null;
+    if (!petRig) return;
+    if (prefersReducedMotion()) {
+      rigX.x = rigX.target; rigX.v = 0;
+      rigY.x = rigY.target; rigY.v = 0;
       petRig.style.transform = '';
-    } else {
-      const rotY = (rigCurX * 4.5).toFixed(2);
-      const rotX = (-rigCurY * 3.8).toFixed(2);
-      const tx = (rigCurX * 3.5).toFixed(2);
-      const ty = (rigCurY * 2.5).toFixed(2);
-      petRig.style.transform = `perspective(720px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${tx}px, ${ty}px, 0)`;
+      return;
     }
-    if (!done) rigRafId = requestAnimationFrame(stepPetRig);
+    const dt = rigLastTs ? Math.min(0.033, Math.max(0.001, (ts - rigLastTs) / 1000)) : 1 / 60;
+    rigLastTs = ts;
+    SPRING.stepSpring(rigX, dt);
+    SPRING.stepSpring(rigY, dt);
+    applyRigTransform();
+    if (!SPRING.isSettled(rigX) || !SPRING.isSettled(rigY)) {
+      rigRafId = requestAnimationFrame(stepPetRig);
+    } else {
+      rigLastTs = 0;
+    }
+  }
+
+  function wakeRig() {
+    if (engineOn) return;
+    if (!rigRafId && petRig && !prefersReducedMotion()) {
+      rigLastTs = 0;
+      rigRafId = requestAnimationFrame(stepPetRig);
+    }
   }
 
   function setRigTarget(x, y) {
-    rigTargetX = Math.max(-1, Math.min(1, Number(x) || 0));
-    rigTargetY = Math.max(-1, Math.min(1, Number(y) || 0));
-    if (!rigRafId && petRig && !prefersReducedMotion()) {
-      rigRafId = requestAnimationFrame(stepPetRig);
+    if (engineOn) {
+      engine.setGaze(x, y);
+      return;
     }
+    rigX.target = Math.max(-1, Math.min(1, Number(x) || 0));
+    rigY.target = Math.max(-1, Math.min(1, Number(y) || 0));
+    wakeRig();
+  }
+
+  function onWindowMove(ev) {
+    if (prefersReducedMotion()) return;
+    const dx = Math.max(-40, Math.min(40, Number(ev.dx) || 0));
+    const dy = Math.max(-40, Math.min(40, Number(ev.dy) || 0));
+    if (!dx && !dy) return;
+    if (engineOn) {
+      engine.kickLean(dx, dy);
+      return;
+    }
+    // 窗口往右拖 → 身体向左滞后；单位是归一化量，0.5 系数让 20px/帧的拖动产生明显但不夸张的晃动。
+    SPRING.kick(rigX, -dx * 0.5);
+    SPRING.kick(rigY, -dy * 0.5);
+    wakeRig();
   }
 
   let lastGazeSwitchAt = 0;
@@ -634,14 +852,25 @@
     mouseModeUntil = now + 1200;
     const relX = typeof ev.relX === 'number' ? ev.relX : 0;
     const relY = typeof ev.relY === 'number' ? ev.relY : 0;
+    // 光标离花生多远（屏幕像素）：行为引擎据此决定要不要多演环顾。
+    if (typeof ev.x === 'number' && typeof ev.y === 'number') {
+      const cx = window.screenX + window.innerWidth / 2;
+      const cy = window.screenY + window.innerHeight / 2;
+      lastCursorDist = Math.hypot(ev.x - cx, ev.y - cy);
+    }
     if (!prefersReducedMotion()) {
       pet.classList.add('mouse-mode');
       if (petUnder) petUnder.classList.add('mouse-mode');
-      const nextFrame = gazeFrameFor(relX, relY);
-      // 90ms 视线换帧防抖：防止光标擦在角度边界上时在两张图之间来回抽搐
-      if (nextFrame !== currentFrameName && now - lastGazeSwitchAt >= 90) {
-        lastGazeSwitchAt = now;
-        showFrame(nextFrame);
+      if (engineOn) {
+        // 骨架引擎：视线是连续的，不再切 15 档歪头帧；被打断的片段直接回待机。
+        if (currentFrameName !== 'idle') showFrame('idle');
+      } else {
+        const nextFrame = gazeFrameFor(relX, relY);
+        // 90ms 视线换帧防抖：防止光标擦在角度边界上时在两张图之间来回抽搐
+        if (nextFrame !== currentFrameName && now - lastGazeSwitchAt >= 90) {
+          lastGazeSwitchAt = now;
+          showFrame(nextFrame);
+        }
       }
       setRigTarget(relX, relY);
     }
@@ -667,6 +896,7 @@
 
   function handleInput(ev) {
     if (!ev || settings.paused || holdingFile || draggingFile) return;
+    if (ev.type === 'window-move') { onWindowMove(ev); return; }
     if (ev.type !== 'keyup') noteActivity();
     if (ev.type === 'keydown') onKeydown(ev);
     else if (ev.type === 'mousemove') onMouseMove(ev);
@@ -683,10 +913,19 @@
   }
 
   // ---------- 待机微动作（全是帧切换，不再整图旋转/压扁） ----------
+  // 探针测量窗口里用它冻结闲时小表演，避免测量中途被换帧打断（不影响正常使用）。
+  let idleFreeze = false;
   // (2) 眨眼：每 4–7 秒一次，blink 帧 120ms；约 1/4 概率双眨（隔 90ms 再眨一次）。
   function scheduleBlink() {
     setTimeout(() => {
+      if (idleFreeze) { scheduleBlink(); return; }
       if (!prefersReducedMotion() && idleNow()) {
+        if (engineOn) {
+          // 骨架引擎：眨眼是双纹理混合（60ms 淡入 + 90ms 保持 + 80ms 淡出），不占基础帧。
+          engine.blink({ double: Math.random() < 0.25 });
+          scheduleBlink();
+          return;
+        }
         const s = beginSeq();
         const doubleBlink = Math.random() < 0.25;
         if (Math.random() < 0.35) {
@@ -707,89 +946,164 @@
     }, 4000 + Math.random() * 3000);
   }
 
-  // (3)(6) 待机环顾：每 8–15 秒，闲置满 8 秒时随机一侧 1–2 档歪头帧 ~700ms。
-  function scheduleLookAround() {
-    setTimeout(() => {
-      if (!prefersReducedMotion() && Date.now() - lastInputAt > 8000 && idleNow()) {
-        const s = beginSeq();
-        const side = Math.random() < 0.5 ? 'tilt-left-' : 'tilt-right-';
-        showFrame(side + (Math.random() < 0.5 ? 1 : 2));
-        after(700, () => { if (idleNow()) showFrame('idle'); }, s);
-        lastInputAt = Date.now() - 4000; // 下一次环顾至少 4 秒后
-      }
-      scheduleLookAround();
-    }, 8000 + Math.random() * 7000);
-  }
+  // ---------- 行为引擎（v0.18.0 S2） ----------
+  // 原来有三套各自为政的闲时定时器（环顾、抬头/低头、小表演），现在统一由
+  // renderer/pet/behavior.js 的纯函数 pickAction 决定演什么；冷却、不连演、
+  // 深夜加权、打字时只演小动作都在那边，这里只负责把动作播出来。
+  let lastCursorDist = 0;
+  const behaviorLastPlayed = {};
+  let behaviorLastAction = null;
 
-  // (7) 抬头看你或低头看键盘：每 20–35 秒，静下来才演。
-  function scheduleLookUp() {
-    setTimeout(() => {
-      if (!prefersReducedMotion() && Date.now() - lastInputAt > 8000 && idleNow()) {
-        playLook(Math.random() < 0.75 ? 'up' : 'down');
-      }
-      scheduleLookUp();
-    }, 20000 + Math.random() * 15000);
-  }
-
-  // 闲置小表演：没人按键、没动光标时，隔 15–40 秒随机来一段——打哈欠、舔鼻子、
-  // 挠耳朵。加权随机（打哈欠 35%、舔鼻子 35%、挠耳朵 30%），同一段不连演
-  // 两次；演 900–1200ms 回待机。任何输入都会 beginSeq() 让回落回调失效，
-  // 所以演到一半被打断只会直接换新帧，不会卡住；减少动态时不演（只眨眼）。
-  const IDLE_PERFS = [
-    { name: 'yawn', weight: 0.30 },
-    { name: 'lick-nose', weight: 0.28 },
-    { name: 'scratch-ear', weight: 0.24 },
-    { name: 'sleepy', weight: 0.18 },
-    { name: 'extra-ear', weight: 0.12 },
-    { name: 'extra-smile', weight: 0.12 },
-    { name: 'extra-sniff', weight: 0.12 },
-    { name: 'extra-left', weight: 0.12 },
-    { name: 'extra-right', weight: 0.12 },
-  ];
-  let lastPerf = null;
-  function pickPerf() {
-    const late = settings.petClock !== false && isLateNight(Date.now());
-    const performances = IDLE_PERFS.map((p) => ({
-      name: p.name,
-      weight: late && (p.name === 'sleepy' || p.name === 'yawn') ? p.weight * 3 : p.weight,
-    }));
-    const total = performances.reduce((sum, p) => sum + p.weight, 0);
-    let r = Math.random() * total;
-    for (const p of performances) {
-      r -= p.weight;
-      if (r <= 0) return p.name;
+  function holdPose(frame) {
+    const s = beginSeq();
+    const hold = 900 + Math.random() * 300;
+    showFrame(frame);
+    if (frame === 'scratch-ear' && petWrap && !prefersReducedMotion()) {
+      petWrap.classList.remove('scratch-jiggle');
+      void petWrap.offsetWidth;
+      petWrap.classList.add('scratch-jiggle');
+      after(hold, () => petWrap.classList.remove('scratch-jiggle'), s);
     }
-    return IDLE_PERFS[0].name;
+    after(hold, () => { if (idleNow()) showFrame('idle'); }, s);
   }
-  function scheduleIdlePerformance() {
+
+  const BEHAVIOR_ACTIONS = {
+    'look-around': () => {
+      const s = beginSeq();
+      const side = Math.random() < 0.5 ? 'tilt-left-' : 'tilt-right-';
+      showFrame(side + (Math.random() < 0.5 ? 1 : 2));
+      after(700, () => { if (idleNow()) showFrame('idle'); }, s);
+    },
+    'look-up': () => playLook('up'),
+    'look-down': () => playLook('down'),
+    'ear-flick': () => playFrames(extraBeats('ear', 145)),
+    'glance-left': () => playFrames(extraBeats('left', 145)),
+    'glance-right': () => playFrames(extraBeats('right', 145)),
+    smile: () => playFrames(extraBeats('smile', 145)),
+    sniff: () => playFrames(extraBeats('sniff', 145)),
+    sleepy: () => playFrames([...extraBeats('drowsy', 125), ...NAP_BEATS, ...extraBeats('wake', 115)]),
+    yawn: () => holdPose('yawn'),
+    'lick-nose': () => holdPose('lick-nose'),
+    'scratch-ear': () => holdPose('scratch-ear'),
+  };
+  // AI 动作片段：按清单里的帧率整段播放，播完回待机；中途被输入打断由 playFrames 处理。
+  // 片段帧按需加载，播完 5 秒后从引擎里放掉（掩码留着，很小）。
+  const loadedClips = new Set();
+  const clipLoadPromises = new Map();
+  function loadClipFrames(def) {
+    if (loadedClips.has(def.id)) return Promise.resolve();
+    if (clipLoadPromises.has(def.id)) return clipLoadPromises.get(def.id);
+    const promise = Promise.all(def.frames.map((name) => new Promise((resolve) => {
+      const img = new Image();
+      let done = false;
+      const onReady = () => {
+        if (done) return;
+        done = true;
+        loadedImages.set(name, img);
+        queueFrameMask(name, img);
+        feedEngine(name, img);
+        resolve();
+      };
+      img.addEventListener('load', onReady, { once: true });
+      img.addEventListener('error', () => resolve(), { once: true });
+      img.src = frameUrl(name);
+      if (img.decode) img.decode().then(onReady).catch(() => { /* 交给 load 兜底 */ });
+    }))).then(() => {
+      loadedClips.add(def.id);
+      clipLoadPromises.delete(def.id);
+    });
+    clipLoadPromises.set(def.id, promise);
+    return promise;
+  }
+  function dropClipFrames(def) {
+    if (!engine) return;
+    for (const name of def.frames) {
+      try { engine.dropFrame(name); } catch { /* 忽略 */ }
+    }
+    loadedClips.delete(def.id);
+  }
+  for (const def of CLIP_DEFS) {
+    const hold = Math.max(30, Math.round(1000 / def.fps));
+    BEHAVIOR_ACTIONS[def.id] = () => {
+      const s = beginSeq();
+      loadClipFrames(def).then(() => {
+        if (s !== seq) return; // 加载期间被别的输入打断，就不演了
+        playFrames(def.frames.map((frame) => [frame, hold]));
+        setTimeout(() => dropClipFrames(def), def.frames.length * hold + 5000);
+      });
+    };
+  }
+
+  function behaviorState() {
+    const now = Date.now();
+    // 打字速度只数次数，不记键名、不记键码（隐私红线）；glowKeyTimes 里只有时间戳。
+    const recentKeys = (typeof glowKeyTimes !== 'undefined' && glowKeyTimes)
+      ? glowKeyTimes.filter((time) => now - time < 10000 && now >= time).length
+      : 0;
+    return {
+      now,
+      hour: settings.petClock !== false ? new Date().getHours() : 12,
+      idleMs: now - lastInputAt,
+      typingCpm: recentKeys * 6, // 10 秒窗口折算成每分钟
+      cursorDist: lastCursorDist,
+      aiBusy: typeof finishedNotices !== 'undefined' && finishedNotices.size > 0,
+      lastPlayed: behaviorLastPlayed,
+      lastAction: behaviorLastAction,
+      reducedMotion: prefersReducedMotion(),
+      available: null,
+      extraActions: CLIP_DEFS.map((def) => ({ id: def.id, size: 'big', cooldownMs: 60000, weight: 1.2 })),
+      // 供探针排查：现在能不能演（闲置满 1 秒、不在拖放/投喂/场景里）
+      idleNow: idleNow(),
+      petSceneUntil,
+      mouseModeUntil,
+      timer: { ticks: behaviorTimer.ticks, lastTickAt: behaviorTimer.lastTickAt, lastError: behaviorTimer.lastError, lastSkip: behaviorTimer.lastSkip, lastState: behaviorTimer.lastState },
+    };
+  }
+
+  // 定时器链必须自己续上：任何一步抛错都不能让行为引擎永久停摆。
+  // ticks / lastTickAt / lastError 只给探针看，不影响行为。
+  const behaviorTimer = { ticks: 0, lastTickAt: 0, lastError: null, lastSkip: null, lastState: null };
+  function scheduleBehavior() {
+    let delay = 20000;
+    try {
+      delay = BEHAVIOR ? BEHAVIOR.nextDelayMs(behaviorState()) : 20000;
+    } catch (err) {
+      behaviorTimer.lastError = String((err && err.message) || err);
+    }
     setTimeout(() => {
-      if (!prefersReducedMotion() && idleNow() && Date.now() - lastInputAt > 8000) {
-        let perf = pickPerf();
-        if (perf === lastPerf) perf = pickPerf(); // 不连演同一段
-        lastPerf = perf;
-        if (perf.startsWith('extra-')) {
-          playFrames(extraBeats(perf.slice(6), 145));
-          scheduleIdlePerformance();
-          return;
+      behaviorTimer.ticks += 1;
+      behaviorTimer.lastTickAt = Date.now();
+      try {
+        if (idleFreeze) {
+          behaviorTimer.lastSkip = 'frozen';
+        } else {
+          const state = behaviorState();
+          const pick = BEHAVIOR ? BEHAVIOR.pickAction(state) : null;
+          behaviorTimer.lastState = {
+            idleMs: state.idleMs,
+            reducedMotion: state.reducedMotion,
+            candidates: BEHAVIOR ? BEHAVIOR.weightsFor(state).length : -1,
+            typingCpm: state.typingCpm,
+            idleNow: state.idleNow,
+          };
+          if (!pick) {
+            behaviorTimer.lastSkip = 'no-pick';
+          } else if (!idleNow()) {
+            behaviorTimer.lastSkip = 'busy';
+          } else if (!BEHAVIOR_ACTIONS[pick.id]) {
+            behaviorTimer.lastSkip = 'no-action';
+          } else {
+            behaviorTimer.lastSkip = null;
+            behaviorLastPlayed[pick.id] = Date.now();
+            behaviorLastAction = pick.id;
+            BEHAVIOR_ACTIONS[pick.id]();
+          }
         }
-        if (perf === 'sleepy') {
-          playFrames([...extraBeats('drowsy', 125), ...NAP_BEATS, ...extraBeats('wake', 115)]);
-          scheduleIdlePerformance();
-          return;
-        }
-        const s = beginSeq();
-        const hold = 900 + Math.random() * 300;
-        showFrame(perf);
-        if (perf === 'scratch-ear' && petWrap && !prefersReducedMotion()) {
-          petWrap.classList.remove('scratch-jiggle');
-          void petWrap.offsetWidth;
-          petWrap.classList.add('scratch-jiggle');
-          after(hold, () => petWrap.classList.remove('scratch-jiggle'), s);
-        }
-        after(hold, () => { if (idleNow()) showFrame('idle'); }, s);
+      } catch (err) {
+        behaviorTimer.lastError = String((err && err.message) || err);
       }
-      scheduleIdlePerformance();
-    }, 15000 + Math.random() * 25000);
+      scheduleBehavior();
+    }, delay);
   }
 
   // ---------- 控制台款式 ----------
@@ -1412,6 +1726,7 @@
   let visibilityMotion = null;
   let hidingVisibilityId = null;
   reduceMotionMQ?.addEventListener('change', () => {
+    if (engineOn) engine.setReducedMotion(prefersReducedMotion());
     if (!prefersReducedMotion() || !visibilityMotion) return;
     visibilityMotion.cancel();
     visibilityMotion = null;
@@ -1715,6 +2030,7 @@
     pet.classList.remove('mouse-mode');
     petUnder.classList.remove('mouse-mode');
     setRigTarget(0, 0);
+    if (engineOn) engine.pat();
     const line = PET_LINES[Math.floor(Math.random() * PET_LINES.length)];
     if (prefersReducedMotion()) {
       playPetScene('happy', line, 1300);
@@ -1786,7 +2102,7 @@
   }
   function isPointOverInteractiveArea(x, y) {
     // 1. 先检查所有可见的 UI 控件与弹窗
-    const interactiveSelectors = ['#quota-toggle', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '.resize-handle'];
+    const interactiveSelectors = ['#quota-toggle', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '#pet-head-pat', '.resize-handle'];
     for (const sel of interactiveSelectors) {
       const els = document.querySelectorAll(sel);
       for (const el of els) {
@@ -1799,15 +2115,33 @@
         }
       }
     }
-    // 2. 检查花生本体 + 控制台的紧凑视觉包围盒（避开左上/右上大片透明区）
+    // 2. 控制台是整块图片，用矩形；花生本体按当前帧的 alpha 掩码逐点判定。
+    //    掩码还没生成时退回旧的紧凑矩形，保证启动头几百毫秒不出错。
     const s = window.peanutAPI ? (settings.size || 1) : 1;
     const w = window.innerWidth / s;
     const h = window.innerHeight / s;
     const lx = x / s;
     const ly = y / s;
-    const inDog = (lx >= w * 0.16 && lx <= w * 0.84 && ly >= h * 0.16 && ly <= h * 0.96);
     const inConsole = (lx >= w * 0.05 && lx <= w * 0.95 && ly >= h * 0.66 && ly <= h * 0.98);
-    return inDog || inConsole;
+    if (inConsole) return true;
+    const mask = frameMasks.get(currentFrameName);
+    if (!mask) {
+      return (lx >= w * 0.16 && lx <= w * 0.84 && ly >= h * 0.16 && ly <= h * 0.96);
+    }
+    const layout = {
+      winW: w,
+      wrapTop: DOG_LAYOUT.top,
+      wrapHeight: DOG_LAYOUT.height,
+      frameW: FRAME_W,
+      frameH: FRAME_H,
+      maxImageWidth: w,
+    };
+    if (engineOn && PET_HIT) {
+      // 骨架引擎：头会跟着视线平移、拖窗时身体会上下晃，命中前按当前位移反向补偿。
+      const p = HIT.layoutToFrame(lx, ly, layout);
+      return PET_HIT.sampleWithShift(mask, p.fx, p.fy, FRAME_W, FRAME_H, engine.headShift());
+    }
+    return HIT.isOverDog(mask, lx, ly, layout);
   }
   window.addEventListener('mousedown', () => { pointerDownInside = true; setIgnoreMouse(false); });
   window.addEventListener('mouseup', () => { pointerDownInside = false; });
@@ -1934,6 +2268,42 @@
       consoleBottom: consoleImg.style.bottom,
     }),
     tiltFor: tiltFrameForRelX,
+    hitTest: (x, y) => isPointOverInteractiveArea(x, y),
+    masksReady: () => frameMasks.size,
+    maskMissing: () => Object.keys(DOG_FRAMES).filter((n) => !frameMasks.has(n)),
+    maskFor: (name) => frameMasks.has(name || currentFrameName),
+    crossfade: () => ({
+      underVisible: !!(petUnder && petUnder.classList.contains('visible')),
+      underSrc: petUnder ? petUnder.getAttribute('src') : null,
+      petSrc: pet.getAttribute('src'),
+      petOpacity: getComputedStyle(pet).opacity,
+    }),
+    rig: () => ({
+      x: rigX.x, v: rigX.v, target: rigX.target,
+      y: rigY.x,
+      transform: petRig ? petRig.style.transform : '',
+    }),
+    engineOn: () => engineOn,
+    freezeIdle: (on) => { idleFreeze = !!on; return 'ok'; },
+    engineReady: () => !!(engine && engine.isReady()),
+    engineStats: () => (engineOn && engine ? engine.stats() : null),
+    engineResetPerf: () => { if (engineOn) engine.resetPerf(); return 'ok'; },
+    engineSetGaze: (x, y) => { setRigTarget(x, y); return engineOn ? engine.stats() : null; },
+    engineHeadShift: () => (engineOn && engine ? engine.headShift() : null),
+    engineWindowMove: (dx, dy) => { handleInput({ type: 'window-move', dx, dy }); return engineOn ? engine.stats() : null; },
+    enginePressKey: (side) => { if (engineOn) engine.pressKey(side); return engineOn ? engine.stats() : null; },
+    engineBlink: () => { if (engineOn) engine.blink(); return engineOn ? engine.stats() : null; },
+    engineFrame: (name, fadeMs) => { showFrame(name); return engineOn ? engine.stats() : null; },
+    engineFrameNames: () => (engine ? engine.frameNames() : []),
+    engineDebug: () => (engine && engine.debug ? engine.debug() : null),
+    engineRecovery: () => ({ contextLost: engineContextLost, recoveries: engineRecoveries, images: loadedImages.size }),
+    behaviorState: () => behaviorState(),
+    behaviorPick: (seed) => (BEHAVIOR
+      ? BEHAVIOR.pickAction(behaviorState(), seed === undefined ? undefined : BEHAVIOR.seededRng(seed))
+      : null),
+    behaviorPlay: (id) => { const fn = BEHAVIOR_ACTIONS[id]; if (fn) fn(); return !!fn; },
+    behaviorActions: () => Object.keys(BEHAVIOR_ACTIONS),
+    windowMove: (dx, dy) => { handleInput({ type: 'window-move', dx, dy }); return 'ok'; },
     playIdleAction: (action) => {
       if (treatFlight || prefersReducedMotion()) return;
       if (action === 'nap') playFrames(NAP_BEATS);
@@ -1963,9 +2333,9 @@
     },
   };
 
+  window.addEventListener('resize', () => { if (engineOn) engine.resize(); });
+
   preloadFrames();
   scheduleBlink();
-  scheduleLookAround();
-  scheduleLookUp();
-  scheduleIdlePerformance();
+  scheduleBehavior();
 })();

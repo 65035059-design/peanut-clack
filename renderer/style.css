@@ -129,7 +129,7 @@ body {
   margin: 0 auto;
   height: 100%; width: auto; max-width: 100%;
   transform-origin: 50% 100%;
-  transition: transform var(--dur-press) var(--ease-spring), opacity 68ms var(--motion-ease);
+  transition: transform var(--dur-press) var(--ease-spring), opacity var(--frame-fade, 68ms) var(--motion-ease);
   pointer-events: none;
   filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.28));
 }
@@ -141,6 +141,21 @@ body {
 }
 .pet-under.visible { opacity: 1; }
 .pet.fading { opacity: 0; transition: none; }
+
+/* v0.17.0 S1：骨架引擎接管后，狗本体由 WebGL 画布绘制，两张 <img> 退到不可见。 */
+.pet-gl {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  margin: 0 auto;
+  height: 100%;
+  aspect-ratio: 640 / 848;
+  max-width: 100%;
+  pointer-events: none;
+  display: none;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.28));
+}
+.pet-rig.gl-on .pet-gl { display: block; }
+.pet-rig.gl-on > .pet { visibility: hidden; }
 
 @keyframes breathe {
   0%, 100% { transform: scaleY(1); }

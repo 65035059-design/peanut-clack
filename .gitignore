@@ -8,6 +8,12 @@ native/PeanutGesture
 # Local backups, archives & probes
 backups/
 dev-probes/
+videos/
+prepared-media/
+experiments/
+/index.html
+assets/dogs/clips/*/sheet.png
+docs/REVIEW-*.md
 *.zip
 *.dmg
 *.exe
@@ -19,6 +25,9 @@ HANDOVER_TRANSLATION_TO_CODEX.md
 NEXT_TASK_FOR_CODEX.md
 NEXT_TASK_TRASH_DRAG_HANDOFF.md
 /renderer.js
+
+# 临时目录（H3 生成记录、下载缓存）
+.tmp/
 
 # Asset generation metadata
 **/media-generation-*.json

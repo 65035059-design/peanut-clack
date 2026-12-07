@@ -1,0 +1,18 @@
+{
+  "name": "yawn",
+  "source": "videos/花生打哈欠.mp4",
+  "rawFrames": 124,
+  "afterDedupe": 107,
+  "dedupeDropped": 17,
+  "trimmedStatic": 0,
+  "cappedToMax": true,
+  "finalFrames": 36,
+  "fps": 12,
+  "scale": 0.825,
+  "scaleWidthMismatch": false,
+  "firstIoU": 0.9717,
+  "lastIoU": 0.9621,
+  "borderAlphaMax": 0,
+  "pass": true,
+  "iouThreshold": 0.8
+}

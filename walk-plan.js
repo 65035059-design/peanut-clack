@@ -62,6 +62,20 @@
     return true;
   }
 
+  /* 手动「现在就出门」：只留会真的出事的门槛，其余（闲置、冷却、自动开关、
+     减少动态效果）一律不看——用户都亲手点了，再让他等 3 分钟没有意义。
+     返回 { ok, reason }，reason 给托盘用来告诉用户为什么这次没走成。 */
+  function canStartWalkNow(state) {
+    const s = state || {};
+    const settings = s.settings || {};
+    if (settings.paused === true) return { ok: false, reason: 'paused' };
+    if (s.petVisible === false) return { ok: false, reason: 'hidden' };
+    if (s.dragging || s.feeding || s.fileDrop || s.trashConfirm) return { ok: false, reason: 'busy' };
+    // 狗走在一条贴底的横带上；花生被拖到半空时硬走会变成「悬空散步」，所以这条留着。
+    if (bottomGap(s) > WALK_MAX_BOTTOM_GAP_PX) return { ok: false, reason: 'not-on-floor' };
+    return { ok: true, reason: null };
+  }
+
   /* 座位（狗的中心）离屏幕左右边还有多少可走的距离。 */
   function reach(state) {
     const s = state || {};
@@ -130,6 +144,7 @@
     isDebug,
     bottomGap,
     shouldStartWalk,
+    canStartWalkNow,
     reach,
     planWalk,
     seededRng,

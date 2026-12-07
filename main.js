@@ -8,7 +8,7 @@
 // 绝不读取剪贴板或输入法文字，绝不上传任何输入内容。
 // 隐私模式下连键名标签也不显示。
 
-const { app, BrowserWindow, Tray, Menu, nativeImage, nativeTheme, ipcMain, screen, shell, globalShortcut, dialog } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, nativeTheme, ipcMain, screen, shell, globalShortcut, dialog, Notification } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const dns = require('dns');
@@ -22,7 +22,7 @@ const { quotaWatchNeeded } = require('./quota-watch.js');
 const { createPetDay } = require('./pet-day.js');
 const { createSentinel } = require('./ai-sentinel.js');
 const { registerTranslation, openTranslation, resultPointerMove, resultPointerDown } = require('./translation.js');
-const { createWalkController, MENU_LABEL: WALK_MENU_LABEL } = require('./walk-controller.js');
+const { createWalkController, MENU_LABEL: WALK_MENU_LABEL, WALK_NOW_LABEL, WALK_NOW_REFUSED } = require('./walk-controller.js');
 
 function validConsoleStyle(id) {
   return CONSOLE_STYLES.some((s) => s.id === id) ? id : 'spaceship';
@@ -589,6 +589,11 @@ function buildTrayMenu() {
       click: () => toggleWalk(),
     },
     {
+      // 手动出门：不受闲置 3 分钟、冷却 10 分钟和上面的自动开关限制
+      label: WALK_NOW_LABEL[currentLanguage()] || WALK_NOW_LABEL['zh-CN'],
+      click: () => walkNowFromTray(),
+    },
+    {
       label: '开机自启',
       type: 'checkbox',
       checked: !!settings.autoLaunch,
@@ -709,6 +714,22 @@ function toggleWalk() {
   refreshTray();
   if (settings.walkEnabled === false) walk?.abort('menu-off');
   return settings.walkEnabled;
+}
+
+function walkNowFromTray() {
+  const res = walk?.walkNow();
+  if (!res || res.ok) return;
+  const lang = currentLanguage();
+  const table = WALK_NOW_REFUSED[lang] || WALK_NOW_REFUSED['zh-CN'];
+  const body = table[res.reason] || WALK_NOW_REFUSED['zh-CN'][res.reason] || res.reason;
+  console.warn('手动带花生出门被拒:', res.reason);
+  try {
+    if (Notification.isSupported()) {
+      new Notification({ title: '花生没出门', body }).show();
+    }
+  } catch (err) {
+    console.error('提示弹不出来:', err && err.message);
+  }
 }
 
 function toggleAutoLaunch() {

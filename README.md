@@ -8,11 +8,11 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-b89a62)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/65035059-design/peanut-clack)](https://github.com/65035059-design/peanut-clack/releases)
-[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)
+[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.1)
 
 ![Peanut at his keyboard, from the in-app welcome illustration](./assets/guide/peanut-welcome.webp)
 
-**[Download v0.19.0 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
+**[Download v0.19.1 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.1)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
 
 ## Meet your new coworker
 
@@ -35,7 +35,7 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 
 ## Download & first launch
 
-1. Open the **[v0.19.0 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)** and download the macOS **arm64 DMG** for Apple Silicon.
+1. Open the **[v0.19.1 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.1)** and download the macOS **arm64 DMG** for Apple Silicon.
 2. Open the DMG and drag **Peanut Clack.app** into **Applications**.
 3. Launch the app and follow the welcome guide.
 

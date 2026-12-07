@@ -90,5 +90,5 @@
     "test:visual": "electron scripts/visual-regression.cjs",
     "test:visual:update": "electron scripts/visual-regression.cjs --update"
   },
-  "version": "0.19.0"
+  "version": "0.19.1"
 }

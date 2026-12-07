@@ -87,6 +87,39 @@ test('DEBUG 门槛生效：闲置 10 秒、冷却 30 秒', () => {
   assert.equal(W.shouldStartWalk({ ...s, debug: false }), false);
 });
 
+/* ---------- 手动「现在就走」：只看会真的出事的门槛 ---------- */
+
+test('手动出门：刚动过、正在冷却、关着自动开关、开着减少动态效果，都照样能走', () => {
+  const now = 10_000_000;
+  const s = base({
+    idleMs: 0,
+    now,
+    lastWalkAt: now - 1000,                                  // 冷却中
+    settings: { walkEnabled: false, paused: false },         // 自动开关关着
+    reducedMotion: true,
+  });
+  assert.equal(W.shouldStartWalk(s), false, '自动逻辑此时不该出门');
+  assert.deepEqual(W.canStartWalkNow(s), { ok: true, reason: null });
+});
+
+test('手动出门：暂停、隐藏、忙的时候拒绝，并给出理由', () => {
+  assert.equal(W.canStartWalkNow(base({ settings: { walkEnabled: true, paused: true } })).reason, 'paused');
+  assert.equal(W.canStartWalkNow(base({ petVisible: false })).reason, 'hidden');
+  assert.equal(W.canStartWalkNow(base({ dragging: true })).reason, 'busy');
+  assert.equal(W.canStartWalkNow(base({ feeding: true })).reason, 'busy');
+  assert.equal(W.canStartWalkNow(base({ fileDrop: true })).reason, 'busy');
+  assert.equal(W.canStartWalkNow(base({ trashConfirm: true })).reason, 'busy');
+  for (const r of ['paused', 'hidden', 'busy']) {
+    assert.equal(W.canStartWalkNow(base({ dragging: true })).ok, false);
+    assert.ok(typeof r === 'string');
+  }
+});
+
+test('手动出门：花生不在屏幕底边时拒绝（避免悬空散步）', () => {
+  assert.equal(W.canStartWalkNow(base({ pet: { x: 800, y: 300, w: 300, h: 460 } })).reason, 'not-on-floor');
+  assert.equal(W.canStartWalkNow(base({ pet: { x: 800, y: 500, w: 300, h: 460 } })).ok, true);
+});
+
 test('两边都够远时左右都会选', () => {
   const dirs = new Set();
   for (let i = 0; i < 40; i++) dirs.add(W.planWalk(base(), W.seededRng(i)).direction);

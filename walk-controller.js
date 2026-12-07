@@ -43,6 +43,44 @@ const MENU_LABEL = {
   th: 'ให้พีนัตออกไปเดินเล่น',
 };
 
+/* 手动出门的菜单项与拒绝理由。和 MENU_LABEL 一样放在这里，
+   是因为 renderer/messages.json 不在施工单允许改动的文件里。 */
+const WALK_NOW_LABEL = {
+  'zh-CN': '现在带花生出去溜达',
+  en: 'Take Peanut for a walk now',
+  th: 'พาพีนัตออกไปเดินเล่นตอนนี้',
+};
+
+const WALK_NOW_REFUSED = {
+  'zh-CN': {
+    paused: '花生正在暂停中，先恢复同步再带它出门。',
+    hidden: '花生现在是隐藏状态，先把它显示出来。',
+    busy: '花生正忙（拖动 / 投喂 / 拖文件 / 废纸篓确认），等它忙完。',
+    'not-on-floor': '花生得贴着屏幕底边才肯出门，把它往下拖一点。',
+    'no-room': '屏幕太窄，左右都走不出 250 像素。',
+    'already-walking': '花生已经在外面溜达了。',
+    'no-geometry': '散步素材读不到，这次出不了门。',
+  },
+  en: {
+    paused: 'Peanut is paused. Resume syncing first.',
+    hidden: 'Peanut is hidden. Show it first.',
+    busy: 'Peanut is busy (dragging / feeding / file drop / trash confirm).',
+    'not-on-floor': 'Peanut only walks along the bottom edge. Drag it down a little.',
+    'no-room': 'The screen is too narrow: no 250px of room either way.',
+    'already-walking': 'Peanut is already out walking.',
+    'no-geometry': 'Walk assets could not be read.',
+  },
+  th: {
+    paused: 'พีนัตหยุดชั่วคราวอยู่ กรุณาเปิดการซิงค์ก่อน',
+    hidden: 'พีนัตถูกซ่อนอยู่ กรุณาแสดงก่อน',
+    busy: 'พีนัตกำลังยุ่งอยู่ (ลาก / ให้อาหาร / ลากไฟล์ / ยืนยันถังขยะ)',
+    'not-on-floor': 'พีนัตเดินได้เฉพาะติดขอบล่างของหน้าจอ ลากลงมาอีกนิด',
+    'no-room': 'หน้าจอแคบเกินไป ไม่มีที่ว่าง 250px ทั้งสองข้าง',
+    'already-walking': 'พีนัตกำลังเดินเล่นอยู่แล้ว',
+    'no-geometry': 'อ่านไฟล์แอนิเมชันเดินไม่ได้',
+  },
+};
+
 function createWalkController(deps) {
   const {
     getPetWindow,      // () => BrowserWindow | null
@@ -512,14 +550,36 @@ function createWalkController(deps) {
     };
   }
 
+  // ---------- 手动：现在就走 ----------
+  /* 用户在托盘点「现在带花生出去溜达」。不看闲置、不看冷却、不看自动开关。
+     返回 { ok, reason }；不 ok 时 reason 是 WALK_NOW_REFUSED 里的键。 */
+  function walkNow() {
+    if (disposed) return { ok: false, reason: 'no-geometry' };
+    if (phase !== 'idle') return { ok: false, reason: 'already-walking' };
+    attachPetListeners();
+    const g = computeGeometry();
+    if (!g) { note('manual-refused', 'no-geometry'); return { ok: false, reason: 'no-geometry' }; }
+    const state = buildState(g);
+    const gate = PLAN.canStartWalkNow(state);
+    if (!gate.ok) { note('manual-refused', gate.reason); return gate; }
+    const nextPlan = PLAN.planWalk(state, Math.random);
+    if (!nextPlan) { note('manual-refused', 'no-room'); return { ok: false, reason: 'no-room' }; }
+    note('manual-start', { direction: nextPlan.direction, targetX: Math.round(nextPlan.targetX) });
+    startWalk(nextPlan);
+    return { ok: true, reason: null };
+  }
+
   const api = {
     MENU_LABEL,
+    WALK_NOW_LABEL,
+    WALK_NOW_REFUSED,
     init,
     dispose,
     abort,
     noteActivity,
     onReport,
     getState,
+    walkNow,
     isAway: () => away,
     // 探针用：走真实的窗口移动事件，验证「拖动原窗口立刻收工」
     debugMovePetWindow: (dx, dy) => {
@@ -597,4 +657,4 @@ function createWalkController(deps) {
   return api;
 }
 
-module.exports = { createWalkController, MENU_LABEL };
+module.exports = { createWalkController, MENU_LABEL, WALK_NOW_LABEL, WALK_NOW_REFUSED };

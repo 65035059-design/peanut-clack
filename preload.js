@@ -78,4 +78,8 @@ contextBridge.exposeInMainWorld('peanutAPI', {
   openQuotaPopup: (providerId) => ipcRenderer.invoke('open-quota-popup', providerId),
   closeQuotaPopup: () => ipcRenderer.invoke('close-quota-popup'),
   onQuotaPopupState: (cb) => ipcRenderer.on('quota-popup-state', (_e, payload) => cb(payload)),
+  // 散步（施工单 02）：座位空/回来、散步窗口指令、散步窗口回报
+  onWalkSeat: (cb) => ipcRenderer.on('walk-seat', (_e, payload) => cb(payload)),
+  onWalkCommand: (cb) => ipcRenderer.on('walk-command', (_e, payload) => cb(payload)),
+  walkReport: (payload) => ipcRenderer.send('walk-report', payload),
 });

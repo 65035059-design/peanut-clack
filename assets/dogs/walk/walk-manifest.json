@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "source": "assets/dogs/clips-walk",
+  "canvas": {
+    "w": 1280,
+    "h": 848
+  },
+  "fps": 12,
+  "crop": {
+    "x": 177,
+    "y": 0,
+    "w": 1103,
+    "h": 848,
+    "pad": 8,
+    "clippedByCanvas": {
+      "left": false,
+      "top": true,
+      "right": true,
+      "bottom": true
+    }
+  },
+  "degray": {
+    "backdrop": [
+      128,
+      128,
+      128
+    ],
+    "alphaFloor": 0.08
+  },
+  "seat": {
+    "note": "原画布里待机帧 640×848 水平居中贴底；裁切后按下面的偏移把散步窗口第一帧摆回座位",
+    "idleCanvasX": 320,
+    "idleCanvasY": 0,
+    "idleCanvasW": 640,
+    "idleCanvasH": 848,
+    "idleInCropX": 143,
+    "idleInCropY": 0,
+    "sitGroundY": 814,
+    "standGroundY": 845,
+    "groundNote": "按 alpha > 128 的实心像素量；待机帧在这两处的脚底都是 y≈813–814"
+  },
+  "dog": {
+    "note": "anchorInCrop = 坐姿帧中心在裁切帧里的 x；mirrorAxisInCrop = 第 0 帧里狗自己的左右中心（镜像绕它翻）；halfExtentPx = 走路的狗离这个中心最远能到多少像素（去程回程、镜像与否都按这个数算）",
+    "anchorInCrop": 463,
+    "mirrorAxisInCrop": 481,
+    "walkMinX": 9,
+    "walkMaxX": 1005,
+    "halfExtentPx": 542
+  },
+  "clips": {
+    "standTurn": {
+      "dir": "assets/dogs/walk/stand-turn",
+      "frames": [
+        "stand-turn-01.webp",
+        "stand-turn-02.webp",
+        "stand-turn-03.webp",
+        "stand-turn-04.webp",
+        "stand-turn-05.webp",
+        "stand-turn-06.webp",
+        "stand-turn-07.webp",
+        "stand-turn-08.webp",
+        "stand-turn-09.webp",
+        "stand-turn-10.webp",
+        "stand-turn-11.webp",
+        "stand-turn-12.webp",
+        "stand-turn-13.webp",
+        "stand-turn-14.webp",
+        "stand-turn-15.webp",
+        "stand-turn-16.webp",
+        "stand-turn-17.webp",
+        "stand-turn-18.webp",
+        "stand-turn-19.webp",
+        "stand-turn-20.webp",
+        "stand-turn-21.webp",
+        "stand-turn-22.webp",
+        "stand-turn-23.webp",
+        "stand-turn-24.webp",
+        "stand-turn-25.webp",
+        "stand-turn-26.webp",
+        "stand-turn-27.webp",
+        "stand-turn-28.webp",
+        "stand-turn-29.webp",
+        "stand-turn-30.webp"
+      ],
+      "sourceFrames": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        50,
+        52,
+        54
+      ],
+      "frameCount": 30,
+      "durationMs": 2500,
+      "note": "从坐到站并转成朝右的侧面；倒着播就是从站回到坐"
+    },
+    "walkRight": {
+      "dir": "assets/dogs/walk/walk-right",
+      "frames": [
+        "walk-right-01.webp",
+        "walk-right-02.webp",
+        "walk-right-03.webp",
+        "walk-right-04.webp",
+        "walk-right-05.webp",
+        "walk-right-06.webp",
+        "walk-right-07.webp",
+        "walk-right-08.webp",
+        "walk-right-09.webp",
+        "walk-right-10.webp",
+        "walk-right-11.webp",
+        "walk-right-12.webp",
+        "walk-right-13.webp",
+        "walk-right-14.webp"
+      ],
+      "sourceFrames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "frameCount": 14,
+      "durationMs": 1167,
+      "note": "朝右原地走，循环播放；往左走时水平镜像"
+    }
+  },
+  "stridePxPerSec": 348.0,
+  "strideMeasurement": {
+    "unit": "1280×848 原画布像素 / 秒",
+    "method": "每帧取狗包围盒最底下 14 行，列上至少 8 行有不透明像素算着地，连续列合并成着地块；相邻帧之间把着地块（连同上方 40 行）水平滑动 −90…+30 像素找平均绝对差最小的一档，得到这只爪子这一帧的后退量；只保留块宽 ≥ 60 且匹配误差 < 45 的帧对，取中位数。",
+    "whyMedian": "素材是 AI 生成的原地走，四只爪子后退速度不一致，中位数最接近多数爪子的速度",
+    "whyNotLiteral": "施工单字面写\"一圈往后退多少像素 ÷ 一圈时长\"。着地脚只在一圈里的部分帧着地，按字面算会得到身体速度的一半左右，脚会明显打滑。脚不打滑的物理条件是\"身体速度 = 着地脚相对身体的后退速度\"，所以这里取逐帧后退速度 × 12fps。",
+    "cycleSeconds": 1.1667,
+    "medianDxPerFrame": -29.0,
+    "minDxPerFrame": -46,
+    "maxDxPerFrame": -22,
+    "samples": [
+      {
+        "from": 1,
+        "to": 2,
+        "x": [
+          828,
+          909
+        ],
+        "dx": -22,
+        "err": 5.7
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "x": [
+          804,
+          884
+        ],
+        "dx": -29,
+        "err": 8.6
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "x": [
+          777,
+          853
+        ],
+        "dx": -29,
+        "err": 40.8
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "x": [
+          748,
+          824
+        ],
+        "dx": -29,
+        "err": 29.0
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "x": [
+          724,
+          789
+        ],
+        "dx": -35,
+        "err": 26.7
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "x": [
+          957,
+          1026
+        ],
+        "dx": -46,
+        "err": 26.8
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "x": [
+          900,
+          980
+        ],
+        "dx": -45,
+        "err": 24.4
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "x": [
+          853,
+          934
+        ],
+        "dx": -37,
+        "err": 34.2
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "x": [
+          814,
+          893
+        ],
+        "dx": -31,
+        "err": 28.5
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "x": [
+          780,
+          859
+        ],
+        "dx": -23,
+        "err": 20.2
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "x": [
+          878,
+          967
+        ],
+        "dx": -29,
+        "err": 3.0
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "x": [
+          849,
+          937
+        ],
+        "dx": -27,
+        "err": 9.1
+      }
+    ]
+  },
+  "decodedMemory": {
+    "frameW": 1103,
+    "frameH": 848,
+    "frames": 44,
+    "bytes": 164620544,
+    "mb": 157.0,
+    "limitMb": 160.0,
+    "withinLimit": true,
+    "limitNote": "施工单原定 120MB；实测 157.0MB 超限，2026-12-07 用户拍板放宽到 160MB"
+  }
+}

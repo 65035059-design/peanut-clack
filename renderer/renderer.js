@@ -915,10 +915,26 @@
   // ---------- 待机微动作（全是帧切换，不再整图旋转/压扁） ----------
   // 探针测量窗口里用它冻结闲时小表演，避免测量中途被换帧打断（不影响正常使用）。
   let idleFreeze = false;
+  // 施工单 02：花生出去散步时座位是空的。行为引擎、摸头、文件拖放、像素命中一律当作「没有狗」。
+  let walkAway = false;
+  function applyWalkSeat(away) {
+    walkAway = !!away;
+    petWrap.style.transition = 'opacity 150ms linear';
+    petWrap.style.opacity = walkAway ? '0' : '1';
+    if (walkAway) {
+      if (typeof behaviorTimer === 'object' && behaviorTimer) behaviorTimer.lastSkip = 'away';
+      if (holdingFile || draggingFile) stopFileHold();
+      mouthCover.classList.add('hidden');
+      mouthFile.className = 'hidden';
+    }
+  }
+  if (window.peanutAPI && window.peanutAPI.onWalkSeat) {
+    peanutAPI.onWalkSeat((payload) => applyWalkSeat(payload && payload.away));
+  }
   // (2) 眨眼：每 4–7 秒一次，blink 帧 120ms；约 1/4 概率双眨（隔 90ms 再眨一次）。
   function scheduleBlink() {
     setTimeout(() => {
-      if (idleFreeze) { scheduleBlink(); return; }
+      if (idleFreeze || walkAway) { scheduleBlink(); return; }
       if (!prefersReducedMotion() && idleNow()) {
         if (engineOn) {
           // 骨架引擎：眨眼是双纹理混合（60ms 淡入 + 90ms 保持 + 80ms 淡出），不占基础帧。
@@ -1074,8 +1090,8 @@
       behaviorTimer.ticks += 1;
       behaviorTimer.lastTickAt = Date.now();
       try {
-        if (idleFreeze) {
-          behaviorTimer.lastSkip = 'frozen';
+        if (idleFreeze || walkAway) {
+          behaviorTimer.lastSkip = walkAway ? 'away' : 'frozen';
         } else {
           const state = behaviorState();
           const pick = BEHAVIOR ? BEHAVIOR.pickAction(state) : null;
@@ -1976,7 +1992,7 @@
   }
 
   stage.addEventListener('dragover', (event) => {
-    if (!isFileDrag(event) || holdingFile || settings.trashDropEnabled === false) return;
+    if (walkAway || !isFileDrag(event) || holdingFile || settings.trashDropEnabled === false) return;
     const bounds = petWrap.getBoundingClientRect();
     if (event.clientX < bounds.left + bounds.width * .16 || event.clientX > bounds.right - bounds.width * .16
       || event.clientY < bounds.top || event.clientY > bounds.bottom) {
@@ -1997,6 +2013,7 @@
     if (!event.relatedTarget || !stage.contains(event.relatedTarget)) releaseFile();
   });
   stage.addEventListener('drop', (event) => {
+    if (walkAway) return;
     if (!isFileDrag(event)) return;
     if (settings.trashDropEnabled === false) { event.preventDefault(); event.stopPropagation(); return; }
     if (!draggingFile) {
@@ -2022,7 +2039,7 @@
   });
 
   function triggerHeadPat() {
-    if (holdingFile || draggingFile) return;
+    if (walkAway || holdingFile || draggingFile) return;
     window.peanutAPI?.recordPat();
     if (treatFlight) return;
     clearTimeout(mouseTimer);
@@ -2101,8 +2118,9 @@
     peanutAPI.setIgnoreMouse(next);
   }
   function isPointOverInteractiveArea(x, y) {
-    // 1. 先检查所有可见的 UI 控件与弹窗
-    const interactiveSelectors = ['#quota-toggle', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '#pet-head-pat', '.resize-handle'];
+    // 1. 先检查所有可见的 UI 控件与弹窗（座位空时摸头区不算）
+    const interactiveSelectors = ['#quota-toggle', '#net-dot', '#quota-rings', '#quota-card', '#pet-toast', '#net-bubble', '#permission-banner', '.resize-handle'];
+    if (!walkAway) interactiveSelectors.push('#pet-head-pat');
     for (const sel of interactiveSelectors) {
       const els = document.querySelectorAll(sel);
       for (const el of els) {
@@ -2124,6 +2142,7 @@
     const ly = y / s;
     const inConsole = (lx >= w * 0.05 && lx <= w * 0.95 && ly >= h * 0.66 && ly <= h * 0.98);
     if (inConsole) return true;
+    if (walkAway) return false; // 座位空：狗的位置一律穿透到后面
     const mask = frameMasks.get(currentFrameName);
     if (!mask) {
       return (lx >= w * 0.16 && lx <= w * 0.84 && ly >= h * 0.16 && ly <= h * 0.96);
@@ -2285,6 +2304,7 @@
     }),
     engineOn: () => engineOn,
     freezeIdle: (on) => { idleFreeze = !!on; return 'ok'; },
+    walkSeat: () => ({ away: walkAway, wrapOpacity: petWrap.style.opacity }),
     engineReady: () => !!(engine && engine.isReady()),
     engineStats: () => (engineOn && engine ? engine.stats() : null),
     engineResetPerf: () => { if (engineOn) engine.resetPerf(); return 'ok'; },

@@ -22,6 +22,7 @@ const { quotaWatchNeeded } = require('./quota-watch.js');
 const { createPetDay } = require('./pet-day.js');
 const { createSentinel } = require('./ai-sentinel.js');
 const { registerTranslation, openTranslation, resultPointerMove, resultPointerDown } = require('./translation.js');
+const { createWalkController, MENU_LABEL: WALK_MENU_LABEL } = require('./walk-controller.js');
 
 function validConsoleStyle(id) {
   return CONSOLE_STYLES.some((s) => s.id === id) ? id : 'spaceship';
@@ -45,6 +46,7 @@ const DEFAULT_SETTINGS = {
   typingSoundPack: 'synth', // 键盘音效 id，见 renderer/sound-packs.js
   privacyMode: false,
   paused: false,
+  walkEnabled: true,       // 闲置几分钟让花生沿屏幕底边出去溜达（施工单 02）
   consoleStyle: 'spaceship', // 控制台款式 id，见 renderer/console-styles.js
   hiddenProviders: [],       // 用户手动关闭的能量环 id
   pinnedProviders: [],       // 用户手动开启的近期未活跃能量环 id
@@ -70,6 +72,7 @@ const shortcutHint = process.platform === 'darwin' ? '⌘⇧H' : 'Ctrl+Shift+H';
 let quotaPopupWindow = null;
 let quotaPopupProviderId = null;
 let tray = null;
+let walk = null; // 散步控制器（施工单 02）
 let settings = { ...DEFAULT_SETTINGS };
 let hookStatus = 'unavailable'; // ready | unavailable
 let hook = null; // uiohook-napi module, if loaded
@@ -354,6 +357,7 @@ function showPet() {
 
 function hidePet() {
   if (!petIsVisible()) return;
+  walk?.abort('hide');
   petHiding = true;
   syncQuotaTimer();
   settingsWindow?.webContents.send('pet-visibility', false);
@@ -579,6 +583,12 @@ function buildTrayMenu() {
       click: () => toggleClickThrough(),
     },
     {
+      label: WALK_MENU_LABEL[currentLanguage()] || WALK_MENU_LABEL['zh-CN'],
+      type: 'checkbox',
+      checked: settings.walkEnabled !== false,
+      click: () => toggleWalk(),
+    },
+    {
       label: '开机自启',
       type: 'checkbox',
       checked: !!settings.autoLaunch,
@@ -660,6 +670,7 @@ function togglePause() {
   saveSettings();
   broadcastSettings();
   refreshTray();
+  walk?.abort('pause');
   return settings.paused;
 }
 
@@ -691,6 +702,15 @@ function toggleClickThrough() {
   return settings.clickThrough;
 }
 
+function toggleWalk() {
+  settings.walkEnabled = settings.walkEnabled === false;
+  saveSettings();
+  broadcastSettings();
+  refreshTray();
+  if (settings.walkEnabled === false) walk?.abort('menu-off');
+  return settings.walkEnabled;
+}
+
 function toggleAutoLaunch() {
   settings.autoLaunch = !settings.autoLaunch;
   saveSettings();
@@ -712,6 +732,7 @@ function applyPetSize(nextSize, opts = {}) {
   const live = !!opts.live;
   const anchor = opts.anchor || 'bottom-right';
   const clamped = Math.round(Math.min(1.5, Math.max(0.3, Number(nextSize) || 1.0)) * 100) / 100;
+  walk?.abort('resize'); // 缩放原花生窗口：散步立刻收工（施工单 02 · 6.4）
   settings.size = clamped;
   if (petWindow && !petWindow.isDestroyed()) {
     const oldBounds = petWindow.getBounds();
@@ -920,6 +941,7 @@ function startHook() {
 
   uIOhook.on('keydown', (e) => {
     if (!settings.paused) petDay.record('key');
+    walk?.noteActivity(); // 只告诉散步控制器「有动静」，不传键名、不传键码
     // 只发键码 + 标签，不发、不存任何文字内容。
     const focused = BrowserWindow.getFocusedWindow();
     if (focused && focused !== petWindow) return;
@@ -935,9 +957,10 @@ function startHook() {
     const pt = screen.getCursorScreenPoint();
     resultPointerMove(pt);
     if (!settings.paused) petDay.record('activity', now);
+    walk?.noteActivity();
     if (!petIsVisible()) { lastMouse = null; return; }
     // 用 Electron 原生逻辑坐标（与窗口/显示器同一坐标系，避免 Retina 2x 偏差）
-    if (outsidePointerDown && settings.trashDropEnabled !== false && settings.clickThrough !== false) {
+    if (outsidePointerDown && settings.trashDropEnabled !== false && settings.clickThrough !== false && !walk?.isAway()) {
       const bounds = petWindow.getBounds();
       // 提前在窗外切换，让 macOS 在指针跨过窗口边缘前识别拖放目标。
       const margin = Math.max(40, Math.round(80 * (settings.size || 1)));
@@ -992,6 +1015,7 @@ function startHook() {
         || point.y < bounds.y || point.y >= bounds.y + bounds.height;
     }
     if (!settings.paused) petDay.record('activity');
+    walk?.noteActivity();
     sendToPet({ type: 'mousedown', button: e.button, x: e.x, y: e.y });
   });
   uIOhook.on('mouseup', () => {
@@ -1003,6 +1027,7 @@ function startHook() {
   });
   uIOhook.on('mousewheel', (e) => {
     if (!settings.paused) petDay.record('activity');
+    walk?.noteActivity();
     sendToPet({ type: 'mousewheel', delta: e.rotation, x: e.x, y: e.y });
   });
   } // hookListenersAttached
@@ -1165,6 +1190,8 @@ ipcMain.handle('set-settings', (event, patch) => {
     if (typeof patch.showQuota === 'boolean' || typeof patch.aiSentinel === 'boolean') syncQuotaTimer();
     if (Array.isArray(patch.hiddenProviders) || Array.isArray(patch.pinnedProviders)) pushQuotas();
     if (typeof patch.autoLaunch === 'boolean') applyAutoLaunch();
+    if (patch.paused === true) walk?.abort('pause');
+    if (patch.walkEnabled === false) walk?.abort('settings-off');
     if (patch.clickThrough === false && petWindow && !petWindow.isDestroyed()) {
       petWindow.setIgnoreMouseEvents(false);
     }
@@ -1201,6 +1228,7 @@ ipcMain.on('record-pat', (event) => {
 ipcMain.on('record-demo-activity', (event, key) => {
   if (event.sender !== petWindow?.webContents || hookStatus === 'ready' || settings.paused || !petIsVisible()) return;
   petDay.record(key === true ? 'key' : 'activity');
+  walk?.noteActivity();
 });
 ipcMain.handle('claim-clock-reminder', (event, period) => (
   event.sender === petWindow?.webContents && petIsVisible() && !settings.paused
@@ -1319,6 +1347,17 @@ app.whenReady().then(() => {
   registerTranslation(() => hookStatus === 'ready');
   petDay = createPetDay(path.join(app.getPath('userData'), 'pet-day.json'));
   createPetWindow();
+  walk = createWalkController({
+    getPetWindow: () => petWindow,
+    getSettings: () => settings,
+    petIsVisible,
+    getBusyFlags: () => ({
+      feeding: Date.now() < treatBusyUntil,
+      fileDrop: interceptingExternalDrag,
+      trashConfirm: !!pendingTrash,
+    }),
+  });
+  walk.init();
   createTray();
   startHook();
   syncQuotaTimer();
@@ -1344,6 +1383,7 @@ app.on('before-quit', () => {
   if (quotaTimer) { clearInterval(quotaTimer); quotaTimer = null; }
   globalShortcut.unregisterAll();
   stopHook();
+  walk?.dispose();
   petDay?.flush();
   if (petWindow && !petWindow.isDestroyed()) {
     const [x, y] = petWindow.getPosition();

@@ -8,10 +8,13 @@
       "ai-sentinel.js",
       "quota-watch.js",
       "pet-day.js",
+      "walk-plan.js",
+      "walk-controller.js",
       "preload.js",
       "renderer/**/*",
       "assets/dogs/frames-normalized/**/*.webp",
       "assets/dogs/clips/**/*.webp",
+      "assets/dogs/walk/**/*",
       "assets/desk/styles/**/*",
       "assets/guide/**/*",
       "assets/sounds/**/*",
@@ -87,5 +90,5 @@
     "test:visual": "electron scripts/visual-regression.cjs",
     "test:visual:update": "electron scripts/visual-regression.cjs --update"
   },
-  "version": "0.18.0"
+  "version": "0.19.0"
 }

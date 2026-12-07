@@ -8,11 +8,11 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-b89a62)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/65035059-design/peanut-clack)](https://github.com/65035059-design/peanut-clack/releases)
-[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.18.0)
+[![macOS](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-343434?logo=apple)](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)
 
 ![Peanut at his keyboard, from the in-app welcome illustration](./assets/guide/peanut-welcome.webp)
 
-**[Download v0.18.0 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.18.0)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
+**[Download v0.19.0 for Mac](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)** · [See the animations](#meet-your-new-coworker) · [Build from source](#develop--build)
 
 ## Meet your new coworker
 
@@ -25,6 +25,7 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 ## Small paws, useful habits
 
 - **Type together.** Keyboard and mouse activity drive Peanut's paws and gaze. Fast typing brings out his focused expression; head pats, blinks, yawns, and sleepy moments add personality.
+- **Take a walk along the bottom of your screen.** Leave the computer idle for a few minutes while Peanut is near the bottom edge, and he stands up from his keyboard, strolls along the screen edge to sit and daydream, then trots right back as soon as you touch the keyboard or mouse (can be toggled in the menu bar).
 - **Make it sound right.** Choose from three keyboard consoles and six sound options: a soft synthesized sound plus five recorded mechanical switch packs, including Cherry MX Blue, Brown, and Topre.
 - **Translate with a paw-marked selection.** On macOS, use a configurable key gesture and mouse drag to select an area. A Swift AppKit overlay handles selection; Apple Vision reads the text. Translate between Simplified Chinese and English with downloaded Apple system language packs, or configure an OpenAI-compatible endpoint, including a local model. Compare with the original or overlay the translation at its original positions.
 - **Feed him a file.** Drag a file onto Peanut, review the confirmation, and move it to the system Trash. “Keep” is the default choice. This moves the dropped files; it does **not** empty the Trash.
@@ -34,7 +35,7 @@ A desktop companion for Mac, based on Peanut, the maker's Shiba Inu. Type, move 
 
 ## Download & first launch
 
-1. Open the **[v0.18.0 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.18.0)** and download the macOS **arm64 DMG** for Apple Silicon.
+1. Open the **[v0.19.0 Release](https://github.com/65035059-design/peanut-clack/releases/tag/v0.19.0)** and download the macOS **arm64 DMG** for Apple Silicon.
 2. Open the DMG and drag **Peanut Clack.app** into **Applications**.
 3. Launch the app and follow the welcome guide.
 

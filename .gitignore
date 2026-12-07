@@ -13,6 +13,7 @@ prepared-media/
 experiments/
 /index.html
 assets/dogs/clips/*/sheet.png
+assets/dogs/clips-walk/
 docs/REVIEW-*.md
 *.zip
 *.dmg

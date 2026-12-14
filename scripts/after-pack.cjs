@@ -32,5 +32,10 @@ exports.default = async function afterPack(context) {
   fs.mkdirSync(path.dirname(dstFrames), { recursive: true });
   fs.cpSync(srcFrames, dstFrames, { recursive: true });
 
+  const srcStyles = path.join(projectRoot, 'assets', 'desk', 'styles');
+  const dstStyles = path.join(resDir, 'assets', 'desk', 'styles');
+  fs.mkdirSync(path.dirname(dstStyles), { recursive: true });
+  fs.cpSync(srcStyles, dstStyles, { recursive: true });
+
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'inherit' });
 };

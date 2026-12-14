@@ -8,6 +8,7 @@ import CoreGraphics
 let PET_BASE_W: CGFloat = 460
 let PET_BASE_H: CGFloat = 560
 let FRAMES_DIR = "assets/dogs/frames-normalized/"
+let DESK_STYLES_DIR = "assets/desk/styles/"
 let LRU_LIMIT = 20
 
 func projectRoot() -> String {
@@ -48,6 +49,7 @@ struct PetSettings {
     var walkEnabled: Bool = true
     var paused: Bool = false
     var hiddenProviders: [String] = []
+    var consoleStyle: String = "split-ergo"
 
     static func load() -> PetSettings {
         var s = PetSettings()
@@ -63,7 +65,17 @@ struct PetSettings {
         if let v = obj["walkEnabled"] as? Bool { s.walkEnabled = v }
         if let v = obj["paused"] as? Bool { s.paused = v }
         if let v = obj["hiddenProviders"] as? [String] { s.hiddenProviders = v }
+        if let v = obj["consoleStyle"] as? String { s.consoleStyle = v }
         return s
+    }
+
+    func saveBool(_ key: String, _ value: Bool) {
+        guard let data = try? Data(contentsOf: URL(fileURLWithPath: settingsPath())),
+              var obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return }
+        obj[key] = value
+        if let out = try? JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted]) {
+            try? out.write(to: URL(fileURLWithPath: settingsPath()), options: .atomic)
+        }
     }
 
     func savePosition(x: Int, y: Int) {
@@ -141,6 +153,46 @@ final class PetView: NSView {
     var currentName = "peanut-idle.webp"
     var quotaBubble: String? = nil
     private var currentMask: AlphaMask?
+    private var consoleImage: NSImage?
+    private var loadedConsoleStyle: String = ""
+
+    private func consoleSpec(_ style: String) -> (file: String, widthPct: CGFloat, bottomPx: CGFloat) {
+        switch style {
+        case "spaceship": return ("spaceship.webp", 0.92, 14)
+        case "retro-tkl": return ("retro-tkl.webp", 0.92, 14)
+        default: return ("split-ergo.webp", 0.94, 12)
+        }
+    }
+
+    func reloadConsoleImage() {
+        let style = settings.consoleStyle
+        if style == loadedConsoleStyle && consoleImage != nil { return }
+        let spec = consoleSpec(style)
+        let path = projectRoot() + "/" + DESK_STYLES_DIR + spec.file
+        consoleImage = NSImage(contentsOfFile: path)
+        loadedConsoleStyle = style
+        needsDisplay = true
+    }
+
+    private func petDrawRect() -> NSRect {
+        let scale = bounds.width / PET_BASE_W
+        let dogH = 452.0 * scale
+        let dogW = dogH * (640.0 / 848.0)
+        let dogX = (bounds.width - dogW) / 2.0
+        let dogY = 70.0 * scale
+        return NSRect(x: dogX, y: dogY, width: dogW, height: dogH)
+    }
+
+    private func consoleDrawRect() -> NSRect? {
+        guard let img = consoleImage, img.size.width > 0 else { return nil }
+        let scale = bounds.width / PET_BASE_W
+        let spec = consoleSpec(settings.consoleStyle)
+        let w = bounds.width * spec.widthPct
+        let h = w * (img.size.height / img.size.width)
+        let x = (bounds.width - w) / 2.0
+        let y = bounds.height - (spec.bottomPx * scale) - h
+        return NSRect(x: x, y: y, width: w, height: h)
+    }
 
     override var isFlipped: Bool { true }
 
@@ -158,10 +210,12 @@ final class PetView: NSView {
     }
 
     private func alpha(at p: NSPoint) -> Int {
-        guard let m = currentMask, m.width > 0, m.height > 0 else { return 255 }
-        let x = Int(p.x / bounds.width * CGFloat(m.width))
-        let yTop = Int(p.y / bounds.height * CGFloat(m.height))
-        guard x >= 0, x < m.width, yTop >= 0, yTop < m.height else { return 255 }
+        if let cr = consoleDrawRect(), cr.contains(p) { return 255 }
+        let dr = petDrawRect()
+        guard dr.contains(p), let m = currentMask, m.width > 0, m.height > 0 else { return 0 }
+        let x = Int((p.x - dr.minX) / dr.width * CGFloat(m.width))
+        let yTop = Int((p.y - dr.minY) / dr.height * CGFloat(m.height))
+        guard x >= 0, x < m.width, yTop >= 0, yTop < m.height else { return 0 }
         let row = m.height - 1 - yTop // 位图缓冲自底向上存储
         return Int(m.alphas[row * m.width + x])
     }
@@ -175,7 +229,11 @@ final class PetView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor.clear.set()
         dirtyRect.fill()
-        cache.image(named: currentName)?.draw(in: bounds, from: .zero, operation: .sourceOver, fraction: 1.0, respectFlipped: true, hints: nil)
+        // 先画键盘控制台底座，再画小狗，让爪子落在键盘上方
+        if let cr = consoleDrawRect(), let cImg = consoleImage {
+            cImg.draw(in: cr, from: .zero, operation: .sourceOver, fraction: 1.0, respectFlipped: true, hints: nil)
+        }
+        cache.image(named: currentName)?.draw(in: petDrawRect(), from: .zero, operation: .sourceOver, fraction: 1.0, respectFlipped: true, hints: nil)
         // M4：AI 额度气泡
         if let text = quotaBubble {
             let attrs: [NSAttributedString.Key: Any] = [
@@ -298,7 +356,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.contentView = view
         window = panel
 
-        // 铁律：只预加载 idle + 眨眼核心帧
+        // 铁律：只预加载 idle + 眨眼核心帧 + 键盘底座
+        view.reloadConsoleImage()
         view.showFrame(settings.paused ? "peanut-sleepy.webp" : "peanut-idle.webp")
         _ = view.cache.image(named: "peanut-blink.webp")
         panel.orderFrontRegardless()
@@ -312,11 +371,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startQuotaBubble()   // M4 额度气泡
     }
 
-    // MARK: M2 — 全局键鼠 tap（参考 PeanutGesture.swift，未授权时温和提示不崩溃）
-    private func setupEventTap() {
-        let opts: CFDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue(): false] as CFDictionary
+    // MARK: M2 — 全局键鼠 tap（未授权时弹系统引导，授权后自动热恢复）
+    private var axPollTimer: Timer?
+    private func setupEventTap(prompt: Bool = true) {
+        let opts: CFDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue(): prompt] as CFDictionary
         if !AXIsProcessTrustedWithOptions(opts) {
-            postNotification(title: "PeanutPet 需要辅助功能权限", body: "请在 系统设置 → 隐私与安全性 → 辅助功能 中允许 PeanutPet，否则无法同步打字动作。")
+            postNotification(title: "PeanutPet 需要辅助功能权限", body: "请在 系统设置 → 隐私与安全性 → 辅助功能 中勾选 Peanut Clack，勾选后会自动恢复打字同步。")
+            axPollTimer?.invalidate()
+            axPollTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: true) { [weak self] t in
+                guard let self = self else { t.invalidate(); return }
+                if AXIsProcessTrusted() {
+                    t.invalidate()
+                    self.axPollTimer = nil
+                    self.setupEventTap(prompt: false)
+                }
+            }
             return
         }
         let mask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
@@ -475,14 +544,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     // MARK: M1/M3 — 托盘菜单
+    private var pauseItem: NSMenuItem?
+    private var clickThroughItem: NSMenuItem?
+
     private func setupStatusBar() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.title = "🐶"
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "显示 / 隐藏", action: #selector(toggleVisible), keyEquivalent: ""))
+        let pItem = NSMenuItem(title: settings.paused ? "恢复同步" : "暂停同步", action: #selector(togglePause), keyEquivalent: "")
+        menu.addItem(pItem)
+        pauseItem = pItem
+        let cItem = NSMenuItem(title: "透明点击穿透", action: #selector(toggleClickThrough), keyEquivalent: "")
+        cItem.state = settings.clickThrough ? .on : .off
+        menu.addItem(cItem)
+        clickThroughItem = cItem
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "打开设置", action: #selector(openSettings), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "翻译设置", action: #selector(openTranslate), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "刷新 AI 额度", action: #selector(manualRefreshQuota), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "退出 PeanutPet", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         menu.items.forEach { $0.target = self }
@@ -490,6 +570,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = item
         AppDelegate.sharedStatusMenu = menu
     }
+
+    @objc func togglePause() {
+        settings.paused.toggle()
+        view.settings.paused = settings.paused
+        settings.saveBool("paused", settings.paused)
+        pauseItem?.title = settings.paused ? "恢复同步" : "暂停同步"
+        view.showFrame(settings.paused ? "peanut-sleepy.webp" : "peanut-idle.webp")
+    }
+
+    @objc func toggleClickThrough() {
+        settings.clickThrough.toggle()
+        view.settings.clickThrough = settings.clickThrough
+        settings.saveBool("clickThrough", settings.clickThrough)
+        clickThroughItem?.state = settings.clickThrough ? .on : .off
+    }
+
+    @objc func manualRefreshQuota() { refreshQuota() }
 
     @objc func toggleVisible() {
         if window.isVisible { window.orderOut(nil) } else { window.orderFrontRegardless() }
@@ -565,6 +662,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 win.setFrameOrigin(NSPoint(x: CGFloat(x), y: screen.frame.height - CGFloat(y) - h))
             }
         }
+        if old.consoleStyle != s.consoleStyle { view.reloadConsoleImage() }
+        pauseItem?.title = s.paused ? "恢复同步" : "暂停同步"
+        clickThroughItem?.state = s.clickThrough ? .on : .off
         if s.paused && !old.paused { view.showFrame("peanut-sleepy.webp") }
         if !s.paused && old.paused { view.showFrame("peanut-idle.webp") }
         if s.showQuota { refreshQuota() }

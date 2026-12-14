@@ -4,6 +4,7 @@ dist/
 renderer/ui/
 native/PeanutTranslate
 native/PeanutGesture
+native/PeanutPet/PeanutPet
 
 # Local backups, archives & probes
 backups/

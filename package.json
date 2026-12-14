@@ -2,6 +2,7 @@
   "author": "九天青年工作室",
   "build": {
     "appId": "com.jiutianstudio.peanutclack",
+    "afterPack": "scripts/after-pack.cjs",
     "files": [
       "main.js",
       "ai-radar.js",
@@ -90,5 +91,5 @@
     "test:visual": "electron scripts/visual-regression.cjs",
     "test:visual:update": "electron scripts/visual-regression.cjs --update"
   },
-  "version": "0.19.1"
+  "version": "0.20.0"
 }

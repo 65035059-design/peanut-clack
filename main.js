@@ -31,6 +31,11 @@ function validConsoleStyle(id) {
 const PET_WIDTH = 460;
 const PET_HEIGHT = 560; // 镂空抠图版：狗站在控制台图片上，窗口本身透明
 
+// 原生 PeanutPet 按需拉起模式：只开设置/翻译窗，不开桌宠窗，关窗即退出释放（M3 冷热分离）
+const ONLY_MODE = process.argv.includes('--only-settings') ? 'settings'
+  : process.argv.includes('--only-translate') ? 'translate'
+  : null;
+
 const DEFAULT_SETTINGS = {
   guideSeen: false,
   size: 1.0,              // 0.5 - 1.5
@@ -1365,6 +1370,15 @@ ipcMain.on('set-ignore-mouse', (_e, ignore) => {
 // ---------- App 生命周期 ----------
 app.whenReady().then(() => {
   loadSettings();
+  if (ONLY_MODE === 'settings') {
+    createSettingsWindow();
+    return;
+  }
+  if (ONLY_MODE === 'translate') {
+    registerTranslation(() => hookStatus === 'ready');
+    openTranslation(true);
+    return;
+  }
   registerTranslation(() => hookStatus === 'ready');
   petDay = createPetDay(path.join(app.getPath('userData'), 'pet-day.json'));
   createPetWindow();
@@ -1396,6 +1410,8 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => {
+  // only 模式（原生 PeanutPet 按需拉起）：面板一关就退出，释放全部内存
+  if (ONLY_MODE) { app.quit(); return; }
   // 桌宠：关掉所有窗口也不退出，留在托盘里。
   // macOS 上本就如此；Windows 上也保持常驻。
 });

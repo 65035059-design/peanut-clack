@@ -329,7 +329,7 @@ function showResult(rect, mode, controller) {
   if (resultData) win.webContents.send('translate-result', { ...resultData, hasScreenshot: resultScreenshots.has(win) });
  });
  win.on('blur', () => { if (!win.isDestroyed()) win.close(); });
- win.on('closed', () => { resultScreenshots.delete(win); if (resultWindow === win) { resultWindow = null; resultRect = null; resultIgnoringMouse = false; if (regionController === controller) { controller.abort(); regionController = null; busy = false; } } });
+ win.on('closed', () => { resultScreenshots.delete(win); if (resultWindow === win) { resultWindow = null; resultData = null; resultRect = null; resultIgnoringMouse = false; if (regionController === controller) { controller.abort(); regionController = null; busy = false; } } });
  return { win, layout };
 }
 function resultContainsPoint(point) {

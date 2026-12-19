@@ -20,6 +20,7 @@
   const SPRING = window.PEANUT_SPRING;
   const HIT = window.PEANUT_HIT;
   const BEHAVIOR = window.PEANUT_BEHAVIOR;
+  const CLIPS = window.PEANUT_CLIPS;
   // 花生的帧表：名字 → 文件，共 120 帧（全 8 向 360° 视线 + 5 套高情绪帧）。
   const DOG_FRAMES = {
     'idle': 'peanut-idle.webp',
@@ -143,10 +144,17 @@
     'extra-wake-5': 'peanut-extra-wake-5.webp',
     'extra-wake-6': 'peanut-extra-wake-6.webp',
   };
-  // 预加载并提前解码全部 120 帧进显存，切换时零闪烁、零延迟；
-  // 解码完成后按 1/8 分辨率生成该帧的 alpha 掩码，供像素级点击穿透使用。
+  // 点击穿透 1/8 alpha 掩码优先直读 build:ui 离线预生成的紧凑清单（免全量解码 120 张原图）；
+  // 清单未覆盖的新增帧才退回运行时 buildFrameMask 兜底。
   const frameMasks = new Map();
   let maskCanvas = null;
+  const HIT_MASK_MANIFEST = window.PEANUT_HIT_MASK_MANIFEST || null;
+  const PREBUILT_MASKS = (HIT_MASK_MANIFEST && HIT_MASK_MANIFEST.masks) || {};
+  const PREBUILT_MW = (HIT_MASK_MANIFEST && HIT_MASK_MANIFEST.mw) || Math.floor(FRAME_W / HIT.MASK_SCALE);
+  const PREBUILT_MH = (HIT_MASK_MANIFEST && HIT_MASK_MANIFEST.mh) || Math.floor(FRAME_H / HIT.MASK_SCALE);
+  const INITIAL_RIG_COVER = (HIT_MASK_MANIFEST && HIT_MASK_MANIFEST.meshCover && window.PEANUT_RIG)
+    ? HIT.unpackBits(HIT_MASK_MANIFEST.meshCover, window.PEANUT_RIG.COLS * window.PEANUT_RIG.ROWS)
+    : null;
   // ---------- AI 动作片段（v0.18.0 S2） ----------
   // 清单由 scripts/build-clip-manifest.cjs 从 assets/dogs/clips/<name>/manifest.json 生成。
   // 片段帧与 120 张基础帧同等对待：进掩码、进引擎、参与换帧与命中判定。
@@ -167,11 +175,36 @@
     return CLIP_FRAMES[name] || (FRAMES_BASE + DOG_FRAMES[name]);
   }
 
+  let currentFrameName = 'idle';
+  let wantedFrameName = 'idle';
+
+  function hasFrameMask(name) {
+    if (!name) return false;
+    if (frameMasks.has(name) || !!PREBUILT_MASKS[name]) return true;
+    const resolved = resolveFrameName(name);
+    return resolved !== name && (frameMasks.has(resolved) || !!PREBUILT_MASKS[resolved]);
+  }
+
+  function getFrameMask(name) {
+    if (!name) return undefined;
+    if (frameMasks.has(name)) return frameMasks.get(name);
+    if (PREBUILT_MASKS[name]) {
+      const unpacked = HIT.unpackMask(PREBUILT_MASKS[name], PREBUILT_MW, PREBUILT_MH);
+      if (unpacked) {
+        frameMasks.set(name, unpacked);
+        return unpacked;
+      }
+    }
+    const resolved = resolveFrameName(name);
+    if (resolved !== name) return getFrameMask(resolved);
+    return undefined;
+  }
+
   let maskCtx = null;
   const maskQueue = [];
   let maskTimer = null;
   function buildFrameMask(name, img) {
-    if (frameMasks.has(name) || !ALL_FRAMES[name]) return;
+    if (hasFrameMask(name) || !ALL_FRAMES[name]) return;
     try {
       if (!maskCanvas) {
         maskCanvas = document.createElement('canvas');
@@ -197,31 +230,37 @@
     if (maskQueue.length) maskTimer = setTimeout(pumpMaskQueue, 40);
   }
   function queueFrameMask(name, img) {
+    if (hasFrameMask(name)) return;
     maskQueue.push([name, img]);
     if (!maskTimer) maskTimer = setTimeout(pumpMaskQueue, 40);
   }
-  // 已解码的帧图。引擎重建（WebGL 上下文丢失且浏览器没恢复）时要重新喂一遍。
-  const loadedImages = new Map();
+
+  // 按需解码 + LRU 释放：启动仅预加载 8 张高频常驻核心帧，其余表情与片段按需解码，上限 24 张。
+  const frameLoader = CLIPS.createFrameLoader({
+    frames: ALL_FRAMES,
+    urlFor: frameUrl,
+    maxFrames: CLIPS.MAX_DECODED_FRAMES,
+    coreFrames: CLIPS.CORE_FRAMES,
+    getExtraPinned: () => {
+      const keep = [currentFrameName, wantedFrameName, resolveFrameName(currentFrameName)];
+      if (engine && typeof engine.pinnedFrames === 'function') {
+        for (const k of engine.pinnedFrames()) keep.push(k);
+      }
+      return keep;
+    },
+    onReady: (name, img) => {
+      queueFrameMask(name, img);
+      feedEngine(name, img);
+    },
+    onEvict: (name) => {
+      if (engine) {
+        try { engine.dropFrame(name); } catch { /* 忽略 */ }
+      }
+    },
+  });
 
   function preloadFrames() {
-    // 只预加载 120 张基础帧。片段帧按需加载（见 loadClipFrames）：
-    // 156 张同时解码会顶爆内存，实测会丢 WebGL 上下文。
-    Object.keys(DOG_FRAMES).forEach((name) => {
-      const img = new Image();
-      let done = false;
-      const onReady = () => {
-        if (done) return;
-        done = true;
-        loadedImages.set(name, img);
-        queueFrameMask(name, img);
-        feedEngine(name, img);
-      };
-      img.src = frameUrl(name);
-      // decode() 在一次解码很多张图时会被浏览器拒绝（实测 156 张里 36 张片段只成功 3 张），
-      // 所以同时挂 load 事件兜底；两者谁先到谁生效，只跑一次。
-      img.addEventListener('load', onReady, { once: true });
-      if (img.decode) img.decode().then(onReady).catch(() => { /* 交给 load 兜底 */ });
-    });
+    frameLoader.preloadCore();
   }
   // 花生的落位：图层 top / 高（px，1.0 倍窗口下）。花生是竖构图 640×848。
   const DOG_LAYOUT = { top: 70, height: 452 };
@@ -272,6 +311,9 @@
       return window.PEANUT_ENGINE.createEngine({
         canvas: petCanvas,
         frames: ALL_FRAMES,
+        initialCover: INITIAL_RIG_COVER,
+        coveredFrames: Object.keys(PREBUILT_MASKS),
+        onNeedFrame: (name) => { frameLoader.ensure(name); },
         onReady: () => { syncEngineOn(); },
         onLost: () => { engineContextLost = true; setEngineOn(false); scheduleEngineRecovery(); },
         onRestored: () => { engineContextLost = false; syncEngineOn(); },
@@ -279,6 +321,21 @@
     } catch (err) {
       return null;
     }
+  }
+
+  let engineSyncTimer = null;
+  function stopEngineSyncTimer() {
+    if (engineSyncTimer) {
+      clearInterval(engineSyncTimer);
+      engineSyncTimer = null;
+    }
+  }
+  function ensureEngineSyncTimer() {
+    if (engineOn || engineSyncTimer) return;
+    engineSyncTimer = setInterval(() => {
+      syncEngineOn();
+      if (engineOn) stopEngineSyncTimer();
+    }, 1000);
   }
 
   // 引擎只要真的可用（网格 + 基础纹理）就打开开关，不依赖「下一帧到来时顺便检查」。
@@ -307,22 +364,29 @@
     engineContextLost = false;
     if (!engine) return;
     engineRecoveries += 1;
-    for (const [name, img] of loadedImages) {
+    for (const [name, img] of frameLoader.entries()) {
       try { engine.addFrame(name, img); } catch { /* 单帧失败不影响其它帧 */ }
     }
     syncEngineOn();
   }
 
   engine = createPetEngine();
-  // 兜底：任何原因导致「引擎可用但开关是关」时，1 秒内自动打开。
-  setInterval(syncEngineOn, 1000);
+  // 兜底：未开启前每秒检查一次，引擎就绪后立即停掉定时器，避免静置空转唤醒。
+  ensureEngineSyncTimer();
   function setEngineOn(on) {
     engineOn = !!(on && engine && engine.isReady());
     if (petRig) petRig.classList.toggle('gl-on', engineOn);
     if (engineOn) {
+      stopEngineSyncTimer();
       if (petRig) petRig.style.transform = '';
       try { engine.setReducedMotion(prefersReducedMotion()); } catch (err) { /* 保持引擎默认 */ }
       engine.resize();
+    } else {
+      const fallbackResolved = resolveFrameName(currentFrameName);
+      if (pet && frameLoader.has(fallbackResolved)) {
+        pet.src = frameUrl(fallbackResolved);
+      }
+      ensureEngineSyncTimer();
     }
   }
   function feedEngine(name, img) {
@@ -356,7 +420,6 @@
     consoleStyle: 'spaceship',
     askNetRepair: true, // 断网时花生主动问要不要修网络（只在 Windows 上生效）
   };
-  let currentFrameName = 'idle';
   let demoMode = false;
   let lastInputAt = Date.now();
   let typeSide = 0; // 未知键位时左右爪交替
@@ -508,15 +571,21 @@
   function after(ms, fn, s) {
     setTimeout(() => { if (s === seq) fn(); }, ms);
   }
-  // 每项是帧名和该姿势的停留时间。新输入仍可取消旧序列。
+  // 每项是帧名和该姿势的停留时间。滑窗预取接下来 6 帧，既零闪烁又不撑爆 24 帧 LRU。
   function playFrames(beats, { lockGaze = false } = {}) {
     const animation = beginSeq();
+    const beatNames = beats.map(([frame]) => resolveFrameName(frame));
+    frameLoader.prefetchWindow(beatNames, 0, CLIPS.PREFETCH_AHEAD);
     let elapsed = 0;
-    for (const [frame, hold] of beats) {
-      if (elapsed === 0) showFrame(frame);
-      else after(elapsed, () => showFrame(frame), animation);
+    beats.forEach(([frame, hold], index) => {
+      const step = () => {
+        frameLoader.prefetchWindow(beatNames, index + 1, CLIPS.PREFETCH_AHEAD);
+        showFrame(frame);
+      };
+      if (elapsed === 0) step();
+      else after(elapsed, step, animation);
       elapsed += hold;
-    }
+    });
     petSceneUntil = Date.now() + elapsed;
     gazeLockUntil = lockGaze ? petSceneUntil : 0;
     after(elapsed, () => {
@@ -563,22 +632,11 @@
     return !!ALL_FRAMES[name];
   }
   // 换帧：默认 68ms 双图层交叉淡入（旧帧垫底、新帧淡入），打字连击期间缩短到 34ms；
-  // 减少动态效果时直接硬切。垫底旧帧取当前正在显示的那张，所以打断时不会跳帧。
+  // 减少动态效果时直接硬切。目标帧尚未解码完成时无缝保持当前已就绪帧，严禁白屏或闪烁。
   let crossfadeTimer = null;
   let fastFadeUntil = 0;
-  function showFrame(name) {
-    if (currentFrameName === name) return;
-    const src = resolveFrame(name);
-    if (!src) return;
+  function applyImgDomSwap(src, fade) {
     const prevSrc = pet.getAttribute('src') || src;
-    currentFrameName = name;
-    const fade = prefersReducedMotion() ? 0 : (Date.now() < fastFadeUntil ? 34 : 68);
-    if (engineOn) {
-      // 骨架引擎：换帧 = 换纹理 + 双纹理交叉淡入，垫底旧帧由引擎自己记住。
-      if (petUnder) petUnder.classList.remove('visible');
-      engine.setFrame(resolveFrameName(name), { fadeMs: fade });
-      return;
-    }
     clearTimeout(crossfadeTimer);
     if (petUnder && fade > 0 && prevSrc !== src) {
       petUnder.src = prevSrc;
@@ -593,6 +651,34 @@
       if (petUnder) petUnder.classList.remove('visible');
       pet.classList.remove('fading');
       pet.src = src;
+    }
+  }
+  function showFrame(name) {
+    const resolved = resolveFrameName(name);
+    if (currentFrameName === name && wantedFrameName === resolved) return;
+    const src = ALL_FRAMES[resolved] ? frameUrl(resolved) : '';
+    if (!src) return;
+    currentFrameName = name;
+    wantedFrameName = resolved;
+    const fade = prefersReducedMotion() ? 0 : (Date.now() < fastFadeUntil ? 34 : 68);
+    const alreadyDecoded = frameLoader.has(resolved);
+    frameLoader.ensure(resolved).then((img) => {
+      if (!img || wantedFrameName !== resolved) return;
+      if (!engineOn && !alreadyDecoded) {
+        applyImgDomSwap(src, fade);
+      }
+      frameLoader.evictNow();
+    });
+    if (engineOn) {
+      // 骨架引擎：已解码则换纹理交叉淡入；未解码时引擎继续画上一张已就绪纹理，解码完由 addFrame 自动切过去。
+      if (petUnder) petUnder.classList.remove('visible');
+      engine.setFrame(resolved, { fadeMs: fade });
+      frameLoader.evictNow();
+      return;
+    }
+    if (alreadyDecoded) {
+      applyImgDomSwap(src, fade);
+      frameLoader.evictNow();
     }
   }
   function idleNow() {
@@ -934,7 +1020,7 @@
   // (2) 眨眼：每 4–7 秒一次，blink 帧 120ms；约 1/4 概率双眨（隔 90ms 再眨一次）。
   function scheduleBlink() {
     setTimeout(() => {
-      if (idleFreeze || walkAway) { scheduleBlink(); return; }
+      if (idleFreeze || walkAway || !petVisible || document.hidden || settings.paused) { scheduleBlink(); return; }
       if (!prefersReducedMotion() && idleNow()) {
         if (engineOn) {
           // 骨架引擎：眨眼是双纹理混合（60ms 淡入 + 90ms 保持 + 80ms 淡出），不占基础帧。
@@ -1002,48 +1088,18 @@
     'lick-nose': () => holdPose('lick-nose'),
     'scratch-ear': () => holdPose('scratch-ear'),
   };
-  // AI 动作片段：按清单里的帧率整段播放，播完回待机；中途被输入打断由 playFrames 处理。
-  // 片段帧按需加载，播完 5 秒后从引擎里放掉（掩码留着，很小）。
-  const loadedClips = new Set();
-  const clipLoadPromises = new Map();
-  function loadClipFrames(def) {
-    if (loadedClips.has(def.id)) return Promise.resolve();
-    if (clipLoadPromises.has(def.id)) return clipLoadPromises.get(def.id);
-    const promise = Promise.all(def.frames.map((name) => new Promise((resolve) => {
-      const img = new Image();
-      let done = false;
-      const onReady = () => {
-        if (done) return;
-        done = true;
-        loadedImages.set(name, img);
-        queueFrameMask(name, img);
-        feedEngine(name, img);
-        resolve();
-      };
-      img.addEventListener('load', onReady, { once: true });
-      img.addEventListener('error', () => resolve(), { once: true });
-      img.src = frameUrl(name);
-      if (img.decode) img.decode().then(onReady).catch(() => { /* 交给 load 兜底 */ });
-    }))).then(() => {
-      loadedClips.add(def.id);
-      clipLoadPromises.delete(def.id);
-    });
-    clipLoadPromises.set(def.id, promise);
-    return promise;
-  }
+  // AI 动作片段：按清单帧率整段播放，滑窗预取避免 36 帧一次性撑爆内存，播完 5 秒释放剩余片段帧。
   function dropClipFrames(def) {
-    if (!engine) return;
     for (const name of def.frames) {
-      try { engine.dropFrame(name); } catch { /* 忽略 */ }
+      frameLoader.drop(name);
     }
-    loadedClips.delete(def.id);
   }
   for (const def of CLIP_DEFS) {
     const hold = Math.max(30, Math.round(1000 / def.fps));
     BEHAVIOR_ACTIONS[def.id] = () => {
       const s = beginSeq();
-      loadClipFrames(def).then(() => {
-        if (s !== seq) return; // 加载期间被别的输入打断，就不演了
+      frameLoader.prefetchWindow(def.frames, 0, CLIPS.PREFETCH_AHEAD).then(() => {
+        if (s !== seq) return; // 预热期间被别的输入打断，就不演了
         playFrames(def.frames.map((frame) => [frame, hold]));
         setTimeout(() => dropClipFrames(def), def.frames.length * hold + 5000);
       });
@@ -1090,8 +1146,8 @@
       behaviorTimer.ticks += 1;
       behaviorTimer.lastTickAt = Date.now();
       try {
-        if (idleFreeze || walkAway) {
-          behaviorTimer.lastSkip = walkAway ? 'away' : 'frozen';
+        if (idleFreeze || walkAway || !petVisible || document.hidden || settings.paused) {
+          behaviorTimer.lastSkip = walkAway ? 'away' : (!petVisible || document.hidden ? 'hidden' : (settings.paused ? 'paused' : 'frozen'));
         } else {
           const state = behaviorState();
           const pick = BEHAVIOR ? BEHAVIOR.pickAction(state) : null;
@@ -1279,6 +1335,7 @@
         settings = { ...settings, ...s };
         pet.src = FRAMES_BASE + DOG_FRAMES.idle;
         currentFrameName = 'idle';
+        wantedFrameName = 'idle';
         pet.alt = DOG_ALT;
         applySettings();
         updateNetDot();
@@ -2143,7 +2200,7 @@
     const inConsole = (lx >= w * 0.05 && lx <= w * 0.95 && ly >= h * 0.66 && ly <= h * 0.98);
     if (inConsole) return true;
     if (walkAway) return false; // 座位空：狗的位置一律穿透到后面
-    const mask = frameMasks.get(currentFrameName);
+    const mask = getFrameMask(currentFrameName);
     if (!mask) {
       return (lx >= w * 0.16 && lx <= w * 0.84 && ly >= h * 0.16 && ly <= h * 0.96);
     }
@@ -2288,9 +2345,17 @@
     }),
     tiltFor: tiltFrameForRelX,
     hitTest: (x, y) => isPointOverInteractiveArea(x, y),
-    masksReady: () => frameMasks.size,
-    maskMissing: () => Object.keys(DOG_FRAMES).filter((n) => !frameMasks.has(n)),
-    maskFor: (name) => frameMasks.has(name || currentFrameName),
+    masksReady: () => new Set([...frameMasks.keys(), ...Object.keys(PREBUILT_MASKS)]).size,
+    maskMissing: () => Object.keys(DOG_FRAMES).filter((n) => !hasFrameMask(n)),
+    maskFor: (name) => hasFrameMask(name || currentFrameName),
+    frameCacheStats: () => ({
+      size: frameLoader.size,
+      limit: frameLoader.limit,
+      evictions: frameLoader.evictions,
+      inFlight: frameLoader.inFlightSize,
+      keys: frameLoader.keys(),
+      core: frameLoader.coreFrames(),
+    }),
     crossfade: () => ({
       underVisible: !!(petUnder && petUnder.classList.contains('visible')),
       underSrc: petUnder ? petUnder.getAttribute('src') : null,
@@ -2316,7 +2381,7 @@
     engineFrame: (name, fadeMs) => { showFrame(name); return engineOn ? engine.stats() : null; },
     engineFrameNames: () => (engine ? engine.frameNames() : []),
     engineDebug: () => (engine && engine.debug ? engine.debug() : null),
-    engineRecovery: () => ({ contextLost: engineContextLost, recoveries: engineRecoveries, images: loadedImages.size }),
+    engineRecovery: () => ({ contextLost: engineContextLost, recoveries: engineRecoveries, images: frameLoader.size }),
     behaviorState: () => behaviorState(),
     behaviorPick: (seed) => (BEHAVIOR
       ? BEHAVIOR.pickAction(behaviorState(), seed === undefined ? undefined : BEHAVIOR.seededRng(seed))

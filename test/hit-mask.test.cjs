@@ -1,7 +1,12 @@
 /* 像素命中模块测试：node --test test/ */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildMask, layoutToFrame, sampleMask, isOverDog } = require('../renderer/hit-mask.js');
+const {
+  buildMask, layoutToFrame, sampleMask, isOverDog,
+  packBits, unpackBits, packMask, unpackMask,
+} = require('../renderer/hit-mask.js');
+const RIG = require('../renderer/pet/rig.js');
+const { buildManifestDataFromRgbaMap, collectFrameEntries } = require('../scripts/build-hit-masks.cjs');
 
 // 1.0 倍窗口的真实布局：窗口 460×560，图片区 top 70 / 高 452，帧 640×848。
 const LAYOUT = { winW: 460, wrapTop: 70, wrapHeight: 452, frameW: 640, frameH: 848, maxImageWidth: 460 };
@@ -59,4 +64,46 @@ test('旧矩形的空白死区现在会穿透', () => {
 test('掩码缺失时返回未命中', () => {
   assert.equal(isOverDog(null, 230, 300, LAYOUT), false);
   assert.equal(sampleMask(null, 100, 100, 640, 848), false);
+});
+
+test('位打包与解包：80×106 掩码与非整字节位串完全无损往返', () => {
+  const rgba = syntheticFrame(640, 848, { x0: 184, y0: 240, x1: 456, y1: 736 });
+  const orig = buildMask(rgba, 640, 848);
+  const packed = packMask(orig);
+  assert.ok(packed.length > 0 && packed.length < 1600, `紧凑体积=${packed.length}`);
+  const restored = unpackMask(packed, orig.mw, orig.mh);
+  assert.equal(restored.mw, orig.mw);
+  assert.equal(restored.mh, orig.mh);
+  assert.deepEqual(restored.mask, orig.mask);
+
+  // 非 8 倍数长度（例如 13 位）
+  const odd = Uint8Array.from([1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1]);
+  assert.deepEqual(unpackBits(packBits(odd), odd.length), odd);
+});
+
+test('离线掩码清单构建：生成紧凑掩码与骨架网格并集覆盖', () => {
+  const frameA = syntheticFrame(640, 848, { x0: 200, y0: 260, x1: 440, y1: 760 });
+  const frameB = syntheticFrame(640, 848, { x0: 120, y0: 260, x1: 520, y1: 760 });
+  const manifest = buildManifestDataFromRgbaMap({ idle: frameA, wide: frameB }, 'testhash');
+  assert.equal(manifest.mw, 80);
+  assert.equal(manifest.mh, 106);
+  const mIdle = unpackMask(manifest.masks.idle, manifest.mw, manifest.mh);
+  const mWide = unpackMask(manifest.masks.wide, manifest.mw, manifest.mh);
+  assert.equal(sampleMask(mIdle, 150, 500, 640, 848), false);
+  assert.equal(sampleMask(mWide, 150, 500, 640, 848), true);
+  const cover = unpackBits(manifest.meshCover, RIG.COLS * RIG.ROWS);
+  const mesh = RIG.buildMesh(cover);
+  assert.ok(mesh.count > 0, '预生成并集覆盖可直接建出骨架网格');
+});
+
+test('真实预生成 hit-mask-manifest.js 覆盖全部基础帧与片段帧且命中准确', () => {
+  const manifest = require('../renderer/pet/hit-mask-manifest.js');
+  const entries = collectFrameEntries();
+  assert.equal(Object.keys(manifest.masks).length, entries.length);
+  assert.ok(entries.length >= 120, `帧数=${entries.length}`);
+  const idleMask = unpackMask(manifest.masks.idle, manifest.mw, manifest.mh);
+  assert.equal(isOverDog(idleMask, 230, 70 + 240, LAYOUT), true, '花生身体中心应命中');
+  assert.equal(isOverDog(idleMask, 12, 12, LAYOUT), false, '窗口左上角空白处应穿透');
+  const cover = unpackBits(manifest.meshCover, RIG.COLS * RIG.ROWS);
+  assert.ok(RIG.buildMesh(cover).count > 400, '真实并集网格顶点数正常');
 });

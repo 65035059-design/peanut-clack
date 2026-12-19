@@ -430,6 +430,9 @@ function createWalkController(deps) {
     const g = computeGeometry();
     if (!g) return;
     if (getSettings().walkEnabled === false) return;
+    const preState = buildState(g);
+    // 先做纯算术门槛判断（闲置满 3 分钟、冷却结束、贴底边），未达标时绝不每秒跨进程跑 executeJavaScript 唤醒渲染端
+    if (!PLAN.shouldStartWalk({ ...preState, reducedMotion: false })) return;
     reducedMotion = await readReducedMotion();
     if (disposed || phase !== 'idle') return;
     const state = buildState(g);

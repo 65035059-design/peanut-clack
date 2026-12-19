@@ -2,7 +2,6 @@
   "author": "九天青年工作室",
   "build": {
     "appId": "com.jiutianstudio.peanutclack",
-    "afterPack": "scripts/after-pack.cjs",
     "files": [
       "main.js",
       "ai-radar.js",
@@ -84,12 +83,12 @@
     "start": "npm run build:ui && npm run build:native && electron .",
     "build:win": "npm run build:ui && electron-builder --win --x64",
     "build:all": "npm run build:mac && npm run build:win",
-    "build:ui": "node scripts/build-clip-manifest.cjs && node scripts/build-astryx.cjs",
+    "build:ui": "node scripts/build-clip-manifest.cjs && node scripts/build-hit-masks.cjs && node scripts/build-astryx.cjs",
     "build:native": "node scripts/build-native.cjs",
     "test": "node --test \"test/*.test.cjs\"",
     "lint": "node scripts/check-syntax.cjs",
     "test:visual": "electron scripts/visual-regression.cjs",
     "test:visual:update": "electron scripts/visual-regression.cjs --update"
   },
-  "version": "0.20.0"
+  "version": "0.20.1"
 }

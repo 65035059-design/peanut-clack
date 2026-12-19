@@ -10,6 +10,18 @@
   'use strict';
 
   const MAX_TEXTURES = 24;
+  const MAX_DECODED_FRAMES = MAX_TEXTURES;
+  const PREFETCH_AHEAD = 6;
+  const CORE_FRAMES = Object.freeze([
+    'idle',
+    'blink',
+    'left',
+    'right',
+    'both',
+    'left-mid',
+    'right-mid',
+    'both-mid',
+  ]);
 
   /* 名字 → 骨架影响。 */
   function rigInfluenceFor(name) {
@@ -88,5 +100,158 @@
     };
   }
 
-  return { MAX_TEXTURES, rigInfluenceFor, createLru };
+  function detachImage(img) {
+    if (!img) return;
+    try {
+      img.onload = null;
+      img.onerror = null;
+      if (typeof img.removeAttribute === 'function') img.removeAttribute('src');
+      img.src = '';
+    } catch { /* 忽略只读测试替身 */ }
+  }
+
+  /* 按需帧解码器 + 带上限 LRU：
+   * 启动只预加载 coreFrames 并永久钉住；其余表情帧与 AI 片段帧按需加载，
+   * 超出 maxFrames 时按最久未用淘汰并清理 Image 引用，让浏览器回收解码位图。 */
+  function createFrameLoader(opts) {
+    const o = opts || {};
+    const frames = o.frames || {};
+    const urlFor = o.urlFor || ((name) => String(frames[name] || ''));
+    const makeImage = o.createImage || (() => new Image());
+    const limit = o.maxFrames || MAX_DECODED_FRAMES;
+    const coreSet = new Set((o.coreFrames || CORE_FRAMES).filter((name) => !!frames[name]));
+    const getExtraPinned = o.getExtraPinned || null;
+    const onReady = o.onReady || null;
+    const onEvict = o.onEvict || null;
+
+    const lru = createLru(limit);
+    const inFlight = new Map();
+    let evictions = 0;
+
+    function pinnedSet() {
+      const keep = new Set(coreSet);
+      if (typeof getExtraPinned === 'function') {
+        const extra = getExtraPinned();
+        if (extra) {
+          for (const name of extra) if (name) keep.add(name);
+        }
+      }
+      return keep;
+    }
+
+    function evictNow() {
+      lru.evict(pinnedSet());
+    }
+
+    function ensure(name) {
+      if (!name || !frames[name]) return Promise.resolve(null);
+      const cached = lru.get(name);
+      if (cached) return Promise.resolve(cached);
+      const pending = inFlight.get(name);
+      if (pending) return pending.promise;
+
+      let record = null;
+      const promise = new Promise((resolve) => {
+        const img = makeImage();
+        let done = false;
+        const finishOk = () => {
+          if (done) return;
+          done = true;
+          inFlight.delete(name);
+          if (record && record.cancelled) {
+            detachImage(img);
+            resolve(null);
+            return;
+          }
+          lru.set(name, img, (evictedKey, evictedImg) => {
+            evictions += 1;
+            if (onEvict) { try { onEvict(evictedKey, evictedImg); } catch { /* 忽略 */ } }
+            detachImage(evictedImg);
+          });
+          evictNow();
+          if (onReady) { try { onReady(name, img); } catch { /* 忽略 */ } }
+          resolve(img);
+        };
+        const finishErr = () => {
+          if (done) return;
+          done = true;
+          inFlight.delete(name);
+          detachImage(img);
+          resolve(null);
+        };
+        record = { cancelled: false, promise: null };
+        if (typeof img.addEventListener === 'function') {
+          img.addEventListener('load', finishOk, { once: true });
+          img.addEventListener('error', finishErr, { once: true });
+        } else {
+          img.onload = finishOk;
+          img.onerror = finishErr;
+        }
+        img.src = urlFor(name);
+        if (typeof img.decode === 'function') {
+          img.decode().then(finishOk).catch(() => { /* 交给 load/error 兜底 */ });
+        }
+      });
+      record.promise = promise;
+      inFlight.set(name, record);
+      return promise;
+    }
+
+    function preloadCore() {
+      return Promise.all(Array.from(coreSet).map((name) => ensure(name)));
+    }
+
+    function prefetchWindow(names, startIndex, count) {
+      if (!Array.isArray(names) || !names.length) return Promise.resolve([]);
+      const start = Math.max(0, Number(startIndex) || 0);
+      const span = Math.max(1, Number(count) || PREFETCH_AHEAD);
+      const slice = names.slice(start, start + span);
+      return Promise.all(slice.map((name) => ensure(name)));
+    }
+
+    function drop(name, options) {
+      const force = !!(options && options.force);
+      if (!name) return false;
+      if (!force && pinnedSet().has(name)) return false;
+      const pending = inFlight.get(name);
+      if (pending) {
+        pending.cancelled = true;
+        inFlight.delete(name);
+      }
+      return lru.delete(name);
+    }
+
+    return {
+      limit,
+      coreFrames: () => Array.from(coreSet),
+      get size() { return lru.size; },
+      get inFlightSize() { return inFlight.size; },
+      get evictions() { return evictions; },
+      has: (name) => lru.has(name),
+      get: (name) => lru.get(name),
+      peek: (name) => lru.peek(name),
+      keys: () => lru.keys(),
+      entries: () => lru.keys().map((k) => [k, lru.peek(k)]),
+      ensure,
+      preloadCore,
+      prefetchWindow,
+      drop,
+      evictNow,
+      clear() {
+        for (const rec of inFlight.values()) rec.cancelled = true;
+        inFlight.clear();
+        lru.clear();
+      },
+    };
+  }
+
+  return {
+    MAX_TEXTURES,
+    MAX_DECODED_FRAMES,
+    PREFETCH_AHEAD,
+    CORE_FRAMES,
+    rigInfluenceFor,
+    createLru,
+    createFrameLoader,
+  };
 }));

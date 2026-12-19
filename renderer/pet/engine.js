@@ -22,7 +22,8 @@
   const SPRING = dep('PEANUT_SPRING', '../spring.js');
 
   const DEG = Math.PI / 180;
-  const IDLE_WINDOW_MS = 15000;
+  // 弹簧物理与过渡收敛后立即暂停 rAF 空转，不再拖 15 秒微晃尾巴；输入/眨眼/动作随时秒唤醒。
+  const IDLE_WINDOW_MS = 0;
   const COVER_BATCH = 4;
   const COVER_INTERVAL_MS = 60;
   const MESH_REBUILD_MIN_S = 0.25;
@@ -39,11 +40,17 @@
     let suppressDeletes = false;
 
     const images = new Map();
+    const requestedFrames = new Set();
     const lru = CLIPS.createLru(CLIPS.MAX_TEXTURES);
     const cover = RIG.createCoverage();
+    const coveredFrames = new Set(opts.coveredFrames || []);
     const coverQueue = [];
     let coverTimer = null;
     let coverCount = 0;
+    if (opts.initialCover && opts.initialCover.length === cover.length) {
+      cover.set(opts.initialCover);
+      coverCount = coveredFrames.size || 1;
+    }
 
     let mesh = null;
     let vbuf = null;
@@ -75,6 +82,7 @@
     let mixT = 1;
     let fadeMs = 0;
     let pendingFrame = null;
+    let pendingFadeMs = null;
 
     let blinkT = -1;
     let blinkDouble = false;
@@ -126,7 +134,13 @@
     function acquire(name) {
       if (!name) return null;
       const img = images.get(name);
-      if (!img) return null;
+      if (!img) {
+        if (frames[name] && opts.onNeedFrame) {
+          requestedFrames.add(name);
+          try { opts.onNeedFrame(name); } catch { /* 忽略 */ }
+        }
+        return null;
+      }
       let tex = lru.get(name);
       if (tex) return tex;
       try {
@@ -149,13 +163,15 @@
 
     function dropFrame(name) {
       if (!name) return false;
+      requestedFrames.delete(name);
       const had = images.delete(name);
       if (lru.has(name)) lru.delete(name); // onEvict 里删 GL 纹理
+      if (blinkTex && name === 'blink') blinkTex = null;
       if (base.name === name) base = { name: 'idle', tex: acquire('idle') };
       if (from && from.name === name) from = null;
       if (tiltCur && tiltCur.name === name) tiltCur = null;
       if (tiltPrev && tiltPrev.name === name) tiltPrev = null;
-      if (pendingFrame === name) pendingFrame = null;
+      if (pendingFrame === name) { pendingFrame = null; pendingFadeMs = null; }
       return had;
     }
 
@@ -207,8 +223,11 @@
     function addFrame(name, img) {
       if (!name || !img || !frames[name]) return;
       images.set(name, img);
-      coverQueue.push([name, img]);
-      if (!coverTimer) coverTimer = setTimeout(pumpCover, 0);
+      const wasRequested = requestedFrames.delete(name);
+      if (!coveredFrames.has(name)) {
+        coverQueue.push([name, img]);
+        if (!coverTimer) coverTimer = setTimeout(pumpCover, 0);
+      }
       if (!mesh) rebuildMesh();
       if (name === 'idle' && !base.tex) {
         base = { name: 'idle', tex: acquire('idle') };
@@ -218,24 +237,36 @@
       }
       if (pendingFrame === name) {
         const next = pendingFrame;
+        const nextFade = pendingFadeMs;
         pendingFrame = null;
-        setFrame(next);
+        pendingFadeMs = null;
+        setFrame(next, { fadeMs: nextFade });
+      } else if (wasRequested) {
+        if (name === 'blink' && blinkT >= 0 && !blinkTex) blinkTex = acquire('blink');
+        needsDraw = true;
+        wake();
       }
     }
 
     function setFrame(name, options) {
       if (!frames[name]) return false;
-      if (name === base.name) return true;
+      const o = options || {};
+      if (name === base.name) {
+        pendingFrame = null;
+        pendingFadeMs = null;
+        return true;
+      }
       const tex = acquire(name);
       if (!tex) {
         pendingFrame = name;
+        pendingFadeMs = o.fadeMs;
         return false;
       }
-      const opts = options || {};
       from = base.tex ? { name: base.name, tex: base.tex } : null;
       base = { name, tex };
       pendingFrame = null;
-      fadeMs = reducedMotion ? 0 : (opts.fadeMs == null ? 68 : opts.fadeMs);
+      pendingFadeMs = null;
+      fadeMs = reducedMotion ? 0 : (o.fadeMs == null ? 68 : o.fadeMs);
       mixT = from && fadeMs > 0 ? 0 : 1;
       needsDraw = true;
       wake();
@@ -377,6 +408,11 @@
 
     function updateOverlays(dt) {
       if (from && mixT < 1 && fadeMs > 0) mixT = Math.min(1, mixT + (dt * 1000) / fadeMs);
+      if (from && (mixT >= 1 || fadeMs <= 0)) {
+        const prevName = from.name;
+        from = null;
+        releasePinned([prevName]);
+      }
       if (blinkT >= 0) {
         blinkT += dt * 1000;
         const total = blinkDouble ? BLINK_SINGLE * 2 : BLINK_SINGLE;
@@ -435,8 +471,8 @@
       if (blinkT >= 0 || wagT >= 0) return true;
       if (tiltFadeT < 1) return true;
       if ((tiltCur && tiltAmount < 1) || (!tiltCur && tiltAmount > 0)) return true;
-      if (pendingFrame || meshDirty || coverQueue.length) return true;
-      if (!reducedMotion && nowMs() < idleUntil) return true;
+      if (meshDirty || coverQueue.length) return true;
+      if (!reducedMotion && IDLE_WINDOW_MS > 0 && nowMs() < idleUntil) return true;
       if (Math.abs(breathCur) > 0.0005) return true;
       for (const key of SPRING_KEYS) if (!SPRING.isSettled(S[key])) return true;
       return false;
@@ -609,6 +645,7 @@
       }),
       isRunning: () => running,
       frameNames: () => Object.keys(frames),
+      pinnedFrames: () => pinned(),
       releasePinned,
     };
   }

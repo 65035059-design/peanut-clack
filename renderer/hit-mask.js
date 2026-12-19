@@ -66,8 +66,51 @@
     return sampleMask(m, p.fx, p.fy, layout.frameW, layout.frameH);
   }
 
+  /* 位打包：把 0/1 Uint8Array 压成紧凑 Base64（80×106 掩码仅 1060 字节），离线预生成与前端按需解包共用。 */
+  function packBits(bits) {
+    const byteLen = Math.ceil(bits.length / 8);
+    const bytes = new Uint8Array(byteLen);
+    for (let i = 0; i < bits.length; i++) {
+      if (bits[i]) bytes[i >> 3] |= (1 << (i & 7));
+    }
+    if (typeof Buffer === 'function') return Buffer.from(bytes).toString('base64');
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function unpackBits(b64, bitLength) {
+    if (typeof b64 !== 'string' || !(bitLength > 0)) return null;
+    let bytes;
+    if (typeof Buffer === 'function') {
+      bytes = new Uint8Array(Buffer.from(b64, 'base64'));
+    } else {
+      const bin = atob(b64);
+      bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    }
+    const out = new Uint8Array(bitLength);
+    const maxBit = Math.min(bitLength, bytes.length * 8);
+    for (let i = 0; i < maxBit; i++) {
+      out[i] = (bytes[i >> 3] >> (i & 7)) & 1;
+    }
+    return out;
+  }
+
+  function packMask(m) {
+    if (!m || !m.mask) return '';
+    return packBits(m.mask);
+  }
+
+  function unpackMask(b64, mw, mh) {
+    if (!b64 || !(mw > 0) || !(mh > 0)) return null;
+    const mask = unpackBits(b64, mw * mh);
+    return mask ? { mask, mw, mh } : null;
+  }
+
   return {
     MASK_SCALE, ALPHA_THRESHOLD, COVERAGE,
     buildMask, layoutToFrame, sampleMask, isOverDog,
+    packBits, unpackBits, packMask, unpackMask,
   };
 }));
